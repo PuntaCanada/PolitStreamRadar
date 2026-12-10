@@ -251,5 +251,115 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "id": "UC5NOEUbkLheQcaaRldYW5GA",
+    "name": "tagesschau",
+    "creator": "tagesschau",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UC5NOEUbkLheQcaaRldYW5GA",
+    "evidence": "https://www.youtube.com/channel/UC5NOEUbkLheQcaaRldYW5GA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UC1w6pNGiiLdZgyNpXUnA4Zw",
+    "name": "DER SPIEGEL",
+    "creator": "der-spiegel",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UC1w6pNGiiLdZgyNpXUnA4Zw",
+    "evidence": "https://www.youtube.com/channel/UC1w6pNGiiLdZgyNpXUnA4Zw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCDw0K7K658-ztRuCn2mn0Kw",
+    "name": "frontal",
+    "creator": "frontal",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCDw0K7K658-ztRuCn2mn0Kw",
+    "evidence": "https://www.youtube.com/channel/UCDw0K7K658-ztRuCn2mn0Kw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCcweJsCV2TUP_kzMX25U-oQ",
+    "name": "BR24",
+    "creator": "br24",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCcweJsCV2TUP_kzMX25U-oQ",
+    "evidence": "https://www.youtube.com/channel/UCcweJsCV2TUP_kzMX25U-oQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCZHpIFMfoJJ_1QxNGLJTzyA",
+    "name": "MrWissen2go",
+    "creator": "mrwissen2go",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCZHpIFMfoJJ_1QxNGLJTzyA",
+    "evidence": "https://www.youtube.com/channel/UCZHpIFMfoJJ_1QxNGLJTzyA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCfb7LAYCeJJiT3gyquv7V5Q",
+    "name": "DIE DA OBEN!",
+    "creator": "die-da-oben",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCfb7LAYCeJJiT3gyquv7V5Q",
+    "evidence": "https://www.youtube.com/channel/UCfb7LAYCeJJiT3gyquv7V5Q",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCfa7jJFYnn3P5LdJXsFkrjw",
+    "name": "STRG_F",
+    "creator": "strg-f",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCfa7jJFYnn3P5LdJXsFkrjw",
+    "evidence": "https://www.youtube.com/channel/UCfa7jJFYnn3P5LdJXsFkrjw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCeqKIgPQfNInOswGRWt48kQ",
+    "name": "ZDFheute Nachrichten",
+    "creator": "zdfheute",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCeqKIgPQfNInOswGRWt48kQ",
+    "evidence": "https://www.youtube.com/channel/UCeqKIgPQfNInOswGRWt48kQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCgAPgHNmQSG_ySHRiOVeF4Q",
+    "name": "FOCUS online",
+    "creator": "focus-online",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCgAPgHNmQSG_ySHRiOVeF4Q",
+    "evidence": "https://www.youtube.com/channel/UCgAPgHNmQSG_ySHRiOVeF4Q",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCSv6myPip4zziLiFZnHoMyA",
+    "name": "Roger Köppel",
+    "creator": "roger-koeppel",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCSv6myPip4zziLiFZnHoMyA",
+    "evidence": "https://www.youtube.com/channel/UCSv6myPip4zziLiFZnHoMyA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

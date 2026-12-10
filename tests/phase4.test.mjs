@@ -18,9 +18,9 @@ async function phase4checks(){
  const limited=budgetedFetch(async()=>1,2);await limited();await limited();let denied=false;try{await limited()}catch{denied=true}results.push(check(denied,"Hard subrequest limit"));
  const partial=reconcile({items:[],sources:[]},[{channel:{...c,platform:"youtube",creator:"example"},rows,status:"partial"}],"2026-12-10T00:00:00Z");
  results.push(check(partial.items[0].state==="unknown"&&partial.sources[0].status==="partial","Partial source preserved"));
- const calls=[];const env={FEED_KV:{get:async()=>null,put:async(k,v)=>calls.push([k,JSON.parse(v)])},ASSETS:{fetch:async()=>({ok:true,json:async()=>[c]})}};
- await refreshStored(env,async(config,old)=>({items:[],sources:[],archive:[],n:config.length}),null,"2026-12-10T00:00:00Z");
- results.push(check(calls.length===1&&calls[0][0]==="feed"&&calls[0][1].n===1,"Worker single snapshot write"));
+ const calls=[];const env={FEED_KV:{get:async()=>null,put:async(k,v)=>calls.push([k,JSON.parse(v)])},ASSETS:{fetch:async()=>({ok:true,json:async()=>[{...c,platform:'youtube',creator:'example',url:'https://www.youtube.com/channel/'+c.id,evidence:'https://www.youtube.com/channel/'+c.id,verifiedAt:'2026-12-10',language:'de',enabled:true}]})}};
+ await refreshStored(env,async(config,old)=>({items:[],sources:config.map(c=>({platform:c.platform,channelId:c.id,status:'ok',checkedAt:'2026-12-10T00:00:00Z'})),archive:[]}),null,"2026-12-10T00:00:00Z");
+ results.push(check(calls.length===1&&calls[0][0]==="feed"&&calls[0][1].sources.length===1,"Worker single snapshot write"));
  return results;
 }
 test('Phase 4: Atom, media and Worker storage',async()=>phase4checks());

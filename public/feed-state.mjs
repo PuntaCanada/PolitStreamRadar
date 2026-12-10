@@ -28,4 +28,4 @@ export function reconcile(old,results,now){
  return {updatedAt:now,items,sources,archive:[...archive.values()].filter(x=>Date.parse(x.lastSeen)>=cutoff)};
 }
 
-export function displayItems(data,now){return data.items.filter(x=>!["live","upcoming"].includes(x.state)||Number.isFinite(Date.parse(x.checkedAt))&&Date.parse(x.checkedAt)>=now-15*60000)}
+export function displayItems(data,now){return data.items.filter(x=>{const t=Date.parse(x.checkedAt);return Number.isFinite(t)&&t<=now+60000&&t>=now-(["live","upcoming"].includes(x.state)?15*60000:24*3600000)})}
