@@ -21,3 +21,14 @@ export async function discover(config,data,now,claim,search,lookup,normalize){
 export function leaseDue(row,now){return !row||((row.pending_until||0)<=now&&(row.retry_after||0)<=now&&(row.expires_at||0)<=now+86400000)}
 
 export function leaseSeconds(s){return typeof s==="string"&&/^\d{1,8}$/.test(s)&&Number(s)>=60&&Number(s)<=31536000?Number(s):null}
+
+export async function resolveHint(config,data,hint,lookup,normalize,now){
+ const c=hint&&config.find(c=>c.enabled&&c.platform==="youtube"&&c.id===hint.channelId);
+ if(!c||!/^[\w-]{11}$/.test(hint.videoId)||!Number.isFinite(Date.parse(hint.receivedAt))||Date.parse(hint.receivedAt)>Date.parse(now)||Date.parse(hint.receivedAt)<Date.parse(now)-600000)return data;
+ try{
+  const result=await lookup([hint.videoId]);if(!Array.isArray(result.items))throw Error("Invalid details");
+  const v=result.items.find(x=>x.id===hint.videoId&&x.snippet?.channelId===c.id),row=v?normalize(v):null;
+  if(!row||row.id!=="youtube-"+hint.videoId)return data;
+  return {...data,items:[...data.items.filter(x=>x.id!==row.id),{...row,sourceId:c.id,creator:c.creator,checkedAt:now,liveCheckedAt:now}]};
+ }catch{return data}
+}

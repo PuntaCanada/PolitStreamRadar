@@ -46,8 +46,8 @@ export async function handleWebSub(request,env){
  let body;try{body=await limitedBody(request)}catch{return reply(413)}
  try{
   if(!await verifySignature(body,request.headers.get('x-hub-signature'),env.WEBSUB_SECRET))return reply(403);
-  const hint=parseWebSubHint(new TextDecoder('utf-8',{fatal:true}).decode(body),allow);if(!hint)return reply(400);
-  const now=Date.now(),slot=Math.floor(now/600000);
+  const xml=new TextDecoder('utf-8',{fatal:true}).decode(body),hint=parseWebSubHint(xml,allow);if(!hint)return reply(400);
+  const now=Date.now(),slot=Math.floor(now/600000);if(!freshNotification(xml,now))return reply(204);
   const lease=await env.STATE_DB.prepare('SELECT expires_at FROM websub_leases WHERE channel_id=?').bind(hint.channelId).first();
   if(!lease||lease.expires_at<=now)return reply(403);
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -74,4 +74,10 @@ export async function readHint(env,now){
  if(!webSubEnabled(env))return null;
  const r=await env.STATE_DB.prepare('SELECT channel_id,video_id,received_at FROM websub_events WHERE slot>=? AND slot<=? AND received_at>? AND received_at<=? ORDER BY slot DESC LIMIT 1').bind(Math.floor(now/600000)-1,Math.floor(now/600000),now-600000,now).first();
  return r?{channelId:r.channel_id,videoId:r.video_id,receivedAt:new Date(r.received_at).toISOString()}:null;
+}
+
+export function freshNotification(xml,now){
+ const header=xml.split(/<entry(?:\s|>)/)[0],m=header.match(/<updated>([^<]{1,60})<\/updated>/);
+ const t=m?Date.parse(m[1]):NaN;
+ return Number.isFinite(t)&&t>=now-3600000&&t<=now+120000;
 }

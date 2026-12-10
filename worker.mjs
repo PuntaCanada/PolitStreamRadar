@@ -4,7 +4,7 @@ import {validChannels} from './public/feed-state.mjs';
 import {chooseBatch,mergeBatch} from './public/scheduler.mjs';
 import {sortFeed,youtube} from './public/core.mjs';
 import {recheckYoutube} from './scripts/live-check.mjs';
-import {discover} from './scripts/discovery.mjs';
+import {discover,resolveHint} from './scripts/discovery.mjs';
 import {handleWebSub,webSubEnabled,chooseHint,renewOne,readHint} from './scripts/websub.mjs';
 export async function refreshStored(env,collectFn,fetcher,now){
  const stored=await env.FEED_KV.get("feed","json");
@@ -23,6 +23,7 @@ export async function refreshStored(env,collectFn,fetcher,now){
   for(const x of prior.items){if(x.platform==='youtube'&&['live','upcoming'].includes(x.state)&&valid.has(x.sourceId)&&!present.has(x.id)&&Date.parse(x.checkedAt)>=Date.parse(now)-900000)data.items.push(x)}
   const request=async ids=>{const q=new URLSearchParams({part:'snippet,liveStreamingDetails,status,contentDetails',id:ids.join(','),key:env.YOUTUBE_API_KEY});const r=await fetcher('https://www.googleapis.com/youtube/v3/videos?'+q,{signal:AbortSignal.timeout(10000),redirect:'error'});if(!r.ok)throw Error('Live check failed');return r.json()};
   data=await recheckYoutube(config,data,request,youtube,now);
+  if(hint)data=await resolveHint(config,data,hint,request,youtube,now);
   if(env.DISCOVERY_ENABLED==='true'&&env.STATE_DB){
    try{data=await discover(config,data,now,async slot=>(await env.STATE_DB.prepare('INSERT OR IGNORE INTO discovery_slots(slot) VALUES(?)').bind(slot).run()).meta.changes===1,async id=>{const q=new URLSearchParams({part:'snippet',channelId:id,eventType:'live',type:'video',maxResults:'50',key:env.YOUTUBE_API_KEY});const r=await fetcher('https://www.googleapis.com/youtube/v3/search?'+q,{signal:AbortSignal.timeout(10000),redirect:'error'});if(!r.ok)throw Error('Search failed');return r.json()},request,youtube)}catch{}
   }
