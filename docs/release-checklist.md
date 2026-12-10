@@ -58,3 +58,9 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Erneutes geschütztes Audit aller 75 aktiven Profile laut Betreiber erfolgreich: 64 YouTube, 11 Twitch, null review/failed, vier Provider-Anfragen.
 - [x] Manuelle private Feed-Vorschau vorbereitet.
 - [ ] Echte geschützte Feed-Vorschau, Browser-/CPU-/Wall-Time-Prüfung. Nicht aufgelöste Profile vor eventueller Reaktivierung separat verifizieren. Redaktionelle Eignung, Last-/Kontingentprüfung, Hook-Rotation und Freigabe bleiben offen.
+
+## Private Vorschau – 10.12.2026
+- [x] Echte erste Feed-Vorschau laut Betreiber: preview_connected, 58 Inhalte, 4/4 Quellen.
+- [x] Kompakte Karten, deutsche Zeit, Plattformkennzeichen, lokale Filter und begrenzte manuelle Gruppen implementiert.
+- [ ] Neue Darstellung im echten Browser prüfen, Original-Linkziele stichprobenartig öffnen, erweiterte Gruppe und Ressourcen messen.
+- [ ] Hook-Rotation, redaktionelle Eignung, vollständige Testsuite und Last-/Kontingentprüfung, ausdrückliche Freigabe. workers_dev=false und preview_urls=false bleiben unverändert.
