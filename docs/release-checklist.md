@@ -135,3 +135,13 @@ Aktualisiert die historischen offenen Punkte zur reinen KV-Ladeprüfung und den 
 - [x] Genehmigte private Lean-Aktivierung explizit in wrangler.jsonc hinterlegt; Runtime-Fail-closed, Beispielkonfiguration, Freigabe-/Sammlungssperren, Access-Logik und Quoten unverändert.
 - [x] Regressionstests für Produktionskonfiguration, Sperren, Bindings, Observability und Secrets-Trennung ergänzt.
 - [ ] Nächstes geschütztes Deployment und Flag-Persistenz real bestätigen, Access-Negativtest und Browserprüfung durchführen; nur gültige vorhandene Snapshots laden. Kein automatischer oder öffentlicher Betrieb.
+
+## Design-Echttest und Phase 2
+- [x] Designversion f76c297f: 20/20 HTTP 200, 75/75 Quellen, 1054 Inhalte, null Wiederholungen/Fehler.
+- [x] Desktop-Karten, Hellmodus, dunkle Systemdarstellung und mobile Chrome-Grunddarstellung bestätigt; Betreiber hat mobile Karten betrachtet.
+- [x] Versionsmedian 2,28 ms; Aggregat über zwei Versionen 23 Invocations, 43 Subrequests, 23 Access, 0 Fehler, 103 ms Wall Time, 100 % Asset-Cache-Hit; keine Provider-Hosts sichtbar.
+- [x] Phase 2: standardmäßig eingeklappte technische Verwaltung, sichtbarer KV-Ladebutton, Schnellfilter und Reset, Plattformkennzeichen, deutsche Zahlen und ausgerichtete Karten.
+- [x] 45 gezielte simulierte JS-Testcallbacks einschließlich 3 neuer Tests und HTML-/Script-Integration bestanden.
+- [ ] Dauerhafte Wrangler-Flag-Persistenz nach Code-Deployment, Access-Negativtest der neuen Version, Phase-2-Browserprüfung und isolierte CPU-Spitzen.
+- [ ] Manuelle Tastatur-/Such-/Plattform-/Kanal-/Leerzustands-/Reset-Tests, vollständige WCAG-/Screenreader-/Kontrastprüfung, echter Smartphone-Test, vollständige native Node-/JWT-Suite und rechtliche Freigabe.
+- [ ] Automatische Sammlung und öffentliche Freigabe bleiben gesperrt; keine zusätzlichen Runner oder Kosten.
