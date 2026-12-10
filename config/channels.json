@@ -163,5 +163,93 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "id": "UCv1WDP5EiipMQ__C4Cg6aow",
+    "name": "Jung & Naiv",
+    "creator": "jung-naiv",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCv1WDP5EiipMQ__C4Cg6aow",
+    "evidence": "https://www.youtube.com/channel/UCv1WDP5EiipMQ__C4Cg6aow",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCZMsvbAhhRblVGXmEXW8TSA",
+    "name": "WELT Nachrichtensender",
+    "creator": "welt",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCZMsvbAhhRblVGXmEXW8TSA",
+    "evidence": "https://www.youtube.com/channel/UCZMsvbAhhRblVGXmEXW8TSA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCwyiPnNlT8UABRmGmU0T9jg",
+    "name": "phoenix",
+    "creator": "phoenix",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCwyiPnNlT8UABRmGmU0T9jg",
+    "evidence": "https://www.youtube.com/channel/UCwyiPnNlT8UABRmGmU0T9jg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCiTJladOHCMkKndVBsn23VQ",
+    "name": "Vermietertagebuch – Alexander Raue",
+    "creator": "vermietertagebuch",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCiTJladOHCMkKndVBsn23VQ",
+    "evidence": "https://www.youtube.com/channel/UCiTJladOHCMkKndVBsn23VQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCOQFfcGRc886dXP2Oyt5OEg",
+    "name": "Tim Kellner",
+    "creator": "tim-kellner",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCOQFfcGRc886dXP2Oyt5OEg",
+    "evidence": "https://www.youtube.com/channel/UCOQFfcGRc886dXP2Oyt5OEg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UC8PeBxhbnTqKQ6P161s3_Jw",
+    "name": "Hoss & Hopf",
+    "creator": "hoss-hopf",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UC8PeBxhbnTqKQ6P161s3_Jw",
+    "evidence": "https://www.youtube.com/channel/UC8PeBxhbnTqKQ6P161s3_Jw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "massengeschmack",
+    "name": "Massengeschmack-TV",
+    "creator": "massengeschmack",
+    "platform": "twitch",
+    "url": "https://www.twitch.tv/massengeschmack",
+    "evidence": "https://www.youtube.com/channel/UCj089h5WsDdh1q8t54K3ZCw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "staiy",
+    "name": "Staiy",
+    "creator": "staiy",
+    "platform": "twitch",
+    "url": "https://www.twitch.tv/staiy",
+    "evidence": "https://podcasts.apple.com/de/podcast/diemeinungsmache/id1692727072",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

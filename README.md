@@ -7,13 +7,13 @@ Unveröffentlichte Grundversion eines deutschsprachigen Verzeichnisses politisch
 ## Betrieb
 Node.js 22+; npm test; npm run update; Verzeichnis public/ statisch bereitstellen. Keine npm-Abhängigkeiten.
 config/channels.json enthält recherchierte Kanäle mit YouTube-ID bzw. Twitch-Login, Creator-Zuordnung, Beleg, Prüfdatum und Aktivierungsstatus. public/data/channels.json ist der öffentliche Spiegel. Kriterien: public/criteria.html.
-YouTube Data API v3: channels.list, playlistItems.list (Uploads), videos.list. YOUTUBE_API_KEY erforderlich. Beschränkte Abdeckung der jüngsten 50 Playlist-Einträge; geplante/live Videos, die dort noch nicht gelistet sind, fehlen.
+YouTube Data API v3: channels.list, playlistItems.list (Uploads), videos.list. YOUTUBE_API_KEY für bestätigten Live-Status erforderlich; offizieller Atom-Feed als Fallback ohne Schlüssel. Beschränkte Abdeckung der jüngsten 50 Playlist-Einträge; geplante/live Videos, die dort noch nicht gelistet sind, fehlen.
 Twitch Helix: users, streams, videos (Archive). TWITCH_CLIENT_ID und TWITCH_CLIENT_SECRET erforderlich.
 Kick: offizieller v2-Livestream-Endpunkt dokumentiert (https://github.com/KickEngineering/KickDevDocs/blob/main/apis/livestreams.md); Adapter für Live-Abruf mit UUID und begrenzter Cursor-Paginierung implementiert; Live-Test mit App-Token steht aus. Kein inoffizieller VOD-Scraper.
 Keine Zugangsdaten einchecken. Fehler pro Quelle ohne Geheimnisse anzeigen; keine Live-Anzeige aus fehlerhaftem Abruf. Keine unkontrollierten Scraper.
 
 ## Freigabestatus
-15 recherchierte Plattformprofile, davon 15 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
+23 recherchierte Plattformprofile, davon 23 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
 
 ## Standards
 Budget 0 Euro, mobil, Dark/Light, Nach-oben, Sicherheitsheader, Tests ohne Zusatzpakete, keine neuen Runner. Zentrale WEBSITE-STANDARDS.md bisher nicht abrufbar; Abgleich vor Veröffentlichung. Kein produktiver Rollout ohne Tests, Quellenprüfung und Betreiberangaben.
@@ -23,3 +23,6 @@ YouTube: channels.list und videos.list in 50er-Batches, Upload-Playlist je Kanal
 
 ## Phase 3
 Lokale Favoriten, explizit bestätigte Multistream-Gruppen (anfangs leer), Kick-Live-Adapter und regelmäßiges Neuladen des vorhandenen JSON im Browser. Automatisierungsplan: docs/automation.md. Noch kein Cloudflare-Deployment oder laufender Quellenabruf.
+
+## Phase 4
+Worker mit statischen Assets, KV und Cron vorbereitet (wrangler.example.jsonc, keine Deployment-Automatik). Gemeinsamer Import für CLI und Worker, 44 externe Abrufe je Lauf maximal; Atom-Fallback kennzeichnet Uploads ohne Live-Prüfung. YouTube-Vorschaubilder nur nach Aktivierung, Videodauer nur wenn API-Daten vorliegen. Favoriten zwischen Tabs derselben Origin synchronisiert. Die ältere Kontingentschätzung für elf Kanäle ist historisch; aktuell 17 YouTube-Kanäle, 35 Einheiten je voller API-Abfrage, bei 10 Minuten 5040/Tag ohne Wiederholungen. Details: docs/automation.md.
