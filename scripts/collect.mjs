@@ -29,7 +29,7 @@ if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
   for(const r of batch){
    try{
     const ch=channels.find(c=>c.id===r.channel.id),uploads=ch?.contentDetails?.relatedPlaylists?.uploads;if(!uploads)throw Error();
-    const p=(await yt('playlistItems',{part:'contentDetails',playlistId:uploads,maxResults:'50'})).items;if(!Array.isArray(p))throw Error();
+    const p=(await yt('playlistItems',{part:'contentDetails',playlistId:uploads,maxResults:'15'})).items;if(!Array.isArray(p))throw Error();
     for(const item of p){const id=item.contentDetails?.videoId;if(!/^[\w-]{11}$/.test(id))throw Error();if(byVideo.has(id)&&byVideo.get(id)!==r)throw Error();byVideo.set(id,r)}
     ready.add(r);
    }catch{broken.add(r)}
@@ -41,16 +41,6 @@ if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
   }
   for(const r of ready)if(!broken.has(r))r.status='ok';else r.rows=[];
  }
-}
-// Official Atom feed provides uploads without asserting live status.
-for(const r of y.filter(r=>r.status!=='ok')){
- try{
-  const response=await fetch(feedTopic(r.channel.id),{signal:AbortSignal.timeout(10000),redirect:'error'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const length=Number(response.headers.get('content-length'));if(length>250000)throw Error('Feed too large');
-  const xml=await response.text();
-  r.rows=atomEntries(xml,r.channel);r.status='partial';
- }catch{r.rows=[]}
 }
 for(const batch of chunks(t,100)){
  try{
@@ -82,6 +72,16 @@ if(k.length){
    for(const f of found){const r=batch.find(r=>r.channel.id===f.channel.id);r.rows=f.rows.filter(safeLink);r.status=f.status}
   }
  }catch{}
+}
+// Official Atom feed provides uploads without asserting live status.
+for(const r of y.filter(r=>r.status!=='ok')){
+ try{
+  const response=await fetch(feedTopic(r.channel.id),{signal:AbortSignal.timeout(10000),redirect:'error'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const length=Number(response.headers.get('content-length'));if(length>250000)throw Error('Feed too large');
+  const xml=await response.text();
+  r.rows=atomEntries(xml,r.channel);r.status='partial';
+ }catch{r.rows=[]}
 }
 const data=reconcile(old,results,now);data.items=sortFeed(data.items);data.youtubeUnits=units;
 return data;
