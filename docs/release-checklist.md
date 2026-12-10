@@ -46,5 +46,7 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 ## Aktueller Freigabestand
 - [x] 78 Plattformprofile (64 YouTube, 14 Twitch), 73 Creators; Filter und Registry bereinigt.
 - [x] D1-Migrationen und geschützte Einzeltests für YouTube/Twitch laut Betreiber erfolgreich.
-- [ ] Geschützten gemeinsamen Stichprobenabruf ausführen; alle Quellen und Identitäten prüfen.
+- [x] Geschützter gemeinsamer echter Stichprobenabruf laut Betreiber am 10.12.2026 erfolgreich: 4/4 Profile, 58 Inhalte, 0 Fehler.
+- [x] Geschütztes vollständiges Identitätsaudit vorbereitet.
+- [ ] Geschütztes vollständiges Audit tatsächlich ausführen, alle Quellenidentitäten und redaktionelle Eignung prüfen; offengelegten Deploy-Hook absichern.
 - [ ] Vollständige Node-/Browser-/CPU-/Kontingentprüfung, rechtliche Freigabe und ausdrückliche öffentliche Freigabe. Automatische Abrufe bleiben deaktiviert.
