@@ -23,3 +23,5 @@ Budget 0 Euro, mobil, Dark/Light, Nach-oben, PWA, Sicherheitsheader, noindex bis
 Gesamtfeed am 10.12.2026 real bestätigt: 75/75, 1063 Inhalte, 0 Fehler. Median-CPU 11,83 ms ist Freigabeblocker. CPU-Optimierung, manuelle Ein-Klick-Aktualisierung und opt-in private KV-Speicherung vorbereitet; Speicherflag standardmäßig deaktiviert, keine automatische Sammlung. Details: docs/audit-2026-12-10.md.
 
 CPU-Nachmessung 8a7f2768: Median 8,61 ms. Geschützter CPU-schonender Vergleichsmodus `/_test/preview?batch=lean`: 20 kleine providerreine Gruppen, ein manueller Klick, 75 Profile, kein KV; echte Messung ausstehend. Bisheriger 8-Gruppen-Modus bleibt verfügbar.
+
+Lean-Echttest: 75/75 Profile, 20/20 Gruppen, 1063 Inhalte, Median-CPU 5,57 ms (4db5cba2). Private KV-Speicherung für lean mit D1-Kontingentzähler vorbereitet; PSR_LEAN_KV_ENABLED standardmäßig aus, Migration 0006 und reale Speicher-/CPU-Prüfung ausstehend. Details im Audit.

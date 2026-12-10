@@ -45,3 +45,6 @@ CPU-Nachmessung b4ec38a6: Median 8,87 ms (vorher 11,83 ms), 0 % Fehlerrate; aggr
 
 ## CPU-schonender Vergleichsmodus
 8a7f2768 Median 8,61 ms, neun Invocations, 0 % Fehlerrate. Geschützte /_test/preview?batch=lean öffnen und einmal „Alle 75 Profile aktualisieren“ klicken. 20 disjunkte providerreine Gruppen (16x4 YouTube, Twitch 3/3/3/2), 12 Provider-Requests je Gruppe, kein KV auch bei Legacy-Flag. Bisheriger Acht-Gruppen-Modus unverändert verfügbar. Nach dem Abruf neue Version in Metrics isolieren, CPU-Spitzen und Laufzeit prüfen. Kontingentberechnung siehe Audit.
+
+## Lean-KV (noch deaktiviert)
+Echttest 20/20, 75/75, 1063 Inhalte, 0 Fehler; 4db5cba2 Median 5,57 ms. Vor separater Aktivierung: Restkontingente prüfen, Migration 0006_private_lean_quota.sql auf bestehender STATE_DB anwenden, erst nach ausdrücklicher Freigabe PSR_LEAN_KV_ENABLED=true setzen. Geschützter Pfad batch=lean&persist=1; manuell speichern/laden; 5 Schreibversuche und 50 Leseversuche je Gruppe/UTC-Tag, 5 Minuten Schreibabstand, TTL 24 h, LIVE/Geplant 15 min. Normale Vorschau ohne Speicher weiterhin verfügbar. Details im Audit.

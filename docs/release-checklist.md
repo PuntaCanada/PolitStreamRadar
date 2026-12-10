@@ -89,3 +89,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] 8a7f2768 Median 8,61 ms und Ressourcenmessung dokumentiert.
 - [x] 20 providerreine Gruppen, Ein-Klick-Abruf und KV-Ausschluss vorbereitet.
 - [ ] Echtprüfung 20/20, 75/75, CPU-Median möglichst <5 ms, Spitzen und Laufzeit, accountweite Quoten. KV und öffentliche Freigabe bleiben deaktiviert.
+
+## Lean-Persistenz
+- [x] Echter Lean-Abruf 20/20, 75/75, 1063 Inhalte, Median 5,57 ms, 0 Fehler dokumentiert.
+- [x] Versionierte Snapshots und atomare Quotenbegrenzung vorbereitet, separates Flag standardmäßig aus.
+- [ ] Migration 0006 auf bestehender D1 separat freigeben/anwenden, Kontoquoten und CPU-Spitzen prüfen, kontrollierten echten Schreib-/Lesetest durchführen. Keine automatische Sammlung oder öffentliche Freigabe.
