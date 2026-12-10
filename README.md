@@ -13,7 +13,7 @@ Kick: offizieller v2-Livestream-Endpunkt dokumentiert (https://github.com/KickEn
 Keine Zugangsdaten einchecken. Fehler pro Quelle ohne Geheimnisse anzeigen; keine Live-Anzeige aus fehlerhaftem Abruf. Keine unkontrollierten Scraper.
 
 ## Freigabestatus
-23 recherchierte Plattformprofile, davon 23 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
+33 recherchierte Plattformprofile, davon 33 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
 
 ## Standards
 Budget 0 Euro, mobil, Dark/Light, Nach-oben, Sicherheitsheader, Tests ohne Zusatzpakete, keine neuen Runner. Zentrale WEBSITE-STANDARDS.md bisher nicht abrufbar; Abgleich vor Veröffentlichung. Kein produktiver Rollout ohne Tests, Quellenprüfung und Betreiberangaben.
@@ -26,3 +26,6 @@ Lokale Favoriten, explizit bestätigte Multistream-Gruppen (anfangs leer), Kick-
 
 ## Phase 4
 Worker mit statischen Assets, KV und Cron vorbereitet (wrangler.example.jsonc, keine Deployment-Automatik). Gemeinsamer Import für CLI und Worker, 44 externe Abrufe je Lauf maximal; Atom-Fallback kennzeichnet Uploads ohne Live-Prüfung. YouTube-Vorschaubilder nur nach Aktivierung, Videodauer nur wenn API-Daten vorliegen. Favoriten zwischen Tabs derselben Origin synchronisiert. Die ältere Kontingentschätzung für elf Kanäle ist historisch; aktuell 17 YouTube-Kanäle, 24 Einheiten je voller API-Abfrage, bei 10 Minuten 3456/Tag ohne Wiederholungen. Details: docs/automation.md.
+
+## Phase 5
+Gestaffelter Worker-Abruf (8 YouTube/5 Twitch/1 Kick pro 10 Minuten), Quellenstatus, PWA-Basis, SEO-Prüfgenerator, Freigabecheck. Aktuell 27 YouTube-Kanäle. Keine Live-Garantie zwischen Abrufen. Siehe docs/automation.md, docs/platforms.md und docs/release-checklist.md. Historische Kontingentangaben der Phase 4 gelten nicht mehr für die vollständige Liste. Keine Veröffentlichung.

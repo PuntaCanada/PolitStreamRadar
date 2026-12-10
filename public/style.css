@@ -2,3 +2,5 @@
 .favorite-filter{display:flex;align-items:center;gap:8px}.favorite-filter input{width:auto}#channels li{margin:.5rem 0}#channels button{padding:3px 10px}.item button{margin-top:8px}
 
 .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.item a{overflow-wrap:anywhere}.favorite-filter{min-height:44px}.item button,#channels button{min-height:44px}.item{min-width:0} @media(max-width:650px){.feed{grid-template-columns:1fr}.filters{margin:16px 0}.item{padding:14px}.top{bottom:calc(16px + env(safe-area-inset-bottom))}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important}}.item a{display:inline-block;min-height:44px;padding-block:9px}#channels button{min-width:44px}#sources li{overflow-wrap:anywhere}.item:target{outline:3px solid var(--accent);outline-offset:3px}input[type=checkbox]{min-width:20px;min-height:20px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

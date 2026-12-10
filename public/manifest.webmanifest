@@ -1,0 +1,19 @@
+{
+  "name": "PolitStreamRadar",
+  "short_name": "PolitStreamRadar",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "de",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#075985",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
