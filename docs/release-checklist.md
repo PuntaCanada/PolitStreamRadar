@@ -38,3 +38,7 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] 75 belegte Plattformzuordnungen; Teil-Revalidierung dokumentiert
 - [x] Worker-Freigabesicherung, Cron-Lease, Monitor-Frischeprüfung und Regressionstests ergänzt
 - [ ] Alle Altprofile über offizielle APIs prüfen; vollständige Testsuite, echte Worker-/D1-/CPU-/Browser-/Hub-Tests, rechtliche Freigabe, zentralen Website-Standard, externe Überwachung und ausdrückliche Produktivfreigabe abschließen
+
+## Phase 11
+- [x] 81 belegte Profile, API-Audit und explizite YouTube-Seitengröße, getrennte Twitch-Live-Abfrage ohne redundante Stream-Abfrage im Worker-Import, API-Konfigurationsstatus in Health
+- [ ] Audit mit echten Zugangsdaten für alle Profile, Identitätsabweichungen redaktionell prüfen, reale CPU-/D1-/Browser-/Hub-Tests, zentrale Standardsdatei, Rechtsprüfung und externe Überwachung vor Freigabe. Keine Produktionsaktivierung.

@@ -1,4 +1,5 @@
 import {releaseApproved,cronAllowed,claimCron,releaseCron} from './scripts/release.mjs';
+import {operationalStatus} from './scripts/readiness.mjs';
 import {healthSnapshot} from './scripts/health.mjs';
 import {collect} from './scripts/collect.mjs';
 import {budgetedFetch} from './public/media.mjs';
@@ -19,9 +20,9 @@ export async function refreshStored(env,collectFn,fetcher,now){
  const prior=stored||{items:[],sources:[],archive:[]};
  let hint=null;if(webSubEnabled(env)){try{hint=chooseHint(await readHint(env,Date.parse(now)),config.filter(c=>c.enabled&&c.platform==='youtube').map(c=>c.id),Date.parse(now))}catch{}}
  const bounded=fetcher?budgetedFetch(fetcher,45):fetcher;
- const fresh=await collectFn(chooseBatch(config,prior,hint),prior,env,bounded?budgetedFetch(bounded,35):bounded,now);
+ const fresh=await collectFn(chooseBatch(config,prior,hint),prior,{...env,PSR_SEPARATE_TWITCH_LIVE:true},bounded?budgetedFetch(bounded,35):bounded,now);
  if(bounded)fetcher=bounded;
- let data=mergeBatch(config,prior,fresh,now);
+ let data=mergeBatch(config,prior,fresh,now);data.apiConfiguration=operationalStatus(env,config);
  if(env.YOUTUBE_API_KEY){
   const valid=new Set(config.filter(c=>c.enabled&&c.platform==='youtube').map(c=>c.id)),present=new Set(data.items.map(x=>x.id));
   for(const x of prior.items){if(x.platform==='youtube'&&['live','upcoming'].includes(x.state)&&valid.has(x.sourceId)&&!present.has(x.id)&&Date.parse(x.checkedAt)>=Date.parse(now)-900000)data.items.push(x)}

@@ -44,3 +44,6 @@ Gestaffelter Worker-Abruf (8 YouTube/5 Twitch/1 Kick pro 10 Minuten), Quellensta
 
 ## Phase 10
 75 Plattformprofile (58 YouTube, 14 Twitch, 3 Kick), 69 Anbieter. Freigabeflag wird nun tatsächlich für Worker-HTTP-Routen und Cron erzwungen; atomare D1-Cron-Sperre (Migration 0005), fairere Nachprüfung unbekannter YouTube-IDs bei Fehlern und unabhängige Frischeprüfung im Monitoring. Teil-Revalidierung dokumentiert. Nicht veröffentlicht.
+
+## Phase 11
+81 Plattformprofile (64 YouTube, 14 Twitch, 3 Kick), 75 Anbieter. Schreibgeschütztes API-Audit npm run audit:sources, explizite YouTube-Batchgröße, weniger redundante Twitch-Aufrufe und Health-Konfigurationsstatus. Noch keine Produktivfreigabe.

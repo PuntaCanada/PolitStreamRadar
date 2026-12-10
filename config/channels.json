@@ -823,5 +823,71 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCyw8Tkb44AGA2eB8K9fRioQ",
+    "name": "Weichreite TV",
+    "creator": "weichreite-tv",
+    "url": "https://www.youtube.com/channel/UCyw8Tkb44AGA2eB8K9fRioQ",
+    "evidence": "https://www.youtube.com/channel/UCyw8Tkb44AGA2eB8K9fRioQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UC-uCV5UTtCwrjnFalOfhLkg",
+    "name": "Björn Banane",
+    "creator": "bjoern-banane",
+    "url": "https://www.youtube.com/channel/UC-uCV5UTtCwrjnFalOfhLkg",
+    "evidence": "https://www.youtube.com/channel/UC-uCV5UTtCwrjnFalOfhLkg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCqLv2nTsMB_FXtQRFNXjWhA",
+    "name": "Geld für die Welt – Maurice Höfgen",
+    "creator": "geld-fuer-die-welt",
+    "url": "https://www.youtube.com/channel/UCqLv2nTsMB_FXtQRFNXjWhA",
+    "evidence": "https://www.youtube.com/channel/UCqLv2nTsMB_FXtQRFNXjWhA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCOOc_k7pKmmjq8qtGLjBW5A",
+    "name": "Meinungsmache",
+    "creator": "meinungsmache",
+    "url": "https://www.youtube.com/channel/UCOOc_k7pKmmjq8qtGLjBW5A",
+    "evidence": "https://www.youtube.com/channel/UCOOc_k7pKmmjq8qtGLjBW5A",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCO54vlI90U-ke5uRyYB2b4g",
+    "name": "Klartext Winkler",
+    "creator": "klartext-winkler",
+    "url": "https://www.youtube.com/channel/UCO54vlI90U-ke5uRyYB2b4g",
+    "evidence": "https://www.youtube.com/channel/UCO54vlI90U-ke5uRyYB2b4g",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UC_Vlh_4LvtR7VxOt8yRoPNA",
+    "name": "FreiheitsDebatte",
+    "creator": "freiheitsdebatte",
+    "url": "https://www.youtube.com/channel/UC_Vlh_4LvtR7VxOt8yRoPNA",
+    "evidence": "https://www.youtube.com/channel/UC_Vlh_4LvtR7VxOt8yRoPNA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

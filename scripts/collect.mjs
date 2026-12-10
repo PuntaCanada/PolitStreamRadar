@@ -24,7 +24,7 @@ async function helix(path,params){
 }
 if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
  for(const batch of chunks(y,50)){
-  let channels;try{channels=(await yt('channels',{part:'contentDetails',id:batch.map(r=>r.channel.id).join(',')})).items;if(!Array.isArray(channels))throw Error()}catch{continue}
+  let channels;try{const response=await yt('channels',{part:'contentDetails',maxResults:'50',id:batch.map(r=>r.channel.id).join(',')});channels=response.items;if(!Array.isArray(channels)||response.nextPageToken)throw Error()}catch{continue}
   const byVideo=new Map(),ready=new Set(),broken=new Set();
   for(const r of batch){
    try{
@@ -49,7 +49,7 @@ for(const batch of chunks(t,100)){
   const byLogin=new Map(users.map(u=>[u.login,u])),params=new URLSearchParams({first:'100'});
   for(const r of batch){const u=byLogin.get(r.channel.id);if(u)params.append('user_id',u.id)}
   if(!params.has('user_id'))continue;
-  const streams=(await helix('streams',params)).data;if(!Array.isArray(streams))throw Error();
+  const streamResponse=env.PSR_SEPARATE_TWITCH_LIVE===true?{data:[]}:await helix('streams',params);const streams=streamResponse.data;if(!Array.isArray(streams)||streamResponse.pagination?.cursor)throw Error();
   for(const r of batch){
    const u=byLogin.get(r.channel.id);if(!u)continue;
    try{const videos=(await helix('videos',{user_id:u.id,type:'archive',first:'50'})).data;if(!Array.isArray(videos))throw Error();
