@@ -1,5 +1,5 @@
 import {matchingTwitchUser} from '../public/twitch-identity.mjs';
-import {twitch,sortFeed,safeLink} from '../public/core.mjs';
+import {twitch,sortFeed,dedupeFeed,safeLink} from '../public/core.mjs';
 const failureCodes=new Set(['credentials_missing','invalid_token','invalid_response','pagination_incomplete','identity_mismatch','identity_not_returned','timeout','budget_exhausted','request_failed','http_401','http_403','http_429','http_4xx','http_5xx']);
 export class TwitchFailure extends Error {constructor(code){super('Twitch request failed');this.code=failureCodes.has(code)?code:'request_failed'}}
 export function twitchErrorCode(error){
@@ -25,7 +25,7 @@ export async function readTwitchStreams(ids,request){
  }
  throw new TwitchFailure('pagination_incomplete');
 }
-export async function collectTwitchBatch(batch,ensureToken,request,separateLive=false){
+export async function collectTwitchBatch(batch,ensureToken,request,separateLive=false,browserOrder=false){
  for(const r of batch)r.twitchDiagnostics={oauth:'not_checked',identity:'not_checked',live:'not_checked',archive:'not_checked'};
  try{await ensureToken()}catch(e){for(const r of batch)r.twitchDiagnostics.oauth=twitchErrorCode(e);return}
  for(const r of batch)r.twitchDiagnostics.oauth='ok';
@@ -42,7 +42,7 @@ export async function collectTwitchBatch(batch,ensureToken,request,separateLive=
    for(const v of response.data){if(!v||v.user_id!==u.id||v.type!=='archive')throw new TwitchFailure('invalid_response');const row=twitch(v,c);if(row&&safeLink(row))archiveRows.push(row);else throw new TwitchFailure('invalid_response')}
    d.archive='ok'; // Bounded first page only; an archive cursor is expected, not an error.
   }catch(e){d.archive=twitchErrorCode(e);archiveRows=[]}
-  r.rows=sortFeed([...liveRows,...archiveRows]);
+  r.rows=(browserOrder?dedupeFeed:sortFeed)([...liveRows,...archiveRows]);
   r.status=d.archive==='ok'&&(d.live==='ok'||d.live==='separate')?'ok':d.archive==='ok'||d.live==='ok'?'partial':'error';
  }
 }

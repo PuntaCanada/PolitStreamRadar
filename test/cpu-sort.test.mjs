@@ -1,4 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sortFeed} from '../public/core.mjs';
+import {sortFeed,dedupeFeed} from '../public/core.mjs';
 test('optimized sorting preserves live priority, upcoming order and duplicate winner',()=>{const r=(id,state,date)=>({id,state,date});const rows=[r('a','vod','2026-12-10T12:00:00Z'),r('a','live','2026-12-10T11:00:00Z'),r('b','upcoming','2026-12-10T14:00:00Z'),r('c','upcoming','2026-12-10T13:00:00Z'),r('d','video','2026-12-10T12:00:00Z'),r('d','video','2026-12-10T10:00:00Z')];assert.deepEqual(sortFeed(rows),[rows[1],rows[3],rows[2],rows[4]])});
+test('unsorted transport preserves exact duplicate winners, including equal dates and later live',()=>{const r=(id,state,date,title)=>({id,state,date,title});const d='2026-12-10T12:00:00Z';const rows=[r('z','video',d,'first'),r('a','vod',d,'archive'),r('z','video',d,'tie'),r('a','live',d,'live'),r('a','vod','2026-12-10T13:00:00Z','newer archive'),r('z','video','2026-12-10T13:00:00Z','newer video'),r('a','live',d,'last live')];assert.deepEqual(dedupeFeed(rows),[rows[5],rows[6]]);assert.deepEqual(sortFeed(dedupeFeed(rows)),sortFeed(rows))});
+test('unsorted dedup does not sort or parse unique timestamps',()=>{let reads=0;const rows=Array.from({length:400},(_,i)=>({id:String(i),state:'video',get date(){reads++;return '2026-12-10T12:00:00Z'}}));const out=dedupeFeed(rows);assert.equal(out.length,rows.length);assert.ok(out.every((x,i)=>x===rows[i]));assert.equal(reads,0)});

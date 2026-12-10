@@ -4,8 +4,8 @@ export const labels={live:'LIVE',upcoming:'Geplant',vod:'Aufzeichnung',video:'Vi
 const platforms={youtube:'YouTube',twitch:'Twitch'};
 export const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 export const key=(platform,id)=>platform+':'+id;
-const clock=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'short'});
-export const formatBerlin=value=>clock.format(new Date(value))+' Uhr';
+let clock;
+export const formatBerlin=value=>(clock??=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'short'})).format(new Date(value))+' Uhr';
 export function parsePreviewBatch(url){
  const q=new URL(url).searchParams,b=q.getAll('batch'),g=q.getAll('group');
  if(b.length>1||g.length>1)return null;

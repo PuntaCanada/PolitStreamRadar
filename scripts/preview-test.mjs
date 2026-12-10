@@ -32,7 +32,7 @@ export async function previewConnectionTest(request,env,fetcher=fetch,collector=
   if(storage.snapshot){try{const p=await readPrivateGroup(env.FEED_KV,batch.group,config);return p?jsonReply(p):jsonReply({code:'snapshot_missing'},404)}catch{return jsonReply({code:'storage_read_failed'},503)}}
   const credentials={YOUTUBE_API_KEY:env.YOUTUBE_API_KEY,TWITCH_CLIENT_ID:env.TWITCH_CLIENT_ID,TWITCH_CLIENT_SECRET:env.TWITCH_CLIENT_SECRET};
   const now=new Date().toISOString();
-  const data=await collector(config,{items:[],sources:[],archive:[]},credentials,budgetedFetch(fetcher,batch.budget),now);
+  const data=await collector(config,{items:[],sources:[],archive:[]},credentials,budgetedFetch(fetcher,batch.budget),now,batch.mode==='full'?{order:'browser'}:{});
   if(!Array.isArray(data?.sources)||!Array.isArray(data?.items)||data.items.length>batch.maxItems)return error(502,'invalid_collection');
   const expected=new Map(config.map(c=>[key(c.platform,c.id),c])),seen=new Map(),diagnostics=new Map();
   for(const s of data.sources){const k=key(s.platform,s.channelId);if(!expected.has(k)||seen.has(k)||!['ok','partial','error'].includes(s.status))return error(502,'invalid_collection');seen.set(k,s.status);if(s.platform==='twitch'&&s.twitchDiagnostics)diagnostics.set(k,s.twitchDiagnostics)}
@@ -40,7 +40,7 @@ export async function previewConnectionTest(request,env,fetcher=fetch,collector=
   for(const x of data.items){const k=key(x.platform,x.sourceId),c=expected.get(k);if(!c||seen.get(k)==='error'||!safeLink(x)||!Object.hasOwn(labels,x.state)||typeof x.title!=='string'||typeof x.id!=='string'||!Number.isFinite(Date.parse(x.date))||(x.platform==='youtube'?x.channelId!==c.id:String(x.channelId)!==c.platformAccountId)||(seen.get(k)==='partial'&&(x.platform==='youtube'?x.state!=='unknown':!(x.state==='live'&&diagnostics.get(k)?.live==='ok'||x.state==='vod'&&diagnostics.get(k)?.archive==='ok'))))return error(502,'invalid_collection')}
   const complete=data.sources.every(s=>s.status==='ok');
   if(batch.mode==='full'){
-   const payload=fullPayload(batch.group,config,data,data.items,now); // collector already deduplicates/sorts; browser merges/sorts.
+   const payload=fullPayload(batch.group,config,data,data.items,now); // collector deduplicates; browser merges/sorts.
    if(storage.persist){try{await savePrivateGroup(env.FEED_KV,batch.group,config,payload)}catch{return jsonReply({code:'storage_write_failed'},503)}}
    return jsonReply(payload,complete?200:502);
   }

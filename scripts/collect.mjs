@@ -1,9 +1,10 @@
 import {collectTwitchBatch,twitchJson,TwitchFailure} from './twitch-batch.mjs';
-import {youtube,sortFeed,safeLink} from '../public/core.mjs';
+import {youtube,sortFeed,dedupeFeed,safeLink} from '../public/core.mjs';
 import {atomEntries,budgetedFetch} from '../public/media.mjs';
 import {feedTopic} from '../public/features.mjs';
 import {validChannels,chunks,estimatedYoutubeUnits,reconcile} from '../public/feed-state.mjs';
-export async function collect(config,old,env,fetcher,now=new Date().toISOString()){
+export async function collect(config,old,env,fetcher,now=new Date().toISOString(),options={}){
+const browserOrder=options.order==='browser';
 validChannels(config);const fetch=budgetedFetch(fetcher,44);
 const results=config.map(channel=>({channel,rows:[],status:channel.enabled?'error':'disabled'}));
 const y=results.filter(r=>r.channel.platform==='youtube'&&r.channel.enabled),t=results.filter(r=>r.channel.platform==='twitch'&&r.channel.enabled);
@@ -45,7 +46,7 @@ if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
   for(const r of ready)if(!broken.has(r))r.status='ok';else r.rows=[];
  }
 }
-for(const batch of chunks(t,100))await collectTwitchBatch(batch,ensureToken,helix,env.PSR_SEPARATE_TWITCH_LIVE===true);
+for(const batch of chunks(t,100))await collectTwitchBatch(batch,ensureToken,helix,env.PSR_SEPARATE_TWITCH_LIVE===true,browserOrder);
 // Official Atom feed provides uploads without asserting live status.
 for(const r of y.filter(r=>r.status!=='ok')){
  try{
@@ -56,6 +57,6 @@ for(const r of y.filter(r=>r.status!=='ok')){
   r.rows=atomEntries(xml,r.channel);r.status='partial';
  }catch{r.rows=[]}
 }
-const data=reconcile(old,results,now);data.items=sortFeed(data.items);data.youtubeUnits=units;
+const data=reconcile(old,results,now);data.items=browserOrder?dedupeFeed(data.items):sortFeed(data.items);data.youtubeUnits=units;
 return data;
 }

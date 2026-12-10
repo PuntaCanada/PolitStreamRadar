@@ -40,3 +40,5 @@ Gruppe 1 nach Reparatur laut Betreiber erfolgreich (195 Inhalte, 13/13, 1 live, 
 
 ## CPU und vorbereitete private KV-Speicherung
 Gesamtfeed echt 75/75, 1063 Inhalte, 0 Fehler; Median-CPU 11,83 ms (f5885dac), Freigabeblocker. Nach geschütztem Deployment zunächst normaler Gesamtfeed ohne KV testen; Ein-Klick-Aktualisierung maximal acht manuelle POSTs. CPU je Aufruf messen. Private Speicherung ist vorbereitet, bleibt ohne PSR_PRIVATE_KV_ENABLED=true deaktiviert. Aktivierung erst separat nach Freigabe und Konto-/CPU-Prüfung. Details und Grenzen in docs/audit-2026-12-10.md.
+
+CPU-Nachmessung b4ec38a6: Median 8,87 ms (vorher 11,83 ms), 0 % Fehlerrate; aggregierte Messung, Ein-Klick-Ergebnis und CPU-Spitzen offen. Zweite Optimierung verlagert nur die Sortierung der deduplizierten JSON-Gruppen in den Browser, spart Mengenbildung bei leerer Historie und initialisiert den HTML-Zeitformatter erst bei Nutzung. KV aus lassen; nächste isolierte Echtmessung und vollständigen Ein-Klick-Abruf prüfen.

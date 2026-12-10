@@ -79,3 +79,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Echter Gesamtfeed 75/75, 8/8, 1063 Inhalte, 0 Fehler.
 - [x] CPU-Optimierung und manuelle Ein-Klick-Aktualisierung vorbereitet; private KV-Speicherung hinter deaktiviertem Flag.
 - [ ] Echter CPU-Test nach Optimierung (vorher Median 11,83 ms), KV-Restkontingent und private Speicherprüfung, vollständige Testsuite und Freigabe.
+
+## Zweite CPU-Optimierung
+- [x] Median 8,87 ms (b4ec38a6) und aggregierte Ressourcenmessung dokumentiert.
+- [x] Browser-Sortierung für JSON-Gruppen, lazy HTML-Zeitformatter und leere Historie optimiert.
+- [ ] Neuer vollständiger Ein-Klick-Echttest, isolierte CPU-Verteilung (Median möglichst <5 ms, Spitzen prüfen); KV bleibt deaktiviert.

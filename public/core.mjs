@@ -16,8 +16,13 @@ export function safeLink(x){
  return typeof x.url==="string"&&x.url===x.url.trim()&&(x.platform==="youtube"&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(x.url)||x.platform==="twitch"&&/^https:\/\/www\.twitch\.tv\/(?:[a-zA-Z0-9_]+|videos\/\d+)$/.test(x.url));
 }
 
+// Preserve the same duplicate winner rules for sorted and unsorted output.
+export function dedupeFeed(rows){
+ const m=new Map();
+ for(const x of rows){if(!x)continue;const old=m.get(x.id);if(!old||x.state==='live'||old.state!=='live'&&Date.parse(x.date)>Date.parse(old.date))m.set(x.id,x)}
+ return [...m.values()];
+}
 export function sortFeed(rows){
- const m=new Map(),rank={live:0,upcoming:1,video:2,vod:2,unknown:2};
- for(const x of rows){if(!x)continue;const date=Date.parse(x.date),old=m.get(x.id);if(!old||x.state==='live'||old.row.state!=='live'&&date>old.date)m.set(x.id,{row:x,date});}
- return [...m.values()].sort((a,b)=>rank[a.row.state]-rank[b.row.state]||(a.row.state==='upcoming'?a.date-b.date:b.date-a.date)||a.row.id.localeCompare(b.row.id)).map(x=>x.row);
+ const rank={live:0,upcoming:1,video:2,vod:2,unknown:2};
+ return dedupeFeed(rows).map(row=>({row,date:Date.parse(row.date)})).sort((a,b)=>rank[a.row.state]-rank[b.row.state]||(a.row.state==='upcoming'?a.date-b.date:b.date-a.date)||a.row.id.localeCompare(b.row.id)).map(x=>x.row);
 }
