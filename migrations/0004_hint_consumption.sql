@@ -1,0 +1,1 @@
+ALTER TABLE websub_events ADD COLUMN consumed_at INTEGER NOT NULL DEFAULT 0;

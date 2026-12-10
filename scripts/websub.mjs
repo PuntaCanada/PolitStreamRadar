@@ -83,10 +83,10 @@ export async function renewOne(env,config,now,fetcher){
 
 export async function readHint(env,now){
  if(!webSubEnabled(env))return null;
- const r=await env.STATE_DB.prepare('SELECT channel_id,video_id,received_at FROM websub_events WHERE slot>=? AND slot<=? AND received_at>? AND received_at<=? ORDER BY slot DESC LIMIT 1').bind(Math.floor(now/600000)-1,Math.floor(now/600000),now-600000,now).first();
+ const r=await env.STATE_DB.prepare('UPDATE websub_events SET consumed_at=? WHERE digest=(SELECT digest FROM websub_events WHERE slot>=? AND slot<=? AND received_at>? AND received_at<=? AND consumed_at=0 ORDER BY slot DESC LIMIT 1) AND consumed_at=0 RETURNING channel_id,video_id,received_at').bind(now,Math.floor(now/600000)-1,Math.floor(now/600000),now-600000,now).first();
  return r?{channelId:r.channel_id,videoId:r.video_id,receivedAt:new Date(r.received_at).toISOString()}:null;
 }
 
 export function freshNotification(xml,now){return notificationStamp(xml,now)!==null}
 
-export async function pruneReceipts(env,now){if(!webSubEnabled(env))return;const cutoff=now-7200000;await env.STATE_DB.batch([env.STATE_DB.prepare('DELETE FROM websub_receipts WHERE digest IN (SELECT digest FROM websub_receipts WHERE received_at<? ORDER BY received_at LIMIT 100)').bind(cutoff),env.STATE_DB.prepare('DELETE FROM websub_events WHERE slot<?').bind(Math.floor(cutoff/600000))]);}
+export async function pruneReceipts(env,now){if(!webSubEnabled(env))return;const cutoff=now-7200000;await env.STATE_DB.batch([env.STATE_DB.prepare('DELETE FROM websub_receipts WHERE digest IN (SELECT digest FROM websub_receipts WHERE received_at<? ORDER BY received_at LIMIT 100)').bind(cutoff),env.STATE_DB.prepare('DELETE FROM websub_events WHERE slot<?').bind(Math.floor(cutoff/600000)),env.STATE_DB.prepare('DELETE FROM discovery_slots WHERE slot<?').bind(Math.floor((now-172800000)/1200000))]);}

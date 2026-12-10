@@ -31,3 +31,5 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] 60 recherchierte Profile, Replay-Receipt-Migration, 5-Minuten-Cron vorbereitet, rechtliche Entwürfe, lokale Standards-Prüfliste
 - [x] Beispielkonfiguration deaktiviert workers.dev und Preview-URLs; WebSub/Discovery false; keine aktive Konfiguration
 - [ ] Betreiberangaben/Meldeadresse/Rechtsprüfung, zentrale Standardsdatei, vollständige Node-Testsuite, D1-Migrations-/Hub-/API-/CPU-/Browser-Tests, accountweite Quoten und ausdrückliche Freigabe
+
+- [x] Migration 0004 und Regressionstest zur einmaligen Verarbeitung eines Hinweises ergänzt; echte D1-Ausführung weiterhin offen.

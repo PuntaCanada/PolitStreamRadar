@@ -6,3 +6,5 @@ Zentrale WEBSITE-STANDARDS.md bisher nicht abrufbar; folgende bekannte Anforderu
 
 ## Phase 9
 Behoben: Replay verworfener Slot-Nachrichten innerhalb des Frischefensters, abgelaufene Pending-Subscriptions entfernter Kanäle, 20-Minuten-Suchslot bei 5-Minuten-Cron. Zusätzlich Preview-URLs und workers.dev in Beispielkonfiguration deaktiviert. Reale Hub- und D1-Kompatibilität/Last, API-Verifikation, Kontoquoten und Secret-Rotation offen. Alte historische Einträge können vor Migration verworfene Replays nicht rückwirkend erkennen. Keine vollständige Sicherheitsfreigabe.
+
+Zusätzlich: atomare einmalige Verarbeitung je WebSub-Hinweis, ohne Freigabe des Slot-Unique-Constraints.
