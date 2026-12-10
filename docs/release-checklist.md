@@ -84,3 +84,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Median 8,87 ms (b4ec38a6) und aggregierte Ressourcenmessung dokumentiert.
 - [x] Browser-Sortierung für JSON-Gruppen, lazy HTML-Zeitformatter und leere Historie optimiert.
 - [ ] Neuer vollständiger Ein-Klick-Echttest, isolierte CPU-Verteilung (Median möglichst <5 ms, Spitzen prüfen); KV bleibt deaktiviert.
+
+## CPU-schonender Vergleichsmodus
+- [x] 8a7f2768 Median 8,61 ms und Ressourcenmessung dokumentiert.
+- [x] 20 providerreine Gruppen, Ein-Klick-Abruf und KV-Ausschluss vorbereitet.
+- [ ] Echtprüfung 20/20, 75/75, CPU-Median möglichst <5 ms, Spitzen und Laufzeit, accountweite Quoten. KV und öffentliche Freigabe bleiben deaktiviert.

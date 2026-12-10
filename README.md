@@ -21,3 +21,5 @@ Vorgesehene Rotation: bis acht YouTube- und fünf Twitch-Profile je Lauf, zusät
 Budget 0 Euro, mobil, Dark/Light, Nach-oben, PWA, Sicherheitsheader, noindex bis Freigabe, Regressionstests ohne Zusatzpakete, keine neuen Runner. Zentrale WEBSITE-STANDARDS.md bisher nicht abrufbar. Betreiberangaben, Datenschutz, Meldeweg, Anbieterbedingungen, vollständige Tests und ausdrückliche Freigabe bleiben erforderlich. Details: docs/release-checklist.md, docs/legal-release.md, docs/monitoring.md und docs/security-review.md. Historische Entwicklungsstände sind in der Git-Historie nachvollziehbar.
 
 Gesamtfeed am 10.12.2026 real bestätigt: 75/75, 1063 Inhalte, 0 Fehler. Median-CPU 11,83 ms ist Freigabeblocker. CPU-Optimierung, manuelle Ein-Klick-Aktualisierung und opt-in private KV-Speicherung vorbereitet; Speicherflag standardmäßig deaktiviert, keine automatische Sammlung. Details: docs/audit-2026-12-10.md.
+
+CPU-Nachmessung 8a7f2768: Median 8,61 ms. Geschützter CPU-schonender Vergleichsmodus `/_test/preview?batch=lean`: 20 kleine providerreine Gruppen, ein manueller Klick, 75 Profile, kein KV; echte Messung ausstehend. Bisheriger 8-Gruppen-Modus bleibt verfügbar.
