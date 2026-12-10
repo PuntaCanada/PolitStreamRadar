@@ -1,7 +1,7 @@
 export function discoveryChannel(config,now){
- const slot=Math.floor(now/600000);if(slot%2!==0)return null;
+ const slot=Math.floor(now/300000);if(slot%4!==0)return null;
  const eligible=config.filter(c=>c.enabled&&c.platform==="youtube").sort((a,b)=>a.id.localeCompare(b.id));
- return eligible.length?eligible[Math.floor(slot/2)%eligible.length]:null;
+ return eligible.length?eligible[Math.floor(slot/4)%eligible.length]:null;
 }
 
 export async function discover(config,data,now,claim,search,lookup,normalize){

@@ -56,7 +56,7 @@ export async function handleWebSub(request,env){
   const lease=await env.STATE_DB.prepare('SELECT expires_at,pending_mode FROM websub_leases WHERE channel_id=?').bind(hint.channelId).first();
   if(!lease||lease.expires_at<=now||lease.pending_mode==='unsubscribe')return reply(403);
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(eventIdentity(hint,stamp)))),b=>b.toString(16).padStart(2,'0')).join('');
-  await env.STATE_DB.prepare('INSERT OR IGNORE INTO websub_events(digest,slot,channel_id,video_id,received_at) VALUES(?,?,?,?,?)').bind(digest,slot,hint.channelId,hint.videoId,now).run();
+  await env.STATE_DB.prepare('INSERT OR IGNORE INTO websub_receipts(digest,slot,channel_id,video_id,received_at) VALUES(?,?,?,?,?)').bind(digest,slot,hint.channelId,hint.videoId,now).run();
   return reply(204);
  }catch{return reply(503)}
 }
@@ -88,3 +88,5 @@ export async function readHint(env,now){
 }
 
 export function freshNotification(xml,now){return notificationStamp(xml,now)!==null}
+
+export async function pruneReceipts(env,now){if(!webSubEnabled(env))return;const cutoff=now-7200000;await env.STATE_DB.batch([env.STATE_DB.prepare('DELETE FROM websub_receipts WHERE digest IN (SELECT digest FROM websub_receipts WHERE received_at<? ORDER BY received_at LIMIT 100)').bind(cutoff),env.STATE_DB.prepare('DELETE FROM websub_events WHERE slot<?').bind(Math.floor(cutoff/600000))]);}

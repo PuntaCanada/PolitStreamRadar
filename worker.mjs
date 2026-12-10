@@ -7,7 +7,7 @@ import {twitchLiveSnapshot,applyTwitchSnapshot} from './scripts/operations.mjs';
 import {sortFeed,youtube,twitch} from './public/core.mjs';
 import {recheckYoutube} from './scripts/live-check.mjs';
 import {discover,resolveHint} from './scripts/discovery.mjs';
-import {handleWebSub,webSubEnabled,chooseHint,renewOne,readHint} from './scripts/websub.mjs';
+import {handleWebSub,webSubEnabled,chooseHint,renewOne,readHint,pruneReceipts} from './scripts/websub.mjs';
 export async function refreshStored(env,collectFn,fetcher,now){
  const stored=await env.FEED_KV.get("feed","json");
  if(stored&&(!Array.isArray(stored.items)||!Array.isArray(stored.sources)))throw Error("Invalid stored feed");
@@ -35,7 +35,7 @@ export async function refreshStored(env,collectFn,fetcher,now){
    const r=await fetcher('https://api.twitch.tv/helix/'+path+'?'+new URLSearchParams(params),{headers:{'Client-Id':env.TWITCH_CLIENT_ID,Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Helix');return r.json()};
   data=applyTwitchSnapshot(data,await twitchLiveSnapshot(config,request,twitch,now));
  }
- if(webSubEnabled(env)){try{await renewOne(env,config,Date.parse(now),fetcher)}catch{}}
+ if(webSubEnabled(env)){try{await renewOne(env,config,Date.parse(now),fetcher);if(Math.floor(Date.parse(now)/300000)%12===0)await pruneReceipts(env,Date.parse(now))}catch{}}
  data.items=sortFeed(data.items);if(!data.discovery&&prior.discovery)data.discovery=prior.discovery;
  const body=JSON.stringify(data);
  if(body.length>2000000)throw Error("Feed exceeds size limit");

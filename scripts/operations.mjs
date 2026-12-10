@@ -1,6 +1,6 @@
 export function subscriptionAction(rows,desired,now){
  const wanted=new Set(desired);
- const remove=rows.find(r=>!wanted.has(r.channel_id)&&(r.expires_at>now||r.pending_mode==="unsubscribe"||r.pending_mode==="subscribe"&&r.pending_until>now)&&r.retry_after<=now&&!(r.pending_mode==="unsubscribe"&&r.pending_until>now));
+ const remove=rows.find(r=>!wanted.has(r.channel_id)&&r.retry_after<=now&&!(r.pending_mode==="unsubscribe"&&r.pending_until>now));
  if(remove)return {id:remove.channel_id,mode:"unsubscribe"};
  for(const id of desired){
   const r=rows.find(x=>x.channel_id===id);

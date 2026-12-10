@@ -548,5 +548,115 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCh7UU4jFZWKzu1KxqDic_Og",
+    "name": "Utopia TV Deutschland",
+    "creator": "utopia-tv",
+    "url": "https://www.youtube.com/channel/UCh7UU4jFZWKzu1KxqDic_Og",
+    "evidence": "https://www.youtube.com/channel/UCh7UU4jFZWKzu1KxqDic_Og",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCf3Ns5rI0nV4EnO-KNxxtLA",
+    "name": "Neverforgetniki",
+    "creator": "neverforgetniki",
+    "url": "https://www.youtube.com/channel/UCf3Ns5rI0nV4EnO-KNxxtLA",
+    "evidence": "https://www.youtube.com/channel/UCf3Ns5rI0nV4EnO-KNxxtLA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCIVXvfMtBVIBfwZnqcZ8thQ",
+    "name": "Berlin Berlin TV",
+    "creator": "berlin-berlin-tv",
+    "url": "https://www.youtube.com/channel/UCIVXvfMtBVIBfwZnqcZ8thQ",
+    "evidence": "https://www.youtube.com/channel/UCIVXvfMtBVIBfwZnqcZ8thQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCg8_GltYuSB8ZIwNmkb8G6g",
+    "name": "Schmidtkes Welt",
+    "creator": "schmidtkes-welt",
+    "url": "https://www.youtube.com/channel/UCg8_GltYuSB8ZIwNmkb8G6g",
+    "evidence": "https://www.youtube.com/channel/UCg8_GltYuSB8ZIwNmkb8G6g",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCk3QASirweuiFadxh2oB5UA",
+    "name": "Iggy's Welt",
+    "creator": "iggys-welt",
+    "url": "https://www.youtube.com/channel/UCk3QASirweuiFadxh2oB5UA",
+    "evidence": "https://www.youtube.com/channel/UCk3QASirweuiFadxh2oB5UA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCsLN1bEfDJoZOs8udTwHatQ",
+    "name": "Politik mit Kopf",
+    "creator": "politik-mit-kopf",
+    "url": "https://www.youtube.com/channel/UCsLN1bEfDJoZOs8udTwHatQ",
+    "evidence": "https://politikmitkopf.de/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "yungfeldsalat",
+    "name": "yungfeldsalat",
+    "creator": "yungfeldsalat",
+    "url": "https://www.twitch.tv/yungfeldsalat",
+    "evidence": "https://www.twitch.tv/yungfeldsalat/about",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "tidetalah",
+    "name": "tidetalah",
+    "creator": "tidetalah",
+    "url": "https://www.twitch.tv/tidetalah",
+    "evidence": "https://m.twitch.tv/tidetalah",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "freiheitstream",
+    "name": "freiheitstream",
+    "creator": "freiheitstream",
+    "url": "https://www.twitch.tv/freiheitstream",
+    "evidence": "https://www.twitch.tv/freiheitstream/about",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "kick",
+    "id": "eristelevision",
+    "name": "ErisTelevision",
+    "creator": "eristelevision",
+    "url": "https://kick.com/eristelevision",
+    "evidence": "https://webos.kick.com/categories/politics",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]
