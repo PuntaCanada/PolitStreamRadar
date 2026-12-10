@@ -1,6 +1,6 @@
 const PATH='/_test/youtube';
 const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
-const reply=(body,status=200,html=false)=>new Response(body,{status,headers:{...headers,'Content-Type':html?'text/html; charset=utf-8':'application/json; charset=utf-8'}});
+const reply=(body,status=200,html=false)=>new Response(body,{status,headers:{...headers,...(html?{'Referrer-Policy':'same-origin'}:{}),'Content-Type':html?'text/html; charset=utf-8':'application/json; charset=utf-8'}});
 const result=(status,code)=>reply(JSON.stringify({ok:status===200,code}),status);
 const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const decode=s=>JSON.parse(new TextDecoder().decode(bytes(s)));
