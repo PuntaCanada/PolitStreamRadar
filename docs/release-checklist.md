@@ -21,3 +21,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] D1-Schema, begrenzte Live-Suche, Lease-Erneuerungslogik, atomare Replay-Deduplizierung und Verzeichnissuche vorbereitet
 - [ ] D1-Migration im tatsächlichen Free-Konto und Quoten prüfen; Hub-Challenge, HMAC, Abbestellen, Secret-Rotation, Replay- und Überlasttests ausführen
 - [ ] Echte Datenabrufe aller Quellen, CPU-Limits, vollständiger Node- und Browser-Test; Freigabesperre bleibt bestehen
+
+## Phase 8
+- [x] 50 recherchierte Profile, Twitch-Live-Abgleich, beide Kick-Profile pro Batch, WebSub-Abmeldelogik, semantische Replay-Deduplizierung
+- [x] Lokaler Preflight, Health-Endpunkt, Monitoring-Skript und Free-Einrichtungsanleitung vorbereitet
+- [ ] Vollständige Sicherheitsprüfung, API-/Hub-/D1-/CPU-/Browser-Tests und vollständiger Node-Lauf; tatsächliche Standardsdatei, rechtliche Pflichtseiten, Monitoring und Freigabe offen

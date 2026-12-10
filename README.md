@@ -35,3 +35,6 @@ Gestaffelter Worker-Abruf (8 YouTube/5 Twitch/1 Kick pro 10 Minuten), Quellensta
 
 ## Phase 7
 44 Plattformprofile / 39 Anbieter. Separate, auf D1-Slots begrenzte YouTube-Live-Suche, WebSub-Lease-Verwaltung und Replay-Deduplizierung in D1, Verzeichnissuche und Favoritenfilter. Beide neuen Backend-Funktionen sind standardmäßig deaktiviert. Details: docs/automation.md. Keine Produktivfreigabe.
+
+## Phase 8
+50 Plattformprofile (37 YouTube, 11 Twitch, 2 Kick), 44 Anbieter. Getrennter Twitch-Live-Abgleich, WebSub-Abmeldungen mit Intent-Bestätigung, semantische Replay-Deduplizierung, /healthz, lokaler Freigabecheck und kostenlose Betriebsanleitung. Kein Deployment, keine neuen Runner. Siehe docs/security-review.md, docs/free-setup.md und docs/monitoring.md.

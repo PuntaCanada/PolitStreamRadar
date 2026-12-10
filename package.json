@@ -1,6 +1,6 @@
 {
   "name": "politstreamradar",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,6 +9,8 @@
   "scripts": {
     "test": "node --test",
     "update": "node scripts/update.mjs",
-    "seo:review": "node scripts/prepare-seo.mjs"
+    "seo:review": "node scripts/prepare-seo.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "monitor": "node scripts/monitor.mjs"
   }
 }

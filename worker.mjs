@@ -1,3 +1,4 @@
+import {healthSnapshot} from './scripts/health.mjs';
 import {collect} from './scripts/collect.mjs';
 import {budgetedFetch} from './public/media.mjs';
 import {validChannels} from './public/feed-state.mjs';
@@ -43,5 +44,5 @@ export async function refreshStored(env,collectFn,fetcher,now){
 }
 export default {
  async scheduled(controller,env,ctx){ctx.waitUntil(refreshStored(env,collect,fetch,new Date(controller.scheduledTime).toISOString()))},
- async fetch(request,env){const u=new URL(request.url);if(u.pathname.startsWith('/websub/'))return handleWebSub(request,env);if(u.pathname!=='/data/feed.json')return env.ASSETS.fetch(request);if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});try{const data=await env.FEED_KV.get('feed',{cacheTtl:60});if(!data)return env.ASSETS.fetch(request);return new Response(request.method==='HEAD'?null:data,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}})}catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}}
+ async fetch(request,env){const u=new URL(request.url);if(u.pathname.startsWith('/websub/'))return handleWebSub(request,env);if(u.pathname==='/healthz'){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});let report;try{report=healthSnapshot(await env.FEED_KV.get('feed','json'),Date.now())}catch{report=healthSnapshot(null,Date.now())}return new Response(request.method==='HEAD'?null:JSON.stringify(report),{status:report.status==='ok'?200:503,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}if(u.pathname!=='/data/feed.json')return env.ASSETS.fetch(request);if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});try{const data=await env.FEED_KV.get('feed',{cacheTtl:60});if(!data)return env.ASSETS.fetch(request);return new Response(request.method==='HEAD'?null:data,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}})}catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}}
 };

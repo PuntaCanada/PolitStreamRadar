@@ -7,7 +7,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/data/feed.json",
-      "/websub/*"
+      "/websub/*",
+      "/healthz"
     ]
   },
   "kv_namespaces": [

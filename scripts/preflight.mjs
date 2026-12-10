@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir,access} from 'node:fs/promises';
+import {validChannels} from '../public/feed-state.mjs';
+import {channelPath} from '../public/channel-view.mjs';
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const registry=validChannels(JSON.parse(await read('config/channels.json')));
+assert.deepEqual(registry,JSON.parse(await read('public/data/channels.json')));
+const creators=new Set(registry.map(c=>c.creator));
+const pages=await readdir(new URL('../public/channels/',import.meta.url));assert.equal(pages.length,creators.size);
+for(const id of creators){const html=await read('public'+channelPath(id));assert.ok(html.includes('data-creator="'+id+'"'));assert.ok(html.includes('content="noindex,nofollow"'))}
+assert.match(await read('public/index.html'),/noindex,nofollow/);
+assert.match(await read('public/robots.txt'),/Disallow: \/\s*$/);
+const cfg=JSON.parse(await read('wrangler.example.jsonc'));
+assert.equal(cfg.vars.WEBSUB_ENABLED,'false');assert.equal(cfg.vars.DISCOVERY_ENABLED,'false');
+assert.ok(cfg.assets.run_worker_first.includes('/healthz'));assert.ok(cfg.assets.run_worker_first.includes('/websub/*'));
+assert.match(cfg.kv_namespaces[0].id,/^REPLACE_/);assert.match(cfg.d1_databases[0].database_id,/^REPLACE_/);
+assert.equal(cfg.triggers.crons[0],'*/10 * * * *');
+assert.match(await read('public/_headers'),/Content-Security-Policy:/);
+for(const p of ['migrations/0001_state.sql','migrations/0002_subscription_mode.sql','docs/release-checklist.md','docs/free-setup.md','docs/monitoring.md'])await access(new URL('../'+p,import.meta.url));
+console.log('Preflight: '+registry.length+' profiles, '+creators.size+' channel pages, preview safeguards intact. NOT a production approval.');
