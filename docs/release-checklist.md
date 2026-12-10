@@ -9,3 +9,10 @@
 - [ ] Monitoring-Automation und Alarmweg einrichten; Quellenstatus im Feed vorhanden
 - [ ] Vollständige Node-Testausführung und öffentliche Freigabe ausdrücklich bestätigen
 Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. Die PWA enthält keine Push-Zustellung; Service Worker speichert keine Feeds oder fremden Videos. Indexierungssperre bleibt erhalten.
+
+## Phase 6
+- [x] Statische Kanalansichten mit eigener URL, Titel und noindex; Kanal- und Zeitfilter
+- [x] Separater Abgleich bekannter YouTube-Live-/Upcoming-/Atom-IDs; maximal 100 IDs in zwei Anfragen
+- [x] WebSub-Callback vorbereitet, standardmäßig deaktiviert; Authentizität und Body-Limit geprüft
+- [ ] WebSub mit echtem Google-Hub, Secret-Signatur, Abonnements und Lease-Verlängerung testen; Rate-Limit/Replay-Risiko unter realer Last prüfen
+- [ ] Echte API- und Cloudflare-CPU-Tests, vollständige Browserprüfung und Betreiberangaben vor Aktivierung
