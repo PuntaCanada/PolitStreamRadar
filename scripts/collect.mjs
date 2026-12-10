@@ -27,18 +27,18 @@ async function helix(path,params){
 }
 if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
  for(const batch of chunks(y,50)){
-  let channels;try{const response=await yt('channels',{part:'contentDetails',maxResults:'50',id:batch.map(r=>r.channel.id).join(',')});channels=response.items;if(!Array.isArray(channels)||response.nextPageToken)throw Error()}catch{continue}
+  let channels;try{const response=await yt('channels',{part:'contentDetails',fields:'nextPageToken,items(id,contentDetails/relatedPlaylists/uploads)',maxResults:'50',id:batch.map(r=>r.channel.id).join(',')});channels=response.items;if(!Array.isArray(channels)||response.nextPageToken)throw Error()}catch{continue}
   const byVideo=new Map(),ready=new Set(),broken=new Set();
   for(const r of batch){
    try{
     const ch=channels.find(c=>c.id===r.channel.id),uploads=ch?.contentDetails?.relatedPlaylists?.uploads;if(!uploads)throw Error();
-    const p=(await yt('playlistItems',{part:'contentDetails',playlistId:uploads,maxResults:'15'})).items;if(!Array.isArray(p))throw Error();
+    const p=(await yt('playlistItems',{part:'contentDetails',fields:'items(contentDetails/videoId)',playlistId:uploads,maxResults:'15'})).items;if(!Array.isArray(p))throw Error();
     for(const item of p){const id=item.contentDetails?.videoId;if(!/^[\w-]{11}$/.test(id))throw Error();if(byVideo.has(id)&&byVideo.get(id)!==r)throw Error();byVideo.set(id,r)}
     ready.add(r);
    }catch{broken.add(r)}
   }
   for(const ids of chunks([...byVideo.keys()],50)){
-   try{const items=(await yt('videos',{part:'snippet,liveStreamingDetails,status,contentDetails',id:ids.join(',')})).items;if(!Array.isArray(items))throw Error();
+   try{const items=(await yt('videos',{part:'snippet,liveStreamingDetails,status,contentDetails',fields:'items(id,snippet(title,channelId,channelTitle,publishedAt,liveBroadcastContent),liveStreamingDetails(actualStartTime,actualEndTime,scheduledStartTime),status/privacyStatus,contentDetails/duration)',id:ids.join(',')})).items;if(!Array.isArray(items))throw Error();
    for(const v of items){const r=byVideo.get(v.id);if(!r||v.snippet?.channelId!==r.channel.id)continue;const row=youtube(v);if(row&&safeLink(row))r.rows.push(row)}
    }catch{for(const id of ids)broken.add(byVideo.get(id))}
   }

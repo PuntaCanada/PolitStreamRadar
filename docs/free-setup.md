@@ -37,3 +37,6 @@ Bei preview_incomplete Quellenstatus öffnen: OAuth, Identität, Live, Archiv si
 
 ## Gemeinsamer privater Feed
 Gruppe 1 nach Reparatur laut Betreiber erfolgreich (195 Inhalte, 13/13, 1 live, alle Twitch-Phasen ok). Zuerst bisherige Einzelvorschau Gruppen 2–8 manuell testen und Ressourcen nach Reparatur messen. Nach geschütztem Deployment /_test/preview?batch=full öffnen. Gruppen 1–8 einzeln abrufen; ein gemeinsamer Feed im Tab, 75 disjunkte Profile, keine automatische Sammlung oder Speicherung. Obergrenzen und offene Prüfungen siehe docs/audit-2026-12-10.md. Access, Secrets, Freigabe und Cron unverändert.
+
+## CPU und vorbereitete private KV-Speicherung
+Gesamtfeed echt 75/75, 1063 Inhalte, 0 Fehler; Median-CPU 11,83 ms (f5885dac), Freigabeblocker. Nach geschütztem Deployment zunächst normaler Gesamtfeed ohne KV testen; Ein-Klick-Aktualisierung maximal acht manuelle POSTs. CPU je Aufruf messen. Private Speicherung ist vorbereitet, bleibt ohne PSR_PRIVATE_KV_ENABLED=true deaktiviert. Aktivierung erst separat nach Freigabe und Konto-/CPU-Prüfung. Details und Grenzen in docs/audit-2026-12-10.md.

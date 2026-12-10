@@ -74,3 +74,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Gruppe 1 nach Twitch-Reparatur echt erfolgreich: 13/13, 195 Inhalte, ein Live-Treffer, 20/20 Twitch-Diagnosen ok.
 - [x] Gemeinsame geschützte Vorschau mit acht disjunkten manuellen Gruppen und lokalen Filtern vorbereitet.
 - [ ] Echte Gruppen 2–8, neuer Ressourcencheck, geschützter Gesamtfeed-Browsertest und accountweite Kontingente. Vollständige Testsuite, rechtliche/redaktionelle Prüfung und Freigabe bleiben offen.
+
+## Gesamtfeed und CPU
+- [x] Echter Gesamtfeed 75/75, 8/8, 1063 Inhalte, 0 Fehler.
+- [x] CPU-Optimierung und manuelle Ein-Klick-Aktualisierung vorbereitet; private KV-Speicherung hinter deaktiviertem Flag.
+- [ ] Echter CPU-Test nach Optimierung (vorher Median 11,83 ms), KV-Restkontingent und private Speicherprüfung, vollständige Testsuite und Freigabe.
