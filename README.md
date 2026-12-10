@@ -33,3 +33,6 @@ KV-Ladediagnose: fünf isolierte GETs Median 4 ms, Maximum 6 ms; zuvor 15/20 Gru
 
 ## Recovery-Echttest bestätigt (10.12.2026)
 Deployment a386b197 nach Commit 55028ac: gespeicherter Feed vollständig geladen (20/20 HTTP 200, 75/75 Profile, 1054 Inhalte, null Wiederholungen/Fehler). Isolierte CPU-Stichprobe: Median 2 ms, Maximum 6 ms; aktiver Versionsmedian 2,8 ms. Versionsbezogene Host-Statistik nur Cloudflare Access, keine Google-/Twitch-/OAuth-Anfragen sichtbar. Beide unangemeldeten Routen-GETs auf Access-Anmeldung umgeleitet (Snapshot laut Betreiber). Observability dauerhaft aktiv. Ursache früherer temporärer Ladefehler, reale Retry-/Ablaufprüfung, Lastprüfung, vollständige native Tests und Freigabeprüfungen offen. Private Speicherung aktiv, automatische Sammlung und öffentliche Freigabe weiterhin gesperrt. Siehe Audit und Freigabecheckliste.
+
+## Private Designphase
+Geschützte Vorschau mit System/Hell/Dunkel, lokal gespeicherter Designpräferenz, responsiven Karten und Gruppencontrols, Feed-Kennzahlen, Sprunglink und Nach-oben-Link. Keine externen Bilder, Fonts oder automatischen Abrufe. 1 nativer SQLite-Kontingenttest und 49 gezielte simulierte JS-Prüfungen bestanden; vollständige native Suite und reale Browserprüfung offen. Freigabesperre unverändert.

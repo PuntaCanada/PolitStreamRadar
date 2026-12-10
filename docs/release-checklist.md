@@ -122,3 +122,10 @@ Aktualisiert die historischen offenen Punkte zur reinen KV-Ladeprüfung und den 
 - [ ] Echter Retry-/Nachladefall, exakter Ablauf-/ID-Diff, Lastprüfung inkl. Provider-Refresh-Spitzen und aktuelle accountweite Quoten; ursprüngliche Ladefehlerursache offen.
 - [ ] Vollständige native Node-/Browser-/JWT-Tests, weitere Sicherheitsprüfung, Hook-Rotation falls offen, rechtliche/redaktionelle Prüfung.
 - [ ] Gesonderte ausdrückliche Genehmigung vor Automatisierung oder öffentlicher Freigabe; beide bleiben deaktiviert. Keine zusätzlichen Runner oder Kosten.
+
+## Private UI – erste Designphase
+- [x] Nativer SQLite-Kontingenttest unter Node 22: 1/1 bestanden, drei Quelldateien hashverifiziert.
+- [x] Responsive private Vorschau, System/Hell/Dunkel, Sprung-/Nach-oben-Link, Feed-Kennzahlen und klare KV-Bedienung umgesetzt.
+- [x] 49 gezielte simulierte JS-Regressionstests und HTML-/Script-Integrationsprüfung bestanden.
+- [ ] Echter geschützter Browser-Test (mobil/desktop, Tastatur, Theme, Kontrast, Screenreader), CPU- und Ressourcenprüfung, vollständige native Node-/JWT-Tests.
+- [ ] Zentrale WEBSITE-STANDARDS.md, Rechts-/Providerbedingungen und ausdrückliche Freigabe. Keine externen Thumbnails/Einbettungen, automatische Sammlung oder öffentliche Freigabe aktiviert.
