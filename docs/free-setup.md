@@ -55,3 +55,6 @@ Nutzung: geschützte Vorschau /_test/preview?batch=lean&persist=1 öffnen, vorha
 
 ## KV-Ladediagnose
 Bei unvollständiger Wiederherstellung im persistenten Lean-Modus Gruppenbuttons oder „Fehlende Gruppen aus KV laden“ verwenden (nur GET); Provider-Abruf ausschließlich über Gesamtaktualisierung. Speicherdiagnose zeigt HTTP-Status, Grund und Versuche. Maximal ein zusätzlicher temporärer KV-GET pro Gruppe, D1-Kontingent unverändert. Observability in Wrangler dauerhaft konfiguriert; nach Deploy Access und Speicherflag kontrollieren. Details im Audit.
+
+## Erfolgreicher Recovery-Echttest (10.12.2026)
+Deployment a386b197 nach Commit 55028ac: Access und KV-Flag bestätigt, Observability dauerhaft aktiv. 20/20 KV-Gruppen, 75/75 Profile, 1054 Inhalte, alle HTTP 200 beim ersten Versuch. Isolierter Lade-Median 2 ms, max 6 ms; aktiver Versionsmedian 2,8 ms. Metrics: einziger Host Access (22), keine Google-/Twitch-/OAuth-Einträge im aktiven Versionsfenster. Beide unangemeldeten Routen-GETs liefern HTTP 302 zur Access-Anmeldung (Snapshot laut Betreiber). Keine weiteren Provider-Abfragen für diese Prüfung. Bestehende Snapshots bis 24 h; keine automatische Sammlung. Details und offene Prüfungen im Audit.

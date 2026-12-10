@@ -110,4 +110,15 @@ Dieser Abschnitt aktualisiert die vorherigen historischen offenen Punkte zur Lea
 ## KV-Ladediagnose
 - [x] Fünf isolierte GETs vermessen, CPU 3/6/4/3/4 ms, Median 4, max 6; ursprüngliche Ladefehler dokumentiert.
 - [x] Gezieltes KV-Nachladen, differenzierte Diagnose, einmalige begrenzte Wiederholung und Wrangler-Logs vorbereitet.
-- [ ] Geschützte Echtprüfung der verbesserten Wiederherstellung, HTTP-Ergebnisse und tatsächliche Subrequests; keine Provider-Runde erforderlich, sofern Snapshots noch gültig. Freigabeblocker bleiben bestehen.
+- [x] Geschützte Echtprüfung der verbesserten Wiederherstellung (a386b197): 20/20 HTTP 200, 75/75 Profile, 1054 Inhalte, keine Retries; Host-Statistik nur Access. Details unten.
+
+## Aktueller Stand – Recovery-Echttest a386b197 (10.12.2026)
+Aktualisiert die historischen offenen Punkte zur reinen KV-Ladeprüfung und den beiden Access-Routen.
+- [x] Deployment, KV-Flag, Freigabe-/Discovery-/WebSub-Flags und dauerhafte Observability bestätigt.
+- [x] Vollständige Wiederherstellung, alle 20 HTTP 200 beim ersten Versuch, alle 75 Quellen, 1054 Inhalte, keine Fehler.
+- [x] Isolierte Laderunde: CPU min 1, median 2, mean 2,35, p95 3 (nearest rank), max 6 ms; n=20. Kein Lasttest.
+- [x] Versionsbezogene Host-Statistik: 22 Invocations, 42 Subrequests, 22 Access, keine Google-/Twitch-/OAuth-Einträge, 0 Fehler, 2,8 ms Median.
+- [x] Unangemeldete Vorschau und Snapshot-GET HTTP 302 zum Access-Host bestätigt (Snapshot laut Betreiber).
+- [ ] Echter Retry-/Nachladefall, exakter Ablauf-/ID-Diff, Lastprüfung inkl. Provider-Refresh-Spitzen und aktuelle accountweite Quoten; ursprüngliche Ladefehlerursache offen.
+- [ ] Vollständige native Node-/Browser-/JWT-Tests, weitere Sicherheitsprüfung, Hook-Rotation falls offen, rechtliche/redaktionelle Prüfung.
+- [ ] Gesonderte ausdrückliche Genehmigung vor Automatisierung oder öffentlicher Freigabe; beide bleiben deaktiviert. Keine zusätzlichen Runner oder Kosten.
