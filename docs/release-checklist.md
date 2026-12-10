@@ -10,35 +10,41 @@
 - [ ] Vollständige Node-Testausführung und öffentliche Freigabe ausdrücklich bestätigen
 Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. Die PWA enthält keine Push-Zustellung; Service Worker speichert keine Feeds oder fremden Videos. Indexierungssperre bleibt erhalten.
 
-## Phase 6
+## Historische Phase 6
 - [x] Statische Kanalansichten mit eigener URL, Titel und noindex; Kanal- und Zeitfilter
 - [x] Separater Abgleich bekannter YouTube-Live-/Upcoming-/Atom-IDs; maximal 100 IDs in zwei Anfragen
 - [x] WebSub-Callback vorbereitet, standardmäßig deaktiviert; Authentizität und Body-Limit geprüft
 - [ ] WebSub mit echtem Google-Hub, Secret-Signatur, Abonnements und Lease-Verlängerung testen; Rate-Limit/Replay-Risiko unter realer Last prüfen
 - [ ] Echte API- und Cloudflare-CPU-Tests, vollständige Browserprüfung und Betreiberangaben vor Aktivierung
 
-## Phase 7
+## Historische Phase 7
 - [x] D1-Schema, begrenzte Live-Suche, Lease-Erneuerungslogik, atomare Replay-Deduplizierung und Verzeichnissuche vorbereitet
 - [ ] D1-Migration im tatsächlichen Free-Konto und Quoten prüfen; Hub-Challenge, HMAC, Abbestellen, Secret-Rotation, Replay- und Überlasttests ausführen
 - [ ] Echte Datenabrufe aller Quellen, CPU-Limits, vollständiger Node- und Browser-Test; Freigabesperre bleibt bestehen
 
-## Phase 8
-- [x] 50 recherchierte Profile, Twitch-Live-Abgleich, beide Kick-Profile pro Batch, WebSub-Abmeldelogik, semantische Replay-Deduplizierung
+## Historische Phase 8
+- [x] 50 recherchierte Profile, Twitch-Live-Abgleich, WebSub-Abmeldelogik, semantische Replay-Deduplizierung
 - [x] Lokaler Preflight, Health-Endpunkt, Monitoring-Skript und Free-Einrichtungsanleitung vorbereitet
 - [ ] Vollständige Sicherheitsprüfung, API-/Hub-/D1-/CPU-/Browser-Tests und vollständiger Node-Lauf; tatsächliche Standardsdatei, rechtliche Pflichtseiten, Monitoring und Freigabe offen
 
-## Phase 9
+## Historische Phase 9
 - [x] 60 recherchierte Profile, Replay-Receipt-Migration, 5-Minuten-Cron vorbereitet, rechtliche Entwürfe, lokale Standards-Prüfliste
 - [x] Beispielkonfiguration deaktiviert workers.dev und Preview-URLs; WebSub/Discovery false; keine aktive Konfiguration
 - [ ] Betreiberangaben/Meldeadresse/Rechtsprüfung, zentrale Standardsdatei, vollständige Node-Testsuite, D1-Migrations-/Hub-/API-/CPU-/Browser-Tests, accountweite Quoten und ausdrückliche Freigabe
 
 - [x] Migration 0004 und Regressionstest zur einmaligen Verarbeitung eines Hinweises ergänzt; echte D1-Ausführung weiterhin offen.
 
-## Phase 10
+## Historische Phase 10
 - [x] 75 belegte Plattformzuordnungen; Teil-Revalidierung dokumentiert
 - [x] Worker-Freigabesicherung, Cron-Lease, Monitor-Frischeprüfung und Regressionstests ergänzt
 - [ ] Alle Altprofile über offizielle APIs prüfen; vollständige Testsuite, echte Worker-/D1-/CPU-/Browser-/Hub-Tests, rechtliche Freigabe, zentralen Website-Standard, externe Überwachung und ausdrückliche Produktivfreigabe abschließen
 
-## Phase 11
+## Historische Phase 11
 - [x] 81 belegte Profile, API-Audit und explizite YouTube-Seitengröße, getrennte Twitch-Live-Abfrage ohne redundante Stream-Abfrage im Worker-Import, API-Konfigurationsstatus in Health
 - [ ] Audit mit echten Zugangsdaten für alle Profile, Identitätsabweichungen redaktionell prüfen, reale CPU-/D1-/Browser-/Hub-Tests, zentrale Standardsdatei, Rechtsprüfung und externe Überwachung vor Freigabe. Keine Produktionsaktivierung.
+
+## Aktueller Freigabestand
+- [x] 78 Plattformprofile (64 YouTube, 14 Twitch), 73 Creators; Filter und Registry bereinigt.
+- [x] D1-Migrationen und geschützte Einzeltests für YouTube/Twitch laut Betreiber erfolgreich.
+- [ ] Geschützten gemeinsamen Stichprobenabruf ausführen; alle Quellen und Identitäten prüfen.
+- [ ] Vollständige Node-/Browser-/CPU-/Kontingentprüfung, rechtliche Freigabe und ausdrückliche öffentliche Freigabe. Automatische Abrufe bleiben deaktiviert.

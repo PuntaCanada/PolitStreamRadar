@@ -3,7 +3,7 @@ export function validChannels(list){
  const seen=new Set();
  for(const c of list){
   if(!c||typeof c.id!=="string"||!c.name||!/^[a-z0-9-]+$/.test(c.creator)||c.language!=="de"||typeof c.enabled!=="boolean"||!/^https:\/\/[^ ]+$/.test(c.evidence)||!/^\d{4}-\d\d-\d\d$/.test(c.verifiedAt))throw Error("Invalid channel");
-  const base=c.platform==="youtube"&&/^UC[\w-]{22}$/.test(c.id)?"https://www.youtube.com/channel/":c.platform==="twitch"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://www.twitch.tv/":c.platform==="kick"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://kick.com/":null;
+  const base=c.platform==="youtube"&&/^UC[\w-]{22}$/.test(c.id)?"https://www.youtube.com/channel/":c.platform==="twitch"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://www.twitch.tv/":null;
   if(!base||c.url!==base+c.id||seen.has(c.platform+":"+c.id))throw Error("Invalid or duplicate ID");
   seen.add(c.platform+":"+c.id);
  }
@@ -16,7 +16,7 @@ export function estimatedYoutubeUnits(n){return Math.ceil(n/50)+n+Math.ceil(n*50
 
 export function reconcile(old,results,now){
  const items=[],sources=[],archive=new Map(),cutoff=Date.parse(now)-30*86400000;
- for(const x of old.archive||[])if(Date.parse(x.lastSeen)>=cutoff)archive.set(x.id,x);
+ for(const x of old.archive||[])if(/^(youtube|twitch)-/.test(x.id)&&Date.parse(x.lastSeen)>=cutoff)archive.set(x.id,x);
  for(const {channel:c,rows,status} of results){
   const previous=(old.items||[]).filter(x=>x.platform===c.platform&&x.sourceId===c.id),known=new Set(rows.map(x=>x.id));
   const last=old.sources?.find(x=>x.platform===c.platform&&x.channelId===c.id)?.lastSuccessAt||null;

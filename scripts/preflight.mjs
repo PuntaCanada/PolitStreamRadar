@@ -5,10 +5,11 @@ import {channelPath} from '../public/channel-view.mjs';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const registry=validChannels(JSON.parse(await read('config/channels.json')));
 assert.deepEqual(registry,JSON.parse(await read('public/data/channels.json')));
-const creators=new Set(registry.map(c=>c.creator));
+assert.equal(registry.length,78);assert.equal(registry.filter(c=>c.platform==='youtube').length,64);assert.equal(registry.filter(c=>c.platform==='twitch').length,14);
+const creators=new Set(registry.map(c=>c.creator));assert.equal(creators.size,73);
 const pages=await readdir(new URL('../public/channels/',import.meta.url));assert.equal(pages.length,creators.size);
-for(const id of creators){const html=await read('public'+channelPath(id));assert.ok(html.includes('data-creator="'+id+'"'));assert.ok(html.includes('content="noindex,nofollow"'))}
-assert.match(await read('public/index.html'),/noindex,nofollow/);
+for(const id of creators){const html=await read('public'+channelPath(id));assert.ok(html.includes('data-creator="'+id+'"'));assert.ok(html.includes('content="noindex,nofollow"'));assert.ok(!html.includes('<option value="kick">'))}
+assert.match(await read('public/index.html'),/noindex,nofollow/);assert.ok(!(await read('public/index.html')).includes('<option value="kick">'));
 assert.match(await read('public/robots.txt'),/Disallow: \/\s*$/);
 const cfg=JSON.parse(await read('wrangler.example.jsonc'));
 assert.ok(cfg.compatibility_flags?.includes('fetch_redirect_error'),'Cloudflare must support redirect:error before 2026-12-22');

@@ -1,6 +1,6 @@
 import {youtube,twitch,sortFeed,safeLink} from '../public/core.mjs';
 import {atomEntries,budgetedFetch} from '../public/media.mjs';
-import {collectKick,feedTopic} from '../public/features.mjs';
+import {feedTopic} from '../public/features.mjs';
 import {validChannels,chunks,estimatedYoutubeUnits,reconcile} from '../public/feed-state.mjs';
 export async function collect(config,old,env,fetcher,now=new Date().toISOString()){
 validChannels(config);const fetch=budgetedFetch(fetcher,44);
@@ -56,20 +56,6 @@ for(const batch of chunks(t,100)){
     const c={id:u.id,login:u.login,name:u.display_name};
     r.rows=sortFeed([...streams.filter(v=>v.user_id===u.id).map(v=>twitch(v,c,true)),...videos.filter(v=>v.user_id===u.id).map(v=>twitch(v,c))].filter(Boolean).filter(safeLink));r.status='ok';
    }catch{r.rows=[]}
-  }
- }catch{}
-}
-const k=results.filter(r=>r.channel.platform==='kick'&&r.channel.enabled);
-if(k.length){
- try{
-  const client=env.KICK_CLIENT_ID,secret=env.KICK_CLIENT_SECRET;
-  if(!client||!secret)throw Error('API-Zugang fehlt');
-  const auth=await json('https://id.kick.com/oauth/token',{method:'POST',body:new URLSearchParams({client_id:client,client_secret:secret,grant_type:'client_credentials'})});
-  if(typeof auth.access_token!=='string'||!auth.access_token)throw Error('Token fehlt');
-  const request=(path,params)=>json('https://api.kick.com'+path+'?'+new URLSearchParams(params),{headers:{Authorization:'Bearer '+auth.access_token}});
-  for(const batch of chunks(k,50)){
-   const found=await collectKick(request,batch.map(r=>r.channel));
-   for(const f of found){const r=batch.find(r=>r.channel.id===f.channel.id);r.rows=f.rows.filter(safeLink);r.status=f.status}
   }
  }catch{}
 }

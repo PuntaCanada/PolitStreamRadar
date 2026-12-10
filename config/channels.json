@@ -121,17 +121,6 @@
     "enabled": true
   },
   {
-    "platform": "kick",
-    "id": "digitaler_chronist",
-    "name": "Digitaler Chronist",
-    "creator": "digitaler-chronist",
-    "url": "https://kick.com/digitaler_chronist",
-    "evidence": "https://www.digitaler-chronist.com/alle-unsere-kanaele-auf-einen-blick/",
-    "verifiedAt": "2026-12-10",
-    "language": "de",
-    "enabled": true
-  },
-  {
     "platform": "youtube",
     "id": "UCB0H51gtgcpgYGI7LgflNJw",
     "name": "Clownswelt",
@@ -451,17 +440,6 @@
     "enabled": true
   },
   {
-    "platform": "kick",
-    "id": "spunktnews",
-    "name": "SpunktNEWS",
-    "creator": "spunktnews",
-    "url": "https://kick.com/spunktnews",
-    "evidence": "https://webos.kick.com/spunktnews",
-    "verifiedAt": "2026-12-10",
-    "language": "de",
-    "enabled": true
-  },
-  {
     "platform": "twitch",
     "id": "dekarldent",
     "name": "Dekarldent",
@@ -644,17 +622,6 @@
     "creator": "freiheitstream",
     "url": "https://www.twitch.tv/freiheitstream",
     "evidence": "https://www.twitch.tv/freiheitstream/about",
-    "verifiedAt": "2026-12-10",
-    "language": "de",
-    "enabled": true
-  },
-  {
-    "platform": "kick",
-    "id": "eristelevision",
-    "name": "ErisTelevision",
-    "creator": "eristelevision",
-    "url": "https://kick.com/eristelevision",
-    "evidence": "https://webos.kick.com/categories/politics",
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true

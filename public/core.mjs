@@ -13,7 +13,7 @@ export function twitch(v,c,live=false){
 }
 
 export function safeLink(x){
- return typeof x.url==="string"&&x.url===x.url.trim()&&(x.platform==="youtube"&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(x.url)||x.platform==="kick"&&/^https:\/\/kick\.com\/[a-z0-9_]{1,25}$/.test(x.url)||x.platform==="twitch"&&/^https:\/\/www\.twitch\.tv\/(?:[a-zA-Z0-9_]+|videos\/\d+)$/.test(x.url));
+ return typeof x.url==="string"&&x.url===x.url.trim()&&(x.platform==="youtube"&&/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(x.url)||x.platform==="twitch"&&/^https:\/\/www\.twitch\.tv\/(?:[a-zA-Z0-9_]+|videos\/\d+)$/.test(x.url));
 }
 
 export function sortFeed(rows){
