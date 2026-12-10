@@ -3,15 +3,15 @@ import {readFile} from 'node:fs/promises';
 import {collect} from '../scripts/collect.mjs';
 import {healthSnapshot} from '../scripts/health.mjs';
 async function integrationChecks(config){
- const now="2026-12-10T00:00:00Z",y=config.filter(c=>c.platform==="youtube").slice(0,8),t=config.find(c=>c.platform==="twitch"),prior={items:[],sources:[],archive:[]},calls=[];
+ const now="2026-12-10T00:00:00Z",y=config.filter(c=>c.platform==="youtube").slice(0,8),t=config.find(c=>c.enabled&&c.platform==="twitch"),prior={items:[],sources:[],archive:[]},calls=[];
  const response=x=>({ok:true,json:async()=>x});
  const mock=async raw=>{
   calls.push(raw);const [path,query=""]=raw.split("?"),q=new URLSearchParams(query);
   if(path.endsWith("/youtube/v3/channels")){if(q.get("maxResults")!=="50")throw Error("Missing page size");return response({items:y.map(c=>({id:c.id,contentDetails:{relatedPlaylists:{uploads:c.id}}}))})}
   if(path.endsWith("/youtube/v3/playlistItems"))return response({items:[]});
   if(path.endsWith("/oauth2/token"))return response({access_token:"fixture"});
-  if(path.endsWith("/helix/users"))return response({data:[{id:"42",login:t.id,display_name:t.name}]});
-  if(path.endsWith("/helix/videos"))return response({data:[{id:"456",user_id:"42",stream_id:"123",title:"Fixture",created_at:now,type:"archive"}]});
+  if(path.endsWith("/helix/users"))return response({data:[{id:t.platformAccountId||"42",login:t.id,display_name:t.name}]});
+  if(path.endsWith("/helix/videos"))return response({data:[{id:"456",user_id:t.platformAccountId||"42",stream_id:"123",title:"Fixture",created_at:now,type:"archive"}]});
   throw Error("Unexpected request");
  };
  const result=await collect([...y,t],prior,{YOUTUBE_API_KEY:"fixture",TWITCH_CLIENT_ID:"fixture",TWITCH_CLIENT_SECRET:"fixture",PSR_SEPARATE_TWITCH_LIVE:true},mock,now);

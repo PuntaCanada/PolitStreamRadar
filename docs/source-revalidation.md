@@ -7,3 +7,6 @@ Vor Veröffentlichung alle IDs über die offiziellen APIs auflösbar prüfen, ö
 Erneut geprüft: Eskalabe, Politik im Leben TV, Jung & Naiv anhand der offiziellen YouTube-Kanalprofile. Sechs neue Profile anhand direkt aufrufbarer Kanal-IDs, siehe Registry. Keine weiteren Twitch-Profile ohne ausreichenden Beleg. Die vollständige API-Auflösung wird durch npm run audit:sources vorbereitet, nicht durch diese Teilprüfung ersetzt. Name/ID-Abweichungen werden zur redaktionellen Nachprüfung markiert; keine automatische Umbenennung. Der Test meldet fehlende Zugangsdaten ausdrücklich und gibt keine Secrets oder Rohfehler aus.
 
 Aktuelles Register: 78 Profile von 73 Creators, ausschließlich YouTube und Twitch. Die vollständige API-Auflösung bleibt offen.
+
+## Audit 10.12.2026
+Siehe [Audit-Protokoll](audit-2026-12-10.md). 78 registrierte Profile, 75 aktiv; die drei nicht aufgelösten Twitch-Logins bleiben deaktiviert. Keine unbestätigten Ersatzprofile.

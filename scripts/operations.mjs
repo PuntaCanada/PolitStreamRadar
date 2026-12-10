@@ -1,3 +1,4 @@
+import {matchingTwitchUser} from '../public/twitch-identity.mjs';
 export function subscriptionAction(rows,desired,now){
  const wanted=new Set(desired);
  const remove=rows.find(r=>!wanted.has(r.channel_id)&&r.retry_after<=now&&!(r.pending_mode==="unsubscribe"&&r.pending_until>now));
@@ -27,7 +28,7 @@ export async function twitchLiveSnapshot(config,request,normalize,now){
   const users=await request("users",list.map(c=>["login",c.id]));
   if(!Array.isArray(users.data))throw Error("Invalid users");
   const byId=new Map(),seen=new Set();
-  for(const u of users.data){const c=list.find(c=>c.id===u.login);if(c&&/^\d+$/.test(String(u.id))&&!seen.has(c.id)){byId.set(String(u.id),{c,u});seen.add(c.id)}}
+  for(const c of list){const u=matchingTwitchUser(c,users.data);if(u){byId.set(u.id,{c,u});seen.add(c.id)}}
   if(!byId.size)throw Error("No mapped users");
   const res=await request("streams",[["first","100"],...[...byId.keys()].map(id=>["user_id",id])]);
   if(!Array.isArray(res.data)||res.pagination?.cursor)throw Error("Incomplete streams");

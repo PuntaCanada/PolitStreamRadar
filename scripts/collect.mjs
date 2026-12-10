@@ -1,3 +1,4 @@
+import {matchingTwitchUser} from '../public/twitch-identity.mjs';
 import {youtube,twitch,sortFeed,safeLink} from '../public/core.mjs';
 import {atomEntries,budgetedFetch} from '../public/media.mjs';
 import {feedTopic} from '../public/features.mjs';
@@ -46,12 +47,12 @@ for(const batch of chunks(t,100)){
  try{
   const logins=new URLSearchParams();for(const r of batch)logins.append('login',r.channel.id);
   const users=(await helix('users',logins)).data;if(!Array.isArray(users))throw Error();
-  const byLogin=new Map(users.map(u=>[u.login,u])),params=new URLSearchParams({first:'100'});
-  for(const r of batch){const u=byLogin.get(r.channel.id);if(u)params.append('user_id',u.id)}
+  const params=new URLSearchParams({first:'100'});
+  for(const r of batch){const u=matchingTwitchUser(r.channel,users);if(u)params.append('user_id',u.id)}
   if(!params.has('user_id'))continue;
   const streamResponse=env.PSR_SEPARATE_TWITCH_LIVE===true?{data:[]}:await helix('streams',params);const streams=streamResponse.data;if(!Array.isArray(streams)||streamResponse.pagination?.cursor)throw Error();
   for(const r of batch){
-   const u=byLogin.get(r.channel.id);if(!u)continue;
+   const u=matchingTwitchUser(r.channel,users);if(!u)continue;
    try{const videos=(await helix('videos',{user_id:u.id,type:'archive',first:'50'})).data;if(!Array.isArray(videos))throw Error();
     const c={id:u.id,login:u.login,name:u.display_name};
     r.rows=sortFeed([...streams.filter(v=>v.user_id===u.id).map(v=>twitch(v,c,true)),...videos.filter(v=>v.user_id===u.id).map(v=>twitch(v,c))].filter(Boolean).filter(safeLink));r.status='ok';

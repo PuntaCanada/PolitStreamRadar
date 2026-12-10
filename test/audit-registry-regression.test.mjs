@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {validChannels} from '../public/feed-state.mjs';
+import {inspectBatch} from '../scripts/readiness.mjs';
+import {chooseBatch} from '../public/scheduler.mjs';
+import {twitchLiveSnapshot} from '../scripts/operations.mjs';
+import {collect} from '../scripts/collect.mjs';
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const registry=validChannels(JSON.parse(await read('config/channels.json')));
+const expected={"dcauftwitch":"1287260132","matthiasmeinung":"1487927415","staiy":"48865821","dekarldent":"137907801","hakon":"454610612","herrnewstime":"64947004","kuchentv":"36810911","rezo":"622545020","yungfeldsalat":"529991283","tidetalah":"942742997","freiheitstream":"550692304"};
+const inactive=["jensationellemeinung","massengeschmack","derdunkleparabelritter"];
+test('registry and public mirror match; 75 active, eleven pinned Twitch accounts',async()=>{assert.deepEqual(registry,JSON.parse(await read('public/data/channels.json')));assert.equal(registry.length,78);assert.equal(registry.filter(c=>c.enabled).length,75);assert.deepEqual(Object.fromEntries(registry.filter(c=>c.enabled&&c.platform==='twitch').map(c=>[c.id,c.platformAccountId])),expected);assert.deepEqual(registry.filter(c=>!c.enabled).map(c=>c.id),inactive)});
+test('inactive profiles excluded from rotation',()=>{assert.ok(chooseBatch(registry,{sources:[]}).every(c=>c.enabled&&!inactive.includes(c.id)))});
+test('pinned identity mismatch flagged by audit',()=>{const c=registry.find(c=>c.id==='dcauftwitch');assert.equal(inspectBatch('twitch',[c],{data:[{login:c.id,id:'999',display_name:c.name}]})[0].status,'identity_mismatch')});
+test('duplicate pinned registry IDs rejected',()=>{const c=registry.find(c=>c.id==='dcauftwitch');assert.throws(()=>validChannels([c,{...c,id:'other',url:'https://www.twitch.tv/other'}]))});
+test('live snapshot rejects recycled login without requesting streams',async()=>{const c=registry.find(c=>c.id==='dcauftwitch');const calls=[];const s=await twitchLiveSnapshot([c],async path=>{calls.push(path);return {data:[{login:c.id,id:'999',display_name:c.name}]}},()=>{throw Error('unexpected normalization')},'2026-12-10T00:00:00Z');assert.deepEqual(calls,['users']);assert.deepEqual(s.failed,[c.id]);assert.deepEqual(s.rows,[])});
+test('collector rejects recycled login without requesting streams or archive',async()=>{const c=registry.find(c=>c.id==='dcauftwitch');const calls=[];const d=await collect([c],{items:[],sources:[],archive:[]},{TWITCH_CLIENT_ID:'fixture',TWITCH_CLIENT_SECRET:'fixture'},async raw=>{const url=new URL(raw);calls.push(url.pathname);if(url.hostname==='id.twitch.tv')return Response.json({access_token:'fixture'});return Response.json({data:[{login:c.id,id:'999',display_name:c.name}]})},'2026-12-10T00:00:00Z');assert.deepEqual(calls,['/oauth2/token','/helix/users']);assert.equal(d.sources[0].status,'error');assert.deepEqual(d.items,[])});

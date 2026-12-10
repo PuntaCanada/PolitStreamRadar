@@ -79,7 +79,7 @@
   {
     "platform": "youtube",
     "id": "UCE5CMv3a2bF7UTDdvjuenoA",
-    "name": "JENsationelle Meinung",
+    "name": "Kontext Live",
     "creator": "jensationelle-meinung",
     "url": "https://www.youtube.com/channel/UCE5CMv3a2bF7UTDdvjuenoA",
     "evidence": "https://podcasts.apple.com/de/podcast/jensationelle-meinung/id1785598830?i=1000759089869",
@@ -90,13 +90,14 @@
   {
     "platform": "twitch",
     "id": "dcauftwitch",
-    "name": "Digitaler Chronist",
+    "name": "dcauftwitch",
     "creator": "digitaler-chronist",
     "url": "https://www.twitch.tv/dcauftwitch",
     "evidence": "https://www.digitaler-chronist.com/alle-unsere-kanaele-auf-einen-blick/",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "1287260132"
   },
   {
     "platform": "twitch",
@@ -107,7 +108,8 @@
     "evidence": "https://podcasts.apple.com/de/podcast/691-millionen-f%C3%BCr-ngos-druck-auf-alternative-medien/id1785598830?i=1000783330401",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "1487927415"
   },
   {
     "platform": "twitch",
@@ -118,7 +120,9 @@
     "evidence": "https://kitchen-news.de/",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": false,
+    "auditStatus": "not_returned",
+    "auditCheckedAt": "2026-12-10"
   },
   {
     "platform": "youtube",
@@ -228,7 +232,9 @@
     "evidence": "https://www.youtube.com/channel/UCj089h5WsDdh1q8t54K3ZCw",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": false,
+    "auditStatus": "not_returned",
+    "auditCheckedAt": "2026-12-10"
   },
   {
     "id": "staiy",
@@ -239,7 +245,8 @@
     "evidence": "https://podcasts.apple.com/de/podcast/diemeinungsmache/id1692727072",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "48865821"
   },
   {
     "id": "UC5NOEUbkLheQcaaRldYW5GA",
@@ -254,7 +261,7 @@
   },
   {
     "id": "UC1w6pNGiiLdZgyNpXUnA4Zw",
-    "name": "DER SPIEGEL",
+    "name": "SPIEGEL TV & DER SPIEGEL",
     "creator": "der-spiegel",
     "platform": "youtube",
     "url": "https://www.youtube.com/channel/UC1w6pNGiiLdZgyNpXUnA4Zw",
@@ -397,7 +404,7 @@
   },
   {
     "id": "UCyH9w3VhfZPdjH28VFeoHUA",
-    "name": "Kontrafunk",
+    "name": "Kontrafunk - Die Stimme der Vernunft",
     "creator": "kontrafunk",
     "platform": "youtube",
     "url": "https://www.youtube.com/channel/UCyH9w3VhfZPdjH28VFeoHUA",
@@ -448,7 +455,8 @@
     "evidence": "https://www.twitch.tv/dekarldent/about",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "137907801"
   },
   {
     "platform": "twitch",
@@ -459,7 +467,8 @@
     "evidence": "https://reachout.agency/content-creator/hakon/",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "454610612"
   },
   {
     "platform": "twitch",
@@ -470,7 +479,8 @@
     "evidence": "https://herrnewstime.de/",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "64947004"
   },
   {
     "platform": "twitch",
@@ -481,7 +491,9 @@
     "evidence": "https://linktr.ee/parabelritter",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": false,
+    "auditStatus": "not_returned",
+    "auditCheckedAt": "2026-12-10"
   },
   {
     "platform": "twitch",
@@ -492,7 +504,8 @@
     "evidence": "https://linktr.ee/kuchentv",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "36810911"
   },
   {
     "platform": "twitch",
@@ -503,7 +516,8 @@
     "evidence": "https://www.twitch.tv/rezo/about",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "622545020"
   },
   {
     "platform": "youtube",
@@ -602,7 +616,8 @@
     "evidence": "https://www.twitch.tv/yungfeldsalat/about",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "529991283"
   },
   {
     "platform": "twitch",
@@ -613,7 +628,8 @@
     "evidence": "https://m.twitch.tv/tidetalah",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "942742997"
   },
   {
     "platform": "twitch",
@@ -624,7 +640,8 @@
     "evidence": "https://www.twitch.tv/freiheitstream/about",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": true
+    "enabled": true,
+    "platformAccountId": "550692304"
   },
   {
     "platform": "youtube",
@@ -651,7 +668,7 @@
   {
     "platform": "youtube",
     "id": "UCi5RJM_p1NajcGdBQfjyU4A",
-    "name": "Politik Spezial",
+    "name": "POLITIK SPEZIAL - Stimme der Vernunft",
     "creator": "politik-spezial",
     "url": "https://www.youtube.com/channel/UCi5RJM_p1NajcGdBQfjyU4A",
     "evidence": "https://politik-spezial.de/redaktion/",
@@ -695,7 +712,7 @@
   {
     "platform": "youtube",
     "id": "UCDG7fluFPCLOmFz_Rhc3cXw",
-    "name": "Stefan Homburg",
+    "name": "Prof. Stefan Homburg",
     "creator": "stefan-homburg",
     "url": "https://www.youtube.com/channel/UCDG7fluFPCLOmFz_Rhc3cXw",
     "evidence": "https://www.youtube.com/channel/UCDG7fluFPCLOmFz_Rhc3cXw",
@@ -838,7 +855,7 @@
   {
     "platform": "youtube",
     "id": "UCO54vlI90U-ke5uRyYB2b4g",
-    "name": "Klartext Winkler",
+    "name": "Klartext Winkler - Politik. Gesellschaft. Echt.",
     "creator": "klartext-winkler",
     "url": "https://www.youtube.com/channel/UCO54vlI90U-ke5uRyYB2b4g",
     "evidence": "https://www.youtube.com/channel/UCO54vlI90U-ke5uRyYB2b4g",

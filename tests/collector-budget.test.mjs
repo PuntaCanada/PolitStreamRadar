@@ -18,7 +18,7 @@ async function fullBudgetCheck(config){
   }
   if(path.endsWith("/youtube/v3/videos"))return response({items:q.get("id").split(",").map(id=>videos.get(id))});
   if(path.endsWith("/oauth2/token"))return response({access_token:"fixture"});
-  if(path.endsWith("/helix/users"))return response({data:tw.map((c,i)=>({id:String(i+1),login:c.id,display_name:c.name}))});
+  if(path.endsWith("/helix/users"))return response({data:tw.map((c,i)=>({id:c.platformAccountId||String(i+1),login:c.id,display_name:c.name}))});
   if(path.endsWith("/helix/streams")||path.endsWith("/helix/videos"))return response({data:[]});
   throw Error("Unexpected request");
  };
@@ -26,4 +26,4 @@ async function fullBudgetCheck(config){
  if(calls.length!==20||data.youtubeUnits!==12||data.sources.some(s=>s.status!=="ok")||data.items.length!==yt.length*15||calls.some(u=>!["www.googleapis.com","id.twitch.tv","api.twitch.tv"].includes(new URL(u).hostname)))throw Error("Full-budget regression "+JSON.stringify({calls:calls.length,units:data.youtubeUnits,status:data.sources.map(x=>x.status),items:data.items.length}));
  return {calls:calls.length,units:data.youtubeUnits,allSourcesOK:true,fixtureItems:data.items.length};
 }
-test('Rotating YouTube/Twitch batch fits free subrequest budget',async()=>{const c=JSON.parse(await readFile(new URL('../config/channels.json',import.meta.url),'utf8'));await fullBudgetCheck([...c.filter(x=>x.platform==="youtube").slice(0,8),...c.filter(x=>x.platform==="twitch").slice(0,5)])});
+test('Rotating YouTube/Twitch batch fits free subrequest budget',async()=>{const c=JSON.parse(await readFile(new URL('../config/channels.json',import.meta.url),'utf8'));await fullBudgetCheck([...c.filter(x=>x.platform==="youtube").slice(0,8),...c.filter(x=>x.enabled&&x.platform==="twitch").slice(0,5)])});

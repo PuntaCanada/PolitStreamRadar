@@ -50,3 +50,9 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Geschütztes vollständiges Identitätsaudit vorbereitet.
 - [ ] Geschütztes vollständiges Audit tatsächlich ausführen, alle Quellenidentitäten und redaktionelle Eignung prüfen; offengelegten Deploy-Hook absichern.
 - [ ] Vollständige Node-/Browser-/CPU-/Kontingentprüfung, rechtliche Freigabe und ausdrückliche öffentliche Freigabe. Automatische Abrufe bleiben deaktiviert.
+
+## Nachprüfung vom 10.12.2026
+- [x] Echter geschützter Identitätsaudit: 78 Profile, 68 resolved, 7 name_review, 3 not_returned; vier Provider-Requests.
+- [x] Sieben API-Namen angeglichen, elf stabile Twitch-Account-IDs hinterlegt, drei nicht aufgelöste Twitch-Profile deaktiviert (75 aktive Profile).
+- [x] Erste Ressourcenstichprobe dokumentiert (Median 1,89 ms, null Fehler); keine vollständige Lastprüfung.
+- [ ] Erneutes geschütztes Audit aller 75 aktiven Profile; nicht aufgelöste Profile vor eventueller Reaktivierung separat verifizieren. Redaktionelle Eignung, Last-/Kontingentprüfung, Hook-Rotation und Freigabe bleiben offen.

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {matchingTwitchUser} from '../public/twitch-identity.mjs';
+const channel={id:'example',platformAccountId:'123'};
+const user={login:'example',id:'123'};
+test('verified Twitch identity accepted',()=>assert.equal(matchingTwitchUser(channel,[user]),user));
+test('recycled login with different ID rejected',()=>assert.equal(matchingTwitchUser(channel,[{...user,id:'456'}]),null));
+test('same ID with different login rejected',()=>assert.equal(matchingTwitchUser(channel,[{...user,login:'other'}]),null));
+test('duplicate login or account ID rejected',()=>{assert.equal(matchingTwitchUser(channel,[user,{...user,id:'456'}]),null);assert.equal(matchingTwitchUser(channel,[user,{...user,login:'other'}]),null)});
+test('malformed provider ID rejected',()=>{for(const id of [null,123,'0','abc',''])assert.equal(matchingTwitchUser({id:'example'},[{...user,id}]),null)});
+test('unpinned historical fixture still requires unique valid login',()=>assert.equal(matchingTwitchUser({id:'example'},[user]),user));

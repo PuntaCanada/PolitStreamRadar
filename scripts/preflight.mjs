@@ -6,6 +6,7 @@ const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const registry=validChannels(JSON.parse(await read('config/channels.json')));
 assert.deepEqual(registry,JSON.parse(await read('public/data/channels.json')));
 assert.equal(registry.length,78);assert.equal(registry.filter(c=>c.platform==='youtube').length,64);assert.equal(registry.filter(c=>c.platform==='twitch').length,14);
+const enabled=registry.filter(c=>c.enabled);assert.equal(enabled.length,75);assert.equal(enabled.filter(c=>c.platform==='youtube').length,64);assert.equal(enabled.filter(c=>c.platform==='twitch'&&c.platformAccountId).length,11);assert.equal(registry.filter(c=>!c.enabled&&c.auditStatus==='not_returned').length,3);
 const creators=new Set(registry.map(c=>c.creator));assert.equal(creators.size,73);
 const pages=await readdir(new URL('../public/channels/',import.meta.url));assert.equal(pages.length,creators.size);
 for(const id of creators){const html=await read('public'+channelPath(id));assert.ok(html.includes('data-creator="'+id+'"'));assert.ok(html.includes('content="noindex,nofollow"'));assert.ok(!html.includes('<option value="kick">'))}

@@ -1,10 +1,14 @@
 export function validChannels(list){
  if(!Array.isArray(list))throw Error("Invalid registry");
- const seen=new Set();
+ const seen=new Set(),accountIds=new Set();
  for(const c of list){
   if(!c||typeof c.id!=="string"||!c.name||!/^[a-z0-9-]+$/.test(c.creator)||c.language!=="de"||typeof c.enabled!=="boolean"||!/^https:\/\/[^ ]+$/.test(c.evidence)||!/^\d{4}-\d\d-\d\d$/.test(c.verifiedAt))throw Error("Invalid channel");
   const base=c.platform==="youtube"&&/^UC[\w-]{22}$/.test(c.id)?"https://www.youtube.com/channel/":c.platform==="twitch"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://www.twitch.tv/":null;
   if(!base||c.url!==base+c.id||seen.has(c.platform+":"+c.id))throw Error("Invalid or duplicate ID");
+  if(c.platformAccountId!==undefined){
+   if(c.platform!=="twitch"||typeof c.platformAccountId!=="string"||!/^[1-9]\d*$/.test(c.platformAccountId)||accountIds.has(c.platformAccountId))throw Error("Invalid or duplicate platform account ID");
+   accountIds.add(c.platformAccountId);
+  }
   seen.add(c.platform+":"+c.id);
  }
  return list;
