@@ -26,3 +26,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] 50 recherchierte Profile, Twitch-Live-Abgleich, beide Kick-Profile pro Batch, WebSub-Abmeldelogik, semantische Replay-Deduplizierung
 - [x] Lokaler Preflight, Health-Endpunkt, Monitoring-Skript und Free-Einrichtungsanleitung vorbereitet
 - [ ] Vollständige Sicherheitsprüfung, API-/Hub-/D1-/CPU-/Browser-Tests und vollständiger Node-Lauf; tatsächliche Standardsdatei, rechtliche Pflichtseiten, Monitoring und Freigabe offen
+
+## Phase 9
+- [x] 60 recherchierte Profile, Replay-Receipt-Migration, 5-Minuten-Cron vorbereitet, rechtliche Entwürfe, lokale Standards-Prüfliste
+- [x] Beispielkonfiguration deaktiviert workers.dev und Preview-URLs; WebSub/Discovery false; keine aktive Konfiguration
+- [ ] Betreiberangaben/Meldeadresse/Rechtsprüfung, zentrale Standardsdatei, vollständige Node-Testsuite, D1-Migrations-/Hub-/API-/CPU-/Browser-Tests, accountweite Quoten und ausdrückliche Freigabe

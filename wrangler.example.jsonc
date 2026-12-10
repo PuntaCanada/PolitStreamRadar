@@ -24,7 +24,8 @@
   },
   "vars": {
     "WEBSUB_ENABLED": "false",
-    "DISCOVERY_ENABLED": "false"
+    "DISCOVERY_ENABLED": "false",
+    "RELEASE_APPROVED": "false"
   },
   "d1_databases": [
     {
@@ -33,5 +34,7 @@
       "database_id": "REPLACE_WITH_FREE_D1_DATABASE_ID",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }

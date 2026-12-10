@@ -45,3 +45,6 @@ addEventListener('storage',e=>{if(e.key==='psr-favorites'||e.key===null){try{fav
 setInterval(()=>{if(data&&!document.hidden)render()},60000);setInterval(()=>{if(!document.hidden)refresh()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
+
+// Shared navigation for existing static creator pages, without replacing their content.
+const footer=document.querySelector('footer');if(footer&&!footer.querySelector('nav[aria-label="Rechtliche Informationen"]')){const nav=el('nav','');nav.setAttribute('aria-label','Rechtliche Informationen');for(const [url,label] of [['/impressum.html','Impressum (Entwurf)'],['/datenschutz.html','Datenschutz (Entwurf)'],['/melden.html','Melden (Entwurf)']]){if(nav.childNodes.length)nav.append(document.createTextNode(' · '));const link=el('a',label);link.href=url;nav.append(link)}footer.append(nav)}

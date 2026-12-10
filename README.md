@@ -38,3 +38,6 @@ Gestaffelter Worker-Abruf (8 YouTube/5 Twitch/1 Kick pro 10 Minuten), Quellensta
 
 ## Phase 8
 50 Plattformprofile (37 YouTube, 11 Twitch, 2 Kick), 44 Anbieter. Getrennter Twitch-Live-Abgleich, WebSub-Abmeldungen mit Intent-Bestätigung, semantische Replay-Deduplizierung, /healthz, lokaler Freigabecheck und kostenlose Betriebsanleitung. Kein Deployment, keine neuen Runner. Siehe docs/security-review.md, docs/free-setup.md und docs/monitoring.md.
+
+## Phase 9
+60 Profile (43 YouTube, 14 Twitch, 3 Kick), 54 Anbieter. Fünf-Minuten-Cron vorbereitet, Replay-Quittungen auch für verworfene Hinweise, rechtliche Entwürfe und verschärfte Preview-Konfiguration. Keine Veröffentlichung. Siehe docs/legal-release.md und docs/standards-review.md.
