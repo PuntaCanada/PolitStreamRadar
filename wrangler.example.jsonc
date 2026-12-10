@@ -22,6 +22,15 @@
     ]
   },
   "vars": {
-    "WEBSUB_ENABLED": "false"
-  }
+    "WEBSUB_ENABLED": "false",
+    "DISCOVERY_ENABLED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "STATE_DB",
+      "database_name": "politstreamradar-state",
+      "database_id": "REPLACE_WITH_FREE_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

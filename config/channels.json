@@ -416,5 +416,49 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCKGMHVipEvuZudhHD05FOYA",
+    "name": "Simplicissimus",
+    "creator": "simplicissimus",
+    "url": "https://www.youtube.com/channel/UCKGMHVipEvuZudhHD05FOYA",
+    "evidence": "https://www.youtube.com/channel/UCKGMHVipEvuZudhHD05FOYA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCLm6s42r_wCbBX0QqXNCTwg",
+    "name": "LeFloid",
+    "creator": "lefloid",
+    "url": "https://www.youtube.com/channel/UCLm6s42r_wCbBX0QqXNCTwg",
+    "evidence": "https://www.youtube.com/channel/UCLm6s42r_wCbBX0QqXNCTwg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCbkFiLRzg8S0iyXgHnAjfdQ",
+    "name": "Dekarldent",
+    "creator": "dekarldent",
+    "url": "https://www.youtube.com/channel/UCbkFiLRzg8S0iyXgHnAjfdQ",
+    "evidence": "https://www.youtube.com/channel/UCbkFiLRzg8S0iyXgHnAjfdQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "kick",
+    "id": "spunktnews",
+    "name": "SpunktNEWS",
+    "creator": "spunktnews",
+    "url": "https://kick.com/spunktnews",
+    "evidence": "https://webos.kick.com/spunktnews",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

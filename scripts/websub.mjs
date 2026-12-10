@@ -12,7 +12,7 @@ export function validateChallenge(params,allow){
  return challenge;
 }
 
-export function webSubEnabled(env){return env.WEBSUB_ENABLED==="true"&&typeof env.WEBSUB_SECRET==="string"&&env.WEBSUB_SECRET.length>=32&&typeof env.WEBSUB_CALLBACK_TOKEN==="string"&&/^[a-zA-Z0-9_-]{32,100}$/.test(env.WEBSUB_CALLBACK_TOKEN)&&typeof env.WEBSUB_CHANNELS==="string"}
+export function webSubEnabled(env){return env.WEBSUB_ENABLED==="true"&&!!env.STATE_DB&&typeof env.WEBSUB_SECRET==="string"&&env.WEBSUB_SECRET.length>=32&&typeof env.WEBSUB_CALLBACK_TOKEN==="string"&&/^[a-zA-Z0-9_-]{32,100}$/.test(env.WEBSUB_CALLBACK_TOKEN)&&typeof env.WEBSUB_CHANNELS==="string"}
 
 export function chooseHint(hint,allow,now){
  return hint&&allow.includes(hint.channelId)&&/^[\w-]{11}$/.test(hint.videoId)&&Number.isFinite(Date.parse(hint.receivedAt))&&Date.parse(hint.receivedAt)<=now&&Date.parse(hint.receivedAt)>=now-600000?hint:null;
@@ -34,17 +34,44 @@ export async function handleWebSub(request,env){
  const reply=(status,body=null)=>new Response(body,{status,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'}});
  const u=new URL(request.url);
  if(!webSubEnabled(env)||u.pathname!=='/websub/youtube/'+env.WEBSUB_CALLBACK_TOKEN)return reply(404);
- const allow=env.WEBSUB_CHANNELS.split(',').filter(x=>/^UC[\w-]{22}$/.test(x)).slice(0,100);
- if(request.method==='GET'){const challenge=validateChallenge(u.searchParams,allow);return challenge===null?reply(404):reply(200,challenge)}
+ const allow=allowedChannels(env);
+ if(request.method==='GET'){
+  const challenge=validateChallenge(u.searchParams,allow),seconds=leaseSeconds(u.searchParams.get('hub.lease_seconds'));
+  if(challenge===null||seconds===null||u.searchParams.get('hub.mode')!=='subscribe')return reply(404);
+  const id=allow.find(id=>u.searchParams.get('hub.topic').endsWith('channel_id='+id));const now=Date.now();
+  try{const result=await env.STATE_DB.prepare('UPDATE websub_leases SET expires_at=?,pending_until=0 WHERE channel_id=? AND pending_until>?').bind(now+seconds*1000,id,now).run();return result.meta.changes===1?reply(200,challenge):reply(404)}catch{return reply(503)}
+ }
  if(request.method!=='POST')return reply(405);
  if(!/^application\/atom\+xml(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return reply(415);
  let body;try{body=await limitedBody(request)}catch{return reply(413)}
  try{
   if(!await verifySignature(body,request.headers.get('x-hub-signature'),env.WEBSUB_SECRET))return reply(403);
   const hint=parseWebSubHint(new TextDecoder('utf-8',{fatal:true}).decode(body),allow);if(!hint)return reply(400);
-  const now=Date.now(),slot=Math.floor(now/600000),key='websub:'+slot;
-  // Best-effort coalescing, KV is eventually consistent; not a hard write quota.
-  if(!await env.FEED_KV.get(key))await env.FEED_KV.put(key,JSON.stringify({...hint,receivedAt:new Date(now).toISOString()}),{expirationTtl:1200});
+  const now=Date.now(),slot=Math.floor(now/600000);
+  const lease=await env.STATE_DB.prepare('SELECT expires_at FROM websub_leases WHERE channel_id=?').bind(hint.channelId).first();
+  if(!lease||lease.expires_at<=now)return reply(403);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),b=>b.toString(16).padStart(2,'0')).join('');
+  await env.STATE_DB.prepare('INSERT OR IGNORE INTO websub_events(digest,slot,channel_id,video_id,received_at) VALUES(?,?,?,?,?)').bind(digest,slot,hint.channelId,hint.videoId,now).run();
   return reply(204);
  }catch{return reply(503)}
+}
+
+import {leaseDue,leaseSeconds} from './discovery.mjs';
+export function allowedChannels(env){return [...new Set((env.WEBSUB_CHANNELS||'').split(',').filter(x=>/^UC[\w-]{22}$/.test(x)))].slice(0,100)}
+export async function renewOne(env,config,now,fetcher){
+ if(!webSubEnabled(env))return false;
+ const origin=env.WEBSUB_ORIGIN;
+ if(typeof origin!=='string'||!/^https:\/\/[a-z0-9.-]+$/.test(origin))return false;
+ const allow=allowedChannels(env).filter(id=>config.some(c=>c.id===id&&c.enabled&&c.platform==='youtube'));
+ const rows=(await env.STATE_DB.prepare('SELECT * FROM websub_leases').all()).results||[];
+ const id=allow.find(id=>leaseDue(rows.find(r=>r.channel_id===id),now));if(!id)return false;
+ const claim=await env.STATE_DB.prepare('INSERT INTO websub_leases(channel_id,pending_until,retry_after) VALUES(?,?,?) ON CONFLICT(channel_id) DO UPDATE SET pending_until=excluded.pending_until,retry_after=excluded.retry_after WHERE pending_until<=? AND retry_after<=? AND expires_at<=?').bind(id,now+600000,now+3600000,now,now,now+86400000).run();
+ if(claim.meta.changes!==1)return false;
+ const body=new URLSearchParams({'hub.mode':'subscribe','hub.topic':'https://www.youtube.com/xml/feeds/videos.xml?channel_id='+id,'hub.callback':origin+'/websub/youtube/'+env.WEBSUB_CALLBACK_TOKEN,'hub.secret':env.WEBSUB_SECRET,'hub.lease_seconds':'864000'});
+ try{const r=await fetcher('https://pubsubhubbub.appspot.com/subscribe',{method:'POST',body,redirect:'error',signal:AbortSignal.timeout(10000)});return r.status===202}catch{return false}
+}
+export async function readHint(env,now){
+ if(!webSubEnabled(env))return null;
+ const r=await env.STATE_DB.prepare('SELECT channel_id,video_id,received_at FROM websub_events WHERE received_at>? AND received_at<=? ORDER BY received_at DESC LIMIT 1').bind(now-600000,now).first();
+ return r?{channelId:r.channel_id,videoId:r.video_id,receivedAt:new Date(r.received_at).toISOString()}:null;
 }
