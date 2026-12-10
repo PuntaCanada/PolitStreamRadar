@@ -1,0 +1,35 @@
+{
+  "name": "politstreamradar",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "FEED_KV",
+      "id": "4378c5027e3b472781ef3cc34fac9c89"
+    }
+  ],
+  "triggers": {
+    "crons": []
+  },
+  "vars": {
+    "WEBSUB_ENABLED": "false",
+    "DISCOVERY_ENABLED": "false",
+    "RELEASE_APPROVED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "STATE_DB",
+      "database_name": "politstreamradar-state",
+      "database_id": "f1bb515d-1c21-411b-9d28-c433b1747d5e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": []
+}
