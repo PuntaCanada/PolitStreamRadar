@@ -69,3 +69,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Erweiterte Darstellung und YouTube 8/8 laut Betreiber; Twitch 0/5, 119 Inhalte; Ressourcenstichprobe dokumentiert.
 - [x] Live-/Archiv-Entkopplung, begrenzte Pagination und sichere Twitch-Diagnosen implementiert.
 - [ ] Erneuter echter geschützter Gruppenabruf und isolierte CPU-/Wall-Time-Messung, vollständige Testsuite und Freigabe offen.
+
+## Erfolgreicher Wiederholungstest und gemeinsamer Feed
+- [x] Gruppe 1 nach Twitch-Reparatur echt erfolgreich: 13/13, 195 Inhalte, ein Live-Treffer, 20/20 Twitch-Diagnosen ok.
+- [x] Gemeinsame geschützte Vorschau mit acht disjunkten manuellen Gruppen und lokalen Filtern vorbereitet.
+- [ ] Echte Gruppen 2–8, neuer Ressourcencheck, geschützter Gesamtfeed-Browsertest und accountweite Kontingente. Vollständige Testsuite, rechtliche/redaktionelle Prüfung und Freigabe bleiben offen.

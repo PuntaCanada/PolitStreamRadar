@@ -34,3 +34,6 @@ wrangler.jsonc setzt workers_dev=false und preview_urls=false bewusst; npx wrang
 
 ## Erweiterter Twitch-Abruf: Diagnose
 Bei preview_incomplete Quellenstatus öffnen: OAuth, Identität, Live, Archiv sind einzeln sichtbar (nur feste Codes). Live-Pagination begrenzt auf zwei Seiten, Archiv erste 50 je Account, stabile IDs unverändert. Teilweise erfolgreiche Quellen behalten ausschließlich verifizierte Inhalte. Nach geschütztem Deployment Gruppe 1 erneut testen und die Messwerte isoliert erfassen. Siehe docs/audit-2026-12-10.md.
+
+## Gemeinsamer privater Feed
+Gruppe 1 nach Reparatur laut Betreiber erfolgreich (195 Inhalte, 13/13, 1 live, alle Twitch-Phasen ok). Zuerst bisherige Einzelvorschau Gruppen 2–8 manuell testen und Ressourcen nach Reparatur messen. Nach geschütztem Deployment /_test/preview?batch=full öffnen. Gruppen 1–8 einzeln abrufen; ein gemeinsamer Feed im Tab, 75 disjunkte Profile, keine automatische Sammlung oder Speicherung. Obergrenzen und offene Prüfungen siehe docs/audit-2026-12-10.md. Access, Secrets, Freigabe und Cron unverändert.
