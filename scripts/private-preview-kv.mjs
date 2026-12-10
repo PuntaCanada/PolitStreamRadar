@@ -32,11 +32,19 @@ export async function savePrivateGroup(kv,group,config,payload,now=Date.now(),mo
  const body=JSON.stringify({registry:signature(config),payload:projected(payload)});if(new TextEncoder().encode(body).length>maxBytes)throw Error('snapshot_too_large');
  await kv.put(k,body,{expirationTtl:ttl});
 }
+export async function inspectPrivateGroup(kv,group,config,now=Date.now(),mode='full'){
+ const raw=await kv.get(key(group,mode));
+ if(raw==null)return {code:'snapshot_missing'};
+ if(typeof raw!=='string'||raw.length>maxBytes||mode==='lean'&&new TextEncoder().encode(raw).length>maxBytes)return {code:'snapshot_invalid'};
+ let record;try{record=JSON.parse(raw)}catch{return {code:'snapshot_invalid'}}
+ if(!record||typeof record!=='object')return {code:'snapshot_invalid'};
+ if(record.registry!==signature(config))return {code:'snapshot_registry_changed'};
+ const t=Date.parse(record.payload?.checkedAt);if(Number.isFinite(t)&&now-t>ttl*1000)return {code:'snapshot_expired'};
+ if(!valid(record.payload,group,config,now,mode)||mode==='lean'&&!record.payload.sources.every(s=>s.status==='ok'))return {code:'snapshot_invalid'};
+ const p=projected(record.payload),age=now-t;
+ p.items=p.items.filter(x=>!['live','upcoming'].includes(x.state)||age<=900000);
+ return {payload:p};
+}
 export async function readPrivateGroup(kv,group,config,now=Date.now(),mode='full'){
- const raw=await kv.get(key(group,mode));if(typeof raw!=='string'||raw.length>maxBytes||mode==='lean'&&new TextEncoder().encode(raw).length>maxBytes)return null;
- let record;try{record=JSON.parse(raw)}catch{return null}
- if(record?.registry!==signature(config)||!valid(record.payload,group,config,now,mode)||mode==='lean'&&!record.payload.sources.every(s=>s.status==='ok'))return null;
- // Do not renew checkedAt. Remove expired LIVE/Geplant at read time as well as in browser.
- const p=record.payload,age=now-Date.parse(p.checkedAt);
- return {group:p.group,checkedAt:p.checkedAt,sources:p.sources.map(({platform,id,name,status,diagnostic})=>({platform,id,name,status,diagnostic})),items:p.items.filter(x=>!['live','upcoming'].includes(x.state)||age<=900000).map(({id,platform,sourceId,name,title,state,date,url})=>({id,platform,sourceId,name,title,state,date,url}))};
+ return (await inspectPrivateGroup(kv,group,config,now,mode)).payload??null;
 }

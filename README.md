@@ -28,3 +28,5 @@ Lean-Echttest: 75/75 Profile, 20/20 Gruppen, 1063 Inhalte, Median-CPU 5,57 ms (4
 
 ## Aktueller Stand: geschützte Lean-Persistenz (10.12.2026)
 Migration 0006 manuell angewendet; PSR_LEAN_KV_ENABLED=true im Cloudflare-Dashboard laut Betreiber, Deployment 866e1e91. Geschütztes manuelles Speichern und Wiederherstellen über /_test/preview?batch=lean&persist=1 jeweils real erfolgreich: 20/20 Gruppen, 75/75 Profile, 1063 Inhalte, keine Fehler. D1 read/write je 20 Gruppen mit Zähler 1 bestätigt. CPU-Median 6,39 ms nach Speichern, 4,28 ms nach Laden im gemischten Betrieb, null Worker-Fehler. Accountweite Free-Reserven vor Test ausreichend; KV +20 Reads, +23 Writes (3 nicht zugeordnet). Isolierte Provider-Messung und CPU-Spitzen noch offen. Automatische Sammlung und öffentliche Freigabe bleiben deaktiviert. Details im Audit und in der Freigabecheckliste.
+
+KV-Ladediagnose: fünf isolierte GETs Median 4 ms, Maximum 6 ms; zuvor 15/20 Gruppen geladen, Ursache offen. Robuste KV-Wiederherstellung mit gezielten GETs und begrenzter Wiederholung vorbereitet; Observability in Wrangler konfiguriert. Keine automatische Provider-Sammlung.

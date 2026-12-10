@@ -106,3 +106,8 @@ Dieser Abschnitt aktualisiert die vorherigen historischen offenen Punkte zur Lea
 - [ ] Isolierten Provider-Nullabruf beim Laden, operationstypische CPU-Verteilung/p95/max und realen Ablaufzeit-Test bestätigen; keine unnötigen Provider-Abrufe.
 - [ ] Vollständige native Testsuite, unabhängiger Access-Negativtest, Hook-Rotation falls noch offen, rechtliche/redaktionelle Prüfung sowie ausdrückliche Freigabe.
 - [ ] Vor jeder Automatisierung gesonderte Kapazitäts-/Kontingentprüfung und explizite Genehmigung. Keine automatische Sammlung oder öffentliche Freigabe.
+
+## KV-Ladediagnose
+- [x] Fünf isolierte GETs vermessen, CPU 3/6/4/3/4 ms, Median 4, max 6; ursprüngliche Ladefehler dokumentiert.
+- [x] Gezieltes KV-Nachladen, differenzierte Diagnose, einmalige begrenzte Wiederholung und Wrangler-Logs vorbereitet.
+- [ ] Geschützte Echtprüfung der verbesserten Wiederherstellung, HTTP-Ergebnisse und tatsächliche Subrequests; keine Provider-Runde erforderlich, sofern Snapshots noch gültig. Freigabeblocker bleiben bestehen.

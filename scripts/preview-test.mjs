@@ -1,5 +1,5 @@
 import {claimLeanQuota} from './private-lean-quota.mjs';
-import {privateMode,savePrivateGroup,readPrivateGroup} from './private-preview-kv.mjs';
+import {privateMode,savePrivateGroup,readPrivateGroup,inspectPrivateGroup} from './private-preview-kv.mjs';
 import {selectFullBatch,selectLeanBatch,fullPayload,fullBody,leanBody,fullScript} from './full-preview.mjs';
 import {accessDiagnosis} from './youtube-test.mjs';
 import {collect} from './collect.mjs';
@@ -27,15 +27,15 @@ export async function previewConnectionTest(request,env,fetcher=fetch,collector=
  if(!storage.snapshot&&(!env.YOUTUBE_API_KEY||!env.TWITCH_CLIENT_ID||!env.TWITCH_CLIENT_SECRET))return error(503,'credentials_missing');
  try{
   const response=await env.ASSETS.fetch('https://assets.invalid/data/channels.json');
-  if(!response.ok)return error(502,'registry_unavailable');
+  if(!response.ok)return storage.snapshot&&batch.mode==='lean'?jsonReply({code:'registry_unavailable'},502):error(502,'registry_unavailable');
   const registry=validChannels(await response.json());
   const config=batch.mode==='lean'?selectLeanBatch(registry,batch.group):batch.mode==='full'?selectFullBatch(registry,batch.group):selectPreviewBatch(registry,batch);
-  if(!config)return error(502,'registry_incomplete');
+  if(!config)return storage.snapshot&&batch.mode==='lean'?jsonReply({code:'registry_incomplete'},502):error(502,'registry_incomplete');
   if(batch.mode==='lean'&&storage.persist){
    try{if(!env.FEED_KV||!env.STATE_DB)throw Error('storage_unavailable');if(!await claimLeanQuota(env.STATE_DB,batch.group,storage.snapshot?'read':'write'))return jsonReply({code:'private_quota_exhausted'},429)}
    catch{return jsonReply({code:'private_quota_unavailable'},503)}
   }
-  if(storage.snapshot){try{const p=await readPrivateGroup(env.FEED_KV,batch.group,config,Date.now(),batch.mode);return p?jsonReply(p):jsonReply({code:'snapshot_missing'},404)}catch{return jsonReply({code:'storage_read_failed'},503)}}
+  if(storage.snapshot){try{if(batch.mode==='lean'){const result=await inspectPrivateGroup(env.FEED_KV,batch.group,config,Date.now(),batch.mode);return result.payload?jsonReply(result.payload):jsonReply({code:result.code},404)}const p=await readPrivateGroup(env.FEED_KV,batch.group,config,Date.now(),batch.mode);return p?jsonReply(p):jsonReply({code:'snapshot_missing'},404)}catch{return jsonReply({code:'storage_read_failed'},503)}}
   const credentials={YOUTUBE_API_KEY:env.YOUTUBE_API_KEY,TWITCH_CLIENT_ID:env.TWITCH_CLIENT_ID,TWITCH_CLIENT_SECRET:env.TWITCH_CLIENT_SECRET};
   const now=new Date().toISOString();
   const data=await collector(config,{items:[],sources:[],archive:[]},credentials,budgetedFetch(fetcher,batch.budget),now,['full','lean'].includes(batch.mode)?{order:'browser'}:{});
@@ -52,5 +52,5 @@ export async function previewConnectionTest(request,env,fetcher=fetch,collector=
   }
   const items=sortFeed(data.items);
   return reply(batchForm(batch)+renderPreview(config,seen,items,complete,now,diagnostics),complete?200:502);
- }catch{return error(502,'preview_unavailable')}
+ }catch{return storage.snapshot&&batch.mode==='lean'?jsonReply({code:'preview_unavailable'},502):error(502,'preview_unavailable')}
 }
