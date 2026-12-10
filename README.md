@@ -36,3 +36,6 @@ Deployment a386b197 nach Commit 55028ac: gespeicherter Feed vollständig geladen
 
 ## Private Designphase
 Geschützte Vorschau mit System/Hell/Dunkel, lokal gespeicherter Designpräferenz, responsiven Karten und Gruppencontrols, Feed-Kennzahlen, Sprunglink und Nach-oben-Link. Keine externen Bilder, Fonts oder automatischen Abrufe. 1 nativer SQLite-Kontingenttest und 49 gezielte simulierte JS-Prüfungen bestanden; vollständige native Suite und reale Browserprüfung offen. Freigabesperre unverändert.
+
+## Dauerhafte private KV-Konfiguration (10.12.2026)
+Die bereits ausdrücklich genehmigte private Lean-Persistenz ist jetzt in der aktiven Projektkonfiguration `wrangler.jsonc` als Textwert `PSR_LEAN_KV_ENABLED: "true"` hinterlegt. Die bisherige Dashboard-only-Aktivierung ging beim Code-Deployment verloren. Die Beispielkonfiguration bleibt ohne KV-Aktivierung, die Runtime verweigert fehlende oder falsche Flags weiterhin. Keine öffentliche Freigabe, keine Cron-Trigger, keine automatische Sammlung. Zur dauerhaften Abschaltung den Wert in Wrangler auf "false" setzen und geschützt deployen; Dashboard-Abschaltung allein ist nicht dauerhaft. Nach Deploy Access und Flags kontrollieren. Details im Audit.

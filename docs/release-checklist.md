@@ -129,3 +129,9 @@ Aktualisiert die historischen offenen Punkte zur reinen KV-Ladeprüfung und den 
 - [x] 49 gezielte simulierte JS-Regressionstests und HTML-/Script-Integrationsprüfung bestanden.
 - [ ] Echter geschützter Browser-Test (mobil/desktop, Tastatur, Theme, Kontrast, Screenreader), CPU- und Ressourcenprüfung, vollständige native Node-/JWT-Tests.
 - [ ] Zentrale WEBSITE-STANDARDS.md, Rechts-/Providerbedingungen und ausdrückliche Freigabe. Keine externen Thumbnails/Einbettungen, automatische Sammlung oder öffentliche Freigabe aktiviert.
+
+## Deploymentfeste private Lean-KV-Aktivierung
+- [x] Fehler private_storage_disabled nach Design-Deployment auf fehlendes Laufzeitflag eingegrenzt; Betreiber hat Dashboard-Flag wiederhergestellt.
+- [x] Genehmigte private Lean-Aktivierung explizit in wrangler.jsonc hinterlegt; Runtime-Fail-closed, Beispielkonfiguration, Freigabe-/Sammlungssperren, Access-Logik und Quoten unverändert.
+- [x] Regressionstests für Produktionskonfiguration, Sperren, Bindings, Observability und Secrets-Trennung ergänzt.
+- [ ] Nächstes geschütztes Deployment und Flag-Persistenz real bestätigen, Access-Negativtest und Browserprüfung durchführen; nur gültige vorhandene Snapshots laden. Kein automatischer oder öffentlicher Betrieb.
