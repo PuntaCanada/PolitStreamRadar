@@ -6,14 +6,17 @@ Unveröffentlichte Grundversion eines deutschsprachigen Verzeichnisses politisch
 
 ## Betrieb
 Node.js 22+; npm test; npm run update; Verzeichnis public/ statisch bereitstellen. Keine npm-Abhängigkeiten.
-config/channels.json enthält redaktionell freigegebene Kanäle als {platform,id,name}, mit YouTube-Kanal-ID oder numerischer Twitch-Nutzer-ID.
+config/channels.json enthält recherchierte Kanäle mit YouTube-ID bzw. Twitch-Login, Creator-Zuordnung, Beleg, Prüfdatum und Aktivierungsstatus. public/data/channels.json ist der öffentliche Spiegel. Kriterien: public/criteria.html.
 YouTube Data API v3: channels.list, playlistItems.list (Uploads), videos.list. YOUTUBE_API_KEY erforderlich. Beschränkte Abdeckung der jüngsten 50 Playlist-Einträge; geplante/live Videos, die dort noch nicht gelistet sind, fehlen.
 Twitch Helix: users, streams, videos (Archive). TWITCH_CLIENT_ID und TWITCH_CLIENT_SECRET erforderlich.
-Kick: https://docs.kick.com/ – ältere Livestream-API veraltet; noch nicht aktiviert, VOD-Unterstützung offen.
+Kick: offizieller v2-Livestream-Endpunkt dokumentiert (https://github.com/KickEngineering/KickDevDocs/blob/main/apis/livestreams.md); verifizierter Kanal aufgenommen, Adapter bis Prüfung des konkreten Schemas und App-Tokens deaktiviert. Kein inoffizieller VOD-Scraper.
 Keine Zugangsdaten einchecken. Fehler pro Quelle ohne Geheimnisse anzeigen; keine Live-Anzeige aus fehlerhaftem Abruf. Keine unkontrollierten Scraper.
 
 ## Freigabestatus
-Noch keine freigegebenen Kanäle, keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; archivierte/verfallene Direktlinks benötigen noch eine dauerhafte Historie.
+12 recherchierte Plattformprofile, davon 11 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
 
 ## Standards
 Budget 0 Euro, mobil, Dark/Light, Nach-oben, Sicherheitsheader, Tests ohne Zusatzpakete, keine neuen Runner. Zentrale WEBSITE-STANDARDS.md bisher nicht abrufbar; Abgleich vor Veröffentlichung. Kein produktiver Rollout ohne Tests, Quellenprüfung und Betreiberangaben.
+
+## Kontingente und Fehler
+YouTube: channels.list und videos.list in 50er-Batches, Upload-Playlist je Kanal; geschätzt maximal 17 Einheiten pro vollständigem Lauf bei acht YouTube-Kanälen (max. 100 pro Lauf, kein search.list). Bei einem Lauf alle fünf Minuten maximal 4896 Einheiten/Tag, ohne andere Projektzugriffe oder Fehlerwiederholungen. Tatsächliches Tagesbudget und API-Regeln prüfen: https://developers.google.com/youtube/data/determine_quota_cost. Der Updater ist nicht geplant. Twitch: users/streams bis 100 Nutzer gebündelt, Videoabruf pro Nutzer; Token je Lauf. Fehlerhafte Quellen zeigen keine alten Live- oder Video-Einträge; Zeit des letzten erfolgreichen Abrufs bleibt erhalten. Frontend unterdrückt Live/Geplant ab 15 Minuten ohne neuen Abruf. Kein dauerhafter API-Datenspeicher ohne Prüfung der Plattformbedingungen.

@@ -1,0 +1,134 @@
+[
+  {
+    "platform": "youtube",
+    "id": "UCR_iFmLcHBFxc3x3CA71xvw",
+    "name": "Apollo News",
+    "creator": "apollo-news",
+    "url": "https://www.youtube.com/channel/UCR_iFmLcHBFxc3x3CA71xvw",
+    "evidence": "https://www.youtube.com/channel/UCR_iFmLcHBFxc3x3CA71xvw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCQGqiGhMjc_p4lZEhSTb12g",
+    "name": "NIUS",
+    "creator": "nius",
+    "url": "https://www.youtube.com/channel/UCQGqiGhMjc_p4lZEhSTb12g",
+    "evidence": "https://nius.de/nius-live/nius-live-am-abend-jetzt-zwei-stunden-lang",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCB37CFICVTUlewYdbMSChIA",
+    "name": "Tichys Einblick",
+    "creator": "tichys-einblick",
+    "url": "https://www.youtube.com/channel/UCB37CFICVTUlewYdbMSChIA",
+    "evidence": "https://www.tichyseinblick.de/video/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCkSEq4JuI5VxqWIrRY2-pew",
+    "name": "Boris Reitschuster",
+    "creator": "reitschuster",
+    "url": "https://www.youtube.com/channel/UCkSEq4JuI5VxqWIrRY2-pew",
+    "evidence": "https://reitschuster.de/impressum/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCuXKxMi1MAxPVZVT0bc976Q",
+    "name": "Jasmin Kosubek",
+    "creator": "jasmin-kosubek",
+    "url": "https://www.youtube.com/channel/UCuXKxMi1MAxPVZVT0bc976Q",
+    "evidence": "https://www.jasminkosubek.de/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCNWwYB-jHnTegtzdBP4RJzQ",
+    "name": "Digitaler Chronist TV",
+    "creator": "digitaler-chronist",
+    "url": "https://www.youtube.com/channel/UCNWwYB-jHnTegtzdBP4RJzQ",
+    "evidence": "https://www.digitaler-chronist.com/alle-unsere-kanaele-auf-einen-blick/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCsE1D4wRSH0mZIwhazvyTUQ",
+    "name": "Matthias' Meinung",
+    "creator": "matthias-meinung",
+    "url": "https://www.youtube.com/channel/UCsE1D4wRSH0mZIwhazvyTUQ",
+    "evidence": "https://podcasts.apple.com/de/podcast/691-millionen-f%C3%BCr-ngos-druck-auf-alternative-medien/id1785598830?i=1000783330401",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCE5CMv3a2bF7UTDdvjuenoA",
+    "name": "JENsationelle Meinung",
+    "creator": "jensationelle-meinung",
+    "url": "https://www.youtube.com/channel/UCE5CMv3a2bF7UTDdvjuenoA",
+    "evidence": "https://podcasts.apple.com/de/podcast/jensationelle-meinung/id1785598830?i=1000759089869",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "dcauftwitch",
+    "name": "Digitaler Chronist",
+    "creator": "digitaler-chronist",
+    "url": "https://www.twitch.tv/dcauftwitch",
+    "evidence": "https://www.digitaler-chronist.com/alle-unsere-kanaele-auf-einen-blick/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "matthiasmeinung",
+    "name": "Matthias' Meinung",
+    "creator": "matthias-meinung",
+    "url": "https://www.twitch.tv/matthiasmeinung",
+    "evidence": "https://podcasts.apple.com/de/podcast/691-millionen-f%C3%BCr-ngos-druck-auf-alternative-medien/id1785598830?i=1000783330401",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "jensationellemeinung",
+    "name": "JENsationelle Meinung",
+    "creator": "jensationelle-meinung",
+    "url": "https://www.twitch.tv/jensationellemeinung",
+    "evidence": "https://kitchen-news.de/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "kick",
+    "id": "digitaler_chronist",
+    "name": "Digitaler Chronist",
+    "creator": "digitaler-chronist",
+    "url": "https://kick.com/digitaler_chronist",
+    "evidence": "https://www.digitaler-chronist.com/alle-unsere-kanaele-auf-einen-blick/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": false
+  }
+]
