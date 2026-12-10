@@ -2,7 +2,8 @@ import {collect} from './scripts/collect.mjs';
 import {budgetedFetch} from './public/media.mjs';
 import {validChannels} from './public/feed-state.mjs';
 import {chooseBatch,mergeBatch} from './public/scheduler.mjs';
-import {sortFeed,youtube} from './public/core.mjs';
+import {twitchLiveSnapshot,applyTwitchSnapshot} from './scripts/operations.mjs';
+import {sortFeed,youtube,twitch} from './public/core.mjs';
 import {recheckYoutube} from './scripts/live-check.mjs';
 import {discover,resolveHint} from './scripts/discovery.mjs';
 import {handleWebSub,webSubEnabled,chooseHint,renewOne,readHint} from './scripts/websub.mjs';
@@ -15,7 +16,7 @@ export async function refreshStored(env,collectFn,fetcher,now){
  const prior=stored||{items:[],sources:[],archive:[]};
  let hint=null;if(webSubEnabled(env)){try{hint=chooseHint(await readHint(env,Date.parse(now)),config.filter(c=>c.enabled&&c.platform==='youtube').map(c=>c.id),Date.parse(now))}catch{}}
  const bounded=fetcher?budgetedFetch(fetcher,45):fetcher;
- const fresh=await collectFn(chooseBatch(config,prior,hint),prior,env,bounded?budgetedFetch(bounded,38):bounded,now);
+ const fresh=await collectFn(chooseBatch(config,prior,hint),prior,env,bounded?budgetedFetch(bounded,35):bounded,now);
  if(bounded)fetcher=bounded;
  let data=mergeBatch(config,prior,fresh,now);
  if(env.YOUTUBE_API_KEY){
@@ -27,6 +28,11 @@ export async function refreshStored(env,collectFn,fetcher,now){
   if(env.DISCOVERY_ENABLED==='true'&&env.STATE_DB){
    try{data=await discover(config,data,now,async slot=>(await env.STATE_DB.prepare('INSERT OR IGNORE INTO discovery_slots(slot) VALUES(?)').bind(slot).run()).meta.changes===1,async id=>{const q=new URLSearchParams({part:'snippet',channelId:id,eventType:'live',type:'video',maxResults:'50',key:env.YOUTUBE_API_KEY});const r=await fetcher('https://www.googleapis.com/youtube/v3/search?'+q,{signal:AbortSignal.timeout(10000),redirect:'error'});if(!r.ok)throw Error('Search failed');return r.json()},request,youtube)}catch{}
   }
+ }
+ if(env.TWITCH_CLIENT_ID&&env.TWITCH_CLIENT_SECRET){
+  let token;const request=async(path,params)=>{if(!token){const r=await fetcher('https://id.twitch.tv/oauth2/token',{method:'POST',body:new URLSearchParams({client_id:env.TWITCH_CLIENT_ID,client_secret:env.TWITCH_CLIENT_SECRET,grant_type:'client_credentials'}),redirect:'error',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Token');token=(await r.json()).access_token;if(!token)throw Error('Token')}
+   const r=await fetcher('https://api.twitch.tv/helix/'+path+'?'+new URLSearchParams(params),{headers:{'Client-Id':env.TWITCH_CLIENT_ID,Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Helix');return r.json()};
+  data=applyTwitchSnapshot(data,await twitchLiveSnapshot(config,request,twitch,now));
  }
  if(webSubEnabled(env)){try{await renewOne(env,config,Date.parse(now),fetcher)}catch{}}
  data.items=sortFeed(data.items);if(!data.discovery&&prior.discovery)data.discovery=prior.discovery;

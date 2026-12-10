@@ -482,5 +482,71 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "herrnewstime",
+    "name": "HerrNewstime",
+    "creator": "herrnewstime",
+    "url": "https://www.twitch.tv/herrnewstime",
+    "evidence": "https://herrnewstime.de/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "derdunkleparabelritter",
+    "name": "Der Dunkle Parabelritter",
+    "creator": "parabelritter",
+    "url": "https://www.twitch.tv/derdunkleparabelritter",
+    "evidence": "https://linktr.ee/parabelritter",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "kuchentv",
+    "name": "KuchenTV",
+    "creator": "kuchentv",
+    "url": "https://www.twitch.tv/kuchentv",
+    "evidence": "https://linktr.ee/kuchentv",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "rezo",
+    "name": "Rezo",
+    "creator": "rezo",
+    "url": "https://www.twitch.tv/rezo",
+    "evidence": "https://www.twitch.tv/rezo/about",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCK4LDHLxBqiAtcwCm4z7DRg",
+    "name": "Der Dunkle Parabelritter",
+    "creator": "parabelritter",
+    "url": "https://www.youtube.com/channel/UCK4LDHLxBqiAtcwCm4z7DRg",
+    "evidence": "https://www.youtube.com/channel/UCK4LDHLxBqiAtcwCm4z7DRg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCTsvdt_x9retHS8yvMJ0qDw",
+    "name": "KrassThema Debatten & News",
+    "creator": "krassthema",
+    "url": "https://www.youtube.com/channel/UCTsvdt_x9retHS8yvMJ0qDw",
+    "evidence": "https://www.youtube.com/channel/UCTsvdt_x9retHS8yvMJ0qDw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

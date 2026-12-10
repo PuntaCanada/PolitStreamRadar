@@ -36,10 +36,15 @@ export async function handleWebSub(request,env){
  if(!webSubEnabled(env)||u.pathname!=='/websub/youtube/'+env.WEBSUB_CALLBACK_TOKEN)return reply(404);
  const allow=allowedChannels(env);
  if(request.method==='GET'){
-  const challenge=validateChallenge(u.searchParams,allow),seconds=leaseSeconds(u.searchParams.get('hub.lease_seconds'));
-  if(challenge===null||seconds===null||u.searchParams.get('hub.mode')!=='subscribe')return reply(404);
-  const id=allow.find(id=>u.searchParams.get('hub.topic').endsWith('channel_id='+id));const now=Date.now();
-  try{const result=await env.STATE_DB.prepare('UPDATE websub_leases SET expires_at=?,pending_until=0 WHERE channel_id=? AND pending_until>?').bind(now+seconds*1000,id,now).run();return result.meta.changes===1?reply(200,challenge):reply(404)}catch{return reply(503)}
+  const topic=u.searchParams.get('hub.topic')||'',mode=u.searchParams.get('hub.mode'),id=topic.match(/^https:\/\/www\.youtube\.com\/(?:xml\/)?feeds\/videos\.xml\?channel_id=(UC[\w-]{22})$/)?.[1];
+  if(!id||!['subscribe','unsubscribe'].includes(mode)||mode==='subscribe'&&!allow.includes(id))return reply(404);
+  const challenge=validateChallenge(u.searchParams,[id]),seconds=mode==='subscribe'?leaseSeconds(u.searchParams.get('hub.lease_seconds')):0;
+  if(challenge===null||seconds===null)return reply(404);
+  const now=Date.now();
+  try{
+   const statement=mode==='subscribe'?env.STATE_DB.prepare("UPDATE websub_leases SET expires_at=?,pending_until=0,pending_mode='' WHERE channel_id=? AND pending_mode='subscribe' AND pending_until>?").bind(now+seconds*1000,id,now):env.STATE_DB.prepare("DELETE FROM websub_leases WHERE channel_id=? AND pending_mode='unsubscribe' AND pending_until>?").bind(id,now);
+   const result=await statement.run();return result.meta.changes===1?reply(200,challenge):reply(404)
+  }catch{return reply(503)}
  }
  if(request.method!=='POST')return reply(405);
  if(!/^application\/atom\+xml(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return reply(415);
@@ -47,16 +52,17 @@ export async function handleWebSub(request,env){
  try{
   if(!await verifySignature(body,request.headers.get('x-hub-signature'),env.WEBSUB_SECRET))return reply(403);
   const xml=new TextDecoder('utf-8',{fatal:true}).decode(body),hint=parseWebSubHint(xml,allow);if(!hint)return reply(400);
-  const now=Date.now(),slot=Math.floor(now/600000);if(!freshNotification(xml,now))return reply(204);
-  const lease=await env.STATE_DB.prepare('SELECT expires_at FROM websub_leases WHERE channel_id=?').bind(hint.channelId).first();
-  if(!lease||lease.expires_at<=now)return reply(403);
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),b=>b.toString(16).padStart(2,'0')).join('');
+  const now=Date.now(),slot=Math.floor(now/600000);const stamp=notificationStamp(xml,now);if(stamp===null)return reply(204);
+  const lease=await env.STATE_DB.prepare('SELECT expires_at,pending_mode FROM websub_leases WHERE channel_id=?').bind(hint.channelId).first();
+  if(!lease||lease.expires_at<=now||lease.pending_mode==='unsubscribe')return reply(403);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(eventIdentity(hint,stamp)))),b=>b.toString(16).padStart(2,'0')).join('');
   await env.STATE_DB.prepare('INSERT OR IGNORE INTO websub_events(digest,slot,channel_id,video_id,received_at) VALUES(?,?,?,?,?)').bind(digest,slot,hint.channelId,hint.videoId,now).run();
   return reply(204);
  }catch{return reply(503)}
 }
 
-import {leaseDue,leaseSeconds} from './discovery.mjs';
+import {leaseSeconds} from './discovery.mjs';
+import {subscriptionAction,notificationStamp,eventIdentity} from './operations.mjs';
 export function allowedChannels(env){return [...new Set((env.WEBSUB_CHANNELS||'').split(',').filter(x=>/^UC[\w-]{22}$/.test(x)))].slice(0,100)}
 export async function renewOne(env,config,now,fetcher){
  if(!webSubEnabled(env))return false;
@@ -64,20 +70,21 @@ export async function renewOne(env,config,now,fetcher){
  if(typeof origin!=='string'||!/^https:\/\/[a-z0-9.-]+$/.test(origin))return false;
  const allow=allowedChannels(env).filter(id=>config.some(c=>c.id===id&&c.enabled&&c.platform==='youtube'));
  const rows=(await env.STATE_DB.prepare('SELECT * FROM websub_leases').all()).results||[];
- const id=allow.find(id=>leaseDue(rows.find(r=>r.channel_id===id),now));if(!id)return false;
- const claim=await env.STATE_DB.prepare('INSERT INTO websub_leases(channel_id,pending_until,retry_after) VALUES(?,?,?) ON CONFLICT(channel_id) DO UPDATE SET pending_until=excluded.pending_until,retry_after=excluded.retry_after WHERE pending_until<=? AND retry_after<=? AND expires_at<=?').bind(id,now+600000,now+3600000,now,now,now+86400000).run();
+ const action=subscriptionAction(rows,allow,now);if(!action)return false;
+ const {id,mode}=action;
+ const claim=mode==='unsubscribe'
+  ?await env.STATE_DB.prepare("UPDATE websub_leases SET expires_at=0,pending_mode='unsubscribe',pending_until=?,retry_after=? WHERE channel_id=? AND retry_after<=? AND (pending_mode!='unsubscribe' OR pending_until<=?)").bind(now+600000,now+3600000,id,now,now).run()
+  :await env.STATE_DB.prepare("INSERT INTO websub_leases(channel_id,pending_until,retry_after,pending_mode) VALUES(?,?,?,'subscribe') ON CONFLICT(channel_id) DO UPDATE SET pending_until=excluded.pending_until,retry_after=excluded.retry_after,pending_mode='subscribe' WHERE pending_until<=? AND retry_after<=? AND expires_at<=?").bind(id,now+600000,now+3600000,now,now,now+86400000).run();
  if(claim.meta.changes!==1)return false;
- const body=new URLSearchParams({'hub.mode':'subscribe','hub.topic':'https://www.youtube.com/xml/feeds/videos.xml?channel_id='+id,'hub.callback':origin+'/websub/youtube/'+env.WEBSUB_CALLBACK_TOKEN,'hub.secret':env.WEBSUB_SECRET,'hub.lease_seconds':'864000'});
+ const body=new URLSearchParams({'hub.mode':mode,'hub.topic':'https://www.youtube.com/xml/feeds/videos.xml?channel_id='+id,'hub.callback':origin+'/websub/youtube/'+env.WEBSUB_CALLBACK_TOKEN});
+ if(mode==='subscribe'){body.set('hub.secret',env.WEBSUB_SECRET);body.set('hub.lease_seconds','864000')}
  try{const r=await fetcher('https://pubsubhubbub.appspot.com/subscribe',{method:'POST',body,redirect:'error',signal:AbortSignal.timeout(10000)});return r.status===202}catch{return false}
 }
+
 export async function readHint(env,now){
  if(!webSubEnabled(env))return null;
  const r=await env.STATE_DB.prepare('SELECT channel_id,video_id,received_at FROM websub_events WHERE slot>=? AND slot<=? AND received_at>? AND received_at<=? ORDER BY slot DESC LIMIT 1').bind(Math.floor(now/600000)-1,Math.floor(now/600000),now-600000,now).first();
  return r?{channelId:r.channel_id,videoId:r.video_id,receivedAt:new Date(r.received_at).toISOString()}:null;
 }
 
-export function freshNotification(xml,now){
- const header=xml.split(/<entry(?:\s|>)/)[0],m=header.match(/<updated>([^<]{1,60})<\/updated>/);
- const t=m?Date.parse(m[1]):NaN;
- return Number.isFinite(t)&&t>=now-3600000&&t<=now+120000;
-}
+export function freshNotification(xml,now){return notificationStamp(xml,now)!==null}
