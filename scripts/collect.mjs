@@ -1,5 +1,5 @@
-import {matchingTwitchUser} from '../public/twitch-identity.mjs';
-import {youtube,twitch,sortFeed,safeLink} from '../public/core.mjs';
+import {collectTwitchBatch,twitchJson,TwitchFailure} from './twitch-batch.mjs';
+import {youtube,sortFeed,safeLink} from '../public/core.mjs';
 import {atomEntries,budgetedFetch} from '../public/media.mjs';
 import {feedTopic} from '../public/features.mjs';
 import {validChannels,chunks,estimatedYoutubeUnits,reconcile} from '../public/feed-state.mjs';
@@ -16,12 +16,14 @@ function yt(path,params){
  if(++units>100)throw Error('Abrufbudget erreicht');
  return json('https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({...params,key:env.YOUTUBE_API_KEY}));
 }
-async function helix(path,params){
+async function ensureToken(){
  const client=env.TWITCH_CLIENT_ID,secret=env.TWITCH_CLIENT_SECRET;
- if(!client||!secret)throw Error('API-Zugang fehlt');
- if(!token)token=(await json('https://id.twitch.tv/oauth2/token',{method:'POST',body:new URLSearchParams({client_id:client,client_secret:secret,grant_type:'client_credentials'})})).access_token;
- if(!token)throw Error('App-Token fehlt');
- return json('https://api.twitch.tv/helix/'+path+'?'+new URLSearchParams(params),{headers:{'Client-Id':client,Authorization:'Bearer '+token}});
+ if(!client||!secret)throw new TwitchFailure('credentials_missing');
+ if(!token){const response=await twitchJson(fetch,'https://id.twitch.tv/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:client,client_secret:secret,grant_type:'client_credentials'})});if(typeof response?.access_token!=='string'||!response.access_token||response.access_token.length>4096||!/^[A-Za-z0-9._~+\/=-]+$/.test(response.access_token))throw new TwitchFailure('invalid_token');token=response.access_token}
+}
+async function helix(path,params){
+ await ensureToken();
+ return twitchJson(fetch,'https://api.twitch.tv/helix/'+path+'?'+params.toString(),{headers:{'Client-Id':env.TWITCH_CLIENT_ID,Authorization:'Bearer '+token}});
 }
 if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
  for(const batch of chunks(y,50)){
@@ -43,23 +45,7 @@ if(env.YOUTUBE_API_KEY&&estimatedYoutubeUnits(y.length)<=100){
   for(const r of ready)if(!broken.has(r))r.status='ok';else r.rows=[];
  }
 }
-for(const batch of chunks(t,100)){
- try{
-  const logins=new URLSearchParams();for(const r of batch)logins.append('login',r.channel.id);
-  const users=(await helix('users',logins)).data;if(!Array.isArray(users))throw Error();
-  const params=new URLSearchParams({first:'100'});
-  for(const r of batch){const u=matchingTwitchUser(r.channel,users);if(u)params.append('user_id',u.id)}
-  if(!params.has('user_id'))continue;
-  const streamResponse=env.PSR_SEPARATE_TWITCH_LIVE===true?{data:[]}:await helix('streams',params);const streams=streamResponse.data;if(!Array.isArray(streams)||streamResponse.pagination?.cursor)throw Error();
-  for(const r of batch){
-   const u=matchingTwitchUser(r.channel,users);if(!u)continue;
-   try{const videos=(await helix('videos',{user_id:u.id,type:'archive',first:'50'})).data;if(!Array.isArray(videos))throw Error();
-    const c={id:u.id,login:u.login,name:u.display_name};
-    r.rows=sortFeed([...streams.filter(v=>v.user_id===u.id).map(v=>twitch(v,c,true)),...videos.filter(v=>v.user_id===u.id).map(v=>twitch(v,c))].filter(Boolean).filter(safeLink));r.status='ok';
-   }catch{r.rows=[]}
-  }
- }catch{}
-}
+for(const batch of chunks(t,100))await collectTwitchBatch(batch,ensureToken,helix,env.PSR_SEPARATE_TWITCH_LIVE===true);
 // Official Atom feed provides uploads without asserting live status.
 for(const r of y.filter(r=>r.status!=='ok')){
  try{

@@ -25,12 +25,12 @@ export async function previewConnectionTest(request,env,fetcher=fetch,collector=
   const now=new Date().toISOString();
   const data=await collector(config,{items:[],sources:[],archive:[]},credentials,budgetedFetch(fetcher,batch.budget),now);
   if(!Array.isArray(data?.sources)||!Array.isArray(data?.items)||data.items.length>batch.maxItems)return error(502,'invalid_collection');
-  const expected=new Map(config.map(c=>[key(c.platform,c.id),c])),seen=new Map();
-  for(const s of data.sources){const k=key(s.platform,s.channelId);if(!expected.has(k)||seen.has(k)||!['ok','partial','error'].includes(s.status))return error(502,'invalid_collection');seen.set(k,s.status)}
+  const expected=new Map(config.map(c=>[key(c.platform,c.id),c])),seen=new Map(),diagnostics=new Map();
+  for(const s of data.sources){const k=key(s.platform,s.channelId);if(!expected.has(k)||seen.has(k)||!['ok','partial','error'].includes(s.status))return error(502,'invalid_collection');seen.set(k,s.status);if(s.platform==='twitch'&&s.twitchDiagnostics)diagnostics.set(k,s.twitchDiagnostics)}
   if(seen.size!==expected.size)return error(502,'invalid_collection');
-  for(const x of data.items){const k=key(x.platform,x.sourceId),c=expected.get(k);if(!c||seen.get(k)==='error'||!safeLink(x)||!Object.hasOwn(labels,x.state)||typeof x.title!=='string'||typeof x.id!=='string'||!Number.isFinite(Date.parse(x.date))||(x.platform==='youtube'?x.channelId!==c.id:String(x.channelId)!==c.platformAccountId)||(seen.get(k)==='partial'&&x.state!=='unknown'))return error(502,'invalid_collection')}
+  for(const x of data.items){const k=key(x.platform,x.sourceId),c=expected.get(k);if(!c||seen.get(k)==='error'||!safeLink(x)||!Object.hasOwn(labels,x.state)||typeof x.title!=='string'||typeof x.id!=='string'||!Number.isFinite(Date.parse(x.date))||(x.platform==='youtube'?x.channelId!==c.id:String(x.channelId)!==c.platformAccountId)||(seen.get(k)==='partial'&&(x.platform==='youtube'?x.state!=='unknown':!(x.state==='live'&&diagnostics.get(k)?.live==='ok'||x.state==='vod'&&diagnostics.get(k)?.archive==='ok'))))return error(502,'invalid_collection')}
   const complete=data.sources.every(s=>s.status==='ok');
   const items=sortFeed(data.items);
-  return reply(batchForm(batch)+renderPreview(config,seen,items,complete,now),complete?200:502);
+  return reply(batchForm(batch)+renderPreview(config,seen,items,complete,now,diagnostics),complete?200:502);
  }catch{return error(502,'preview_unavailable')}
 }

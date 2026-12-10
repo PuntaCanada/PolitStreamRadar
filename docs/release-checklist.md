@@ -64,3 +64,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Kompakte Karten, deutsche Zeit, Plattformkennzeichen, lokale Filter und begrenzte manuelle Gruppen implementiert.
 - [ ] Neue Darstellung im echten Browser prüfen, Original-Linkziele stichprobenartig öffnen, erweiterte Gruppe und Ressourcen messen.
 - [ ] Hook-Rotation, redaktionelle Eignung, vollständige Testsuite und Last-/Kontingentprüfung, ausdrückliche Freigabe. workers_dev=false und preview_urls=false bleiben unverändert.
+
+## Erweiterter Abruf – 10.12.2026
+- [x] Erweiterte Darstellung und YouTube 8/8 laut Betreiber; Twitch 0/5, 119 Inhalte; Ressourcenstichprobe dokumentiert.
+- [x] Live-/Archiv-Entkopplung, begrenzte Pagination und sichere Twitch-Diagnosen implementiert.
+- [ ] Erneuter echter geschützter Gruppenabruf und isolierte CPU-/Wall-Time-Messung, vollständige Testsuite und Freigabe offen.

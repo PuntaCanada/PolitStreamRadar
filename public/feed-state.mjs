@@ -21,10 +21,10 @@ export function estimatedYoutubeUnits(n){return Math.ceil(n/50)+n+Math.ceil(n*50
 export function reconcile(old,results,now){
  const items=[],sources=[],archive=new Map(),cutoff=Date.parse(now)-30*86400000;
  for(const x of old.archive||[])if(/^(youtube|twitch)-/.test(x.id)&&Date.parse(x.lastSeen)>=cutoff)archive.set(x.id,x);
- for(const {channel:c,rows,status} of results){
+ for(const {channel:c,rows,status,twitchDiagnostics} of results){
   const previous=(old.items||[]).filter(x=>x.platform===c.platform&&x.sourceId===c.id),known=new Set(rows.map(x=>x.id));
   const last=old.sources?.find(x=>x.platform===c.platform&&x.channelId===c.id)?.lastSuccessAt||null;
-  sources.push({platform:c.platform,channelId:c.id,name:c.name,status,checkedAt:now,lastSuccessAt:["ok","partial"].includes(status)?now:last,message:status==="error"?"Abruf fehlgeschlagen; keine Live-Aussage möglich.":status==="disabled"?"Anbindung noch nicht aktiviert.":status==="partial"?"Atom-Feed: Live-Status nicht verifiziert.":null});
+  sources.push({platform:c.platform,channelId:c.id,name:c.name,status,checkedAt:now,lastSuccessAt:["ok","partial"].includes(status)?now:last,message:status==="error"?"Abruf fehlgeschlagen; keine Live-Aussage möglich.":status==="disabled"?"Anbindung noch nicht aktiviert.":status==="partial"?(c.platform==="twitch"?"Twitch-Abruf teilweise erfolgreich; siehe Live-/Archivstatus.":"Atom-Feed: Live-Status nicht verifiziert."):null,...(twitchDiagnostics?{twitchDiagnostics}:{})});
   if(["ok","partial"].includes(status))items.push(...rows.map(x=>({...x,sourceId:c.id,creator:c.creator,checkedAt:now})));
   for(const x of previous)if(!known.has(x.id)||!["ok","partial"].includes(status))archive.set(x.id,{id:x.id,lastSeen:x.checkedAt||old.updatedAt||now});
  }
