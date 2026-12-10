@@ -12,4 +12,4 @@ export function healthSnapshot(data,now){
  return {status,updatedAt:Number.isFinite(stamp)?new Date(stamp).toISOString():null,counts,liveFailures};
 }
 
-export function monitorHealthy(body,httpStatus){return httpStatus===200&&body?.status==="ok"&&typeof body.updatedAt==="string"&&Number.isFinite(Date.parse(body.updatedAt))}
+export function monitorHealthy(body,httpStatus,now=Date.now()){const stamp=typeof body?.updatedAt==="string"?Date.parse(body.updatedAt):NaN;return httpStatus===200&&body?.status==="ok"&&Number.isFinite(stamp)&&stamp>=now-25*60000&&stamp<=now+60000}

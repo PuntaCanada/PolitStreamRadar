@@ -33,3 +33,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [ ] Betreiberangaben/Meldeadresse/Rechtsprüfung, zentrale Standardsdatei, vollständige Node-Testsuite, D1-Migrations-/Hub-/API-/CPU-/Browser-Tests, accountweite Quoten und ausdrückliche Freigabe
 
 - [x] Migration 0004 und Regressionstest zur einmaligen Verarbeitung eines Hinweises ergänzt; echte D1-Ausführung weiterhin offen.
+
+## Phase 10
+- [x] 75 belegte Plattformzuordnungen; Teil-Revalidierung dokumentiert
+- [x] Worker-Freigabesicherung, Cron-Lease, Monitor-Frischeprüfung und Regressionstests ergänzt
+- [ ] Alle Altprofile über offizielle APIs prüfen; vollständige Testsuite, echte Worker-/D1-/CPU-/Browser-/Hub-Tests, rechtliche Freigabe, zentralen Website-Standard, externe Überwachung und ausdrückliche Produktivfreigabe abschließen
