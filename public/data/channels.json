@@ -129,6 +129,39 @@
     "evidence": "https://www.digitaler-chronist.com/alle-unsere-kanaele-auf-einen-blick/",
     "verifiedAt": "2026-12-10",
     "language": "de",
-    "enabled": false
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCB0H51gtgcpgYGI7LgflNJw",
+    "name": "Clownswelt",
+    "creator": "clownswelt",
+    "url": "https://www.youtube.com/channel/UCB0H51gtgcpgYGI7LgflNJw",
+    "evidence": "https://www.youtube.com/channel/UCB0H51gtgcpgYGI7LgflNJw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCcoQ3WG2J_Xjwwyt-sJqh-w",
+    "name": "Achtung, Reichelt!",
+    "creator": "achtung-reichelt",
+    "url": "https://www.youtube.com/channel/UCcoQ3WG2J_Xjwwyt-sJqh-w",
+    "evidence": "https://www.youtube.com/channel/UCcoQ3WG2J_Xjwwyt-sJqh-w",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCIvthGRDv___2gL2JGiDryQ",
+    "name": "Küppersbusch TV",
+    "creator": "kueppersbusch-tv",
+    "url": "https://www.youtube.com/channel/UCIvthGRDv___2gL2JGiDryQ",
+    "evidence": "https://www.youtube.com/channel/UCIvthGRDv___2gL2JGiDryQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

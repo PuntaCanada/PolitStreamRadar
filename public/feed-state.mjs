@@ -3,7 +3,7 @@ export function validChannels(list){
  const seen=new Set();
  for(const c of list){
   if(!c||typeof c.id!=="string"||!c.name||!/^[a-z0-9-]+$/.test(c.creator)||c.language!=="de"||typeof c.enabled!=="boolean"||!/^https:\/\/[^ ]+$/.test(c.evidence)||!/^\d{4}-\d\d-\d\d$/.test(c.verifiedAt))throw Error("Invalid channel");
-  const base=c.platform==="youtube"&&/^UC[\w-]{22}$/.test(c.id)?"https://www.youtube.com/channel/":c.platform==="twitch"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://www.twitch.tv/":c.platform==="kick"&&/^[a-z0-9_]{1,50}$/.test(c.id)&&!c.enabled?"https://kick.com/":null;
+  const base=c.platform==="youtube"&&/^UC[\w-]{22}$/.test(c.id)?"https://www.youtube.com/channel/":c.platform==="twitch"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://www.twitch.tv/":c.platform==="kick"&&/^[a-z0-9_]{1,25}$/.test(c.id)?"https://kick.com/":null;
   if(!base||c.url!==base+c.id||seen.has(c.platform+":"+c.id))throw Error("Invalid or duplicate ID");
   seen.add(c.platform+":"+c.id);
  }
