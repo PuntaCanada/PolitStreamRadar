@@ -6,7 +6,8 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/data/feed.json"
+      "/data/feed.json",
+      "/websub/*"
     ]
   },
   "kv_namespaces": [
@@ -19,5 +20,8 @@
     "crons": [
       "*/10 * * * *"
     ]
+  },
+  "vars": {
+    "WEBSUB_ENABLED": "false"
   }
 }

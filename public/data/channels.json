@@ -361,5 +361,60 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "id": "UCq-b0dwW97YRZWgSCikWQRA",
+    "name": "DIE WELTWOCHE",
+    "creator": "weltwoche",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCq-b0dwW97YRZWgSCikWQRA",
+    "evidence": "https://www.youtube.com/channel/UCq-b0dwW97YRZWgSCikWQRA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UC_RuJIZtDf6Q_wmc9TtukKQ",
+    "name": "DK Politik",
+    "creator": "dk-politik",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UC_RuJIZtDf6Q_wmc9TtukKQ",
+    "evidence": "https://www.youtube.com/channel/UC_RuJIZtDf6Q_wmc9TtukKQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCky1rQ7r9EricfgiNcmqqzQ",
+    "name": "Basta Berlin",
+    "creator": "basta-berlin",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCky1rQ7r9EricfgiNcmqqzQ",
+    "evidence": "https://www.youtube.com/channel/UCky1rQ7r9EricfgiNcmqqzQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCNNEMxGKV1LsKZRt4vaIbvw",
+    "name": "ZDF MAGAZIN ROYALE",
+    "creator": "zdf-magazin-royale",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCNNEMxGKV1LsKZRt4vaIbvw",
+    "evidence": "https://www.youtube.com/channel/UCNNEMxGKV1LsKZRt4vaIbvw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "id": "UCyH9w3VhfZPdjH28VFeoHUA",
+    "name": "Kontrafunk",
+    "creator": "kontrafunk",
+    "platform": "youtube",
+    "url": "https://www.youtube.com/channel/UCyH9w3VhfZPdjH28VFeoHUA",
+    "evidence": "https://www.youtube.com/channel/UCyH9w3VhfZPdjH28VFeoHUA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

@@ -1,7 +1,8 @@
-export function chooseBatch(config,previous){
+export function chooseBatch(config,previous,hint=null){
  const last=new Map((previous.sources||[]).map(s=>[s.platform+":"+s.channelId,s.checkedAt]));
  const caps={youtube:8,twitch:5,kick:1},key=c=>c.platform+":"+c.id,result=[];
  for(const p of Object.keys(caps))result.push(...config.filter(c=>c.enabled&&c.platform===p).sort((a,b)=>(Date.parse(last.get(key(a)))||0)-(Date.parse(last.get(key(b)))||0)||key(a).localeCompare(key(b))).slice(0,caps[p]));
+ if(hint){const c=config.find(c=>c.enabled&&c.platform==='youtube'&&c.id===hint.channelId);const lastY=result.findLastIndex(c=>c.platform==='youtube');if(c&&lastY>=0&&!result.some(x=>x.platform==='youtube'&&x.id===c.id))result[lastY]=c;}
  return result;
 }
 

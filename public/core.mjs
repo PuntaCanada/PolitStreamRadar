@@ -1,7 +1,7 @@
 import {durationSeconds,twitchDuration} from './media.mjs';
 export function youtube(v) {
  if(!/^[\w-]{11}$/.test(v.id||"")||v.status?.privacyStatus!=="public"||!v.snippet?.title||!v.snippet?.channelId)return null;
- const s=v.snippet,d=v.liveStreamingDetails||{},state=d.actualEndTime?"vod":d.actualStartTime?"live":d.scheduledStartTime&&s.liveBroadcastContent==="upcoming"?"upcoming":"video",date=d.actualStartTime||(state==="upcoming"?d.scheduledStartTime:s.publishedAt);
+ const s=v.snippet,d=v.liveStreamingDetails||{},state=d.actualEndTime?"vod":d.actualStartTime?(s.liveBroadcastContent==="live"?"live":"unknown"):d.scheduledStartTime&&s.liveBroadcastContent==="upcoming"?"upcoming":"video",date=d.actualStartTime||(state==="upcoming"?d.scheduledStartTime:s.publishedAt);
  if(!Number.isFinite(Date.parse(date)))return null;
  return {id:"youtube-"+v.id,platform:"youtube",channelId:s.channelId,channel:s.channelTitle||s.channelId,title:s.title,state,date,duration:state==="video"||state==="vod"?durationSeconds(v.contentDetails?.duration):null,url:"https://www.youtube.com/watch?v="+v.id};
 }
