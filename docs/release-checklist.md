@@ -94,3 +94,15 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] Echter Lean-Abruf 20/20, 75/75, 1063 Inhalte, Median 5,57 ms, 0 Fehler dokumentiert.
 - [x] Versionierte Snapshots und atomare Quotenbegrenzung vorbereitet, separates Flag standardmäßig aus.
 - [ ] Migration 0006 auf bestehender D1 separat freigeben/anwenden, Kontoquoten und CPU-Spitzen prüfen, kontrollierten echten Schreib-/Lesetest durchführen. Keine automatische Sammlung oder öffentliche Freigabe.
+
+## Aktueller Stand – kontrollierte Lean-KV-Echtprüfung (10.12.2026)
+Dieser Abschnitt aktualisiert die vorherigen historischen offenen Punkte zur Lean-Persistenz.
+- [x] Deployment 11eefcca Ready, manuelle D1-Migration 0006 und 40 initialisierte Zähler bestätigt.
+- [x] Accountweite Worker-/KV-/D1-Free-Kontingente vor Test ausreichend; Access-All-traffic und persönliche Allow-Regel in Dashboard bestätigt.
+- [x] Separate geschützte KV-Aktivierung laut Betreiber, Deployment 866e1e91.
+- [x] Echter Speicher- und Wiederherstellungstest jeweils 20/20 Gruppen, 75/75 Profile, 1063 Inhalte, 0 Fehler.
+- [x] D1-Zähler read/write jeweils 20 Gruppen, Summe 20, Min/Max 1 laut Betreiber; accountweite KV-Reads +20, Writes +23 (3 nicht zugeordnet).
+- [x] CPU-Median 6,39 ms nach Speichern und 4,28 ms gemischt nach Laden dokumentiert; Versionsaufrufe 20→40, 0 % Fehlerrate.
+- [ ] Isolierten Provider-Nullabruf beim Laden, operationstypische CPU-Verteilung/p95/max und realen Ablaufzeit-Test bestätigen; keine unnötigen Provider-Abrufe.
+- [ ] Vollständige native Testsuite, unabhängiger Access-Negativtest, Hook-Rotation falls noch offen, rechtliche/redaktionelle Prüfung sowie ausdrückliche Freigabe.
+- [ ] Vor jeder Automatisierung gesonderte Kapazitäts-/Kontingentprüfung und explizite Genehmigung. Keine automatische Sammlung oder öffentliche Freigabe.
