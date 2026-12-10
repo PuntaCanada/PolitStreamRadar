@@ -16,3 +16,8 @@ Kein Produktivdeployment, keine bezahlten Dienste, keine zusätzlichen Runner. D
 - [x] WebSub-Callback vorbereitet, standardmäßig deaktiviert; Authentizität und Body-Limit geprüft
 - [ ] WebSub mit echtem Google-Hub, Secret-Signatur, Abonnements und Lease-Verlängerung testen; Rate-Limit/Replay-Risiko unter realer Last prüfen
 - [ ] Echte API- und Cloudflare-CPU-Tests, vollständige Browserprüfung und Betreiberangaben vor Aktivierung
+
+## Phase 7
+- [x] D1-Schema, begrenzte Live-Suche, Lease-Erneuerungslogik, atomare Replay-Deduplizierung und Verzeichnissuche vorbereitet
+- [ ] D1-Migration im tatsächlichen Free-Konto und Quoten prüfen; Hub-Challenge, HMAC, Abbestellen, Secret-Rotation, Replay- und Überlasttests ausführen
+- [ ] Echte Datenabrufe aller Quellen, CPU-Limits, vollständiger Node- und Browser-Test; Freigabesperre bleibt bestehen

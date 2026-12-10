@@ -19,6 +19,8 @@ export async function refreshStored(env,collectFn,fetcher,now){
  if(bounded)fetcher=bounded;
  let data=mergeBatch(config,prior,fresh,now);
  if(env.YOUTUBE_API_KEY){
+  const valid=new Set(config.filter(c=>c.enabled&&c.platform==='youtube').map(c=>c.id)),present=new Set(data.items.map(x=>x.id));
+  for(const x of prior.items){if(x.platform==='youtube'&&['live','upcoming'].includes(x.state)&&valid.has(x.sourceId)&&!present.has(x.id)&&Date.parse(x.checkedAt)>=Date.parse(now)-900000)data.items.push(x)}
   const request=async ids=>{const q=new URLSearchParams({part:'snippet,liveStreamingDetails,status,contentDetails',id:ids.join(','),key:env.YOUTUBE_API_KEY});const r=await fetcher('https://www.googleapis.com/youtube/v3/videos?'+q,{signal:AbortSignal.timeout(10000),redirect:'error'});if(!r.ok)throw Error('Live check failed');return r.json()};
   data=await recheckYoutube(config,data,request,youtube,now);
   if(env.DISCOVERY_ENABLED==='true'&&env.STATE_DB){

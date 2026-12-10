@@ -13,7 +13,7 @@ Kick: offizieller v2-Livestream-Endpunkt dokumentiert (https://github.com/KickEn
 Keine Zugangsdaten einchecken. Fehler pro Quelle ohne Geheimnisse anzeigen; keine Live-Anzeige aus fehlerhaftem Abruf. Keine unkontrollierten Scraper.
 
 ## Freigabestatus
-38 recherchierte Plattformprofile, davon 38 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
+44 recherchierte Plattformprofile, davon 44 für Abrufe konfiguriert; keine API-Zugangsdaten, kein Zeitplan, keine Cloudflare-Veröffentlichung. Vor Veröffentlichung rechtliche Pflichtseiten mit tatsächlichen Betreiberdaten ergänzen, Nutzungsbedingungen und API-Kontingente prüfen, Datenschutz und Meldeverfahren umsetzen. Keine heuristische Zusammenführung unterschiedlicher Plattformen ohne eindeutige Zuordnung. IDs bleiben beim Wechsel Live/Archiv gleich, sofern Plattform-ID vorhanden; nicht mehr verfügbare Inhalte werden nicht umgeleitet. Technische ID-Tombstones werden bis zu 30 Tage gehalten; eine dauerhaft verfügbare Historie ist nicht garantiert.
 
 ## Standards
 Budget 0 Euro, mobil, Dark/Light, Nach-oben, Sicherheitsheader, Tests ohne Zusatzpakete, keine neuen Runner. Zentrale WEBSITE-STANDARDS.md bisher nicht abrufbar; Abgleich vor Veröffentlichung. Kein produktiver Rollout ohne Tests, Quellenprüfung und Betreiberangaben.
@@ -32,3 +32,6 @@ Gestaffelter Worker-Abruf (8 YouTube/5 Twitch/1 Kick pro 10 Minuten), Quellensta
 
 ## Phase 6
 38 Profile / 34 Anbieter. Separate Nachprüfung bekannter YouTube-IDs, deaktivierter signierter WebSub-Callback, individuelle Kanalansichten und weitere Filter. Cron weiterhin 10 Minuten; neue Live-Starts können verzögert entdeckt werden. Details und Freigabeblocker in docs/automation.md und docs/release-checklist.md.
+
+## Phase 7
+44 Plattformprofile / 39 Anbieter. Separate, auf D1-Slots begrenzte YouTube-Live-Suche, WebSub-Lease-Verwaltung und Replay-Deduplizierung in D1, Verzeichnissuche und Favoritenfilter. Beide neuen Backend-Funktionen sind standardmäßig deaktiviert. Details: docs/automation.md. Keine Produktivfreigabe.

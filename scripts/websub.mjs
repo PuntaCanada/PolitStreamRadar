@@ -72,6 +72,6 @@ export async function renewOne(env,config,now,fetcher){
 }
 export async function readHint(env,now){
  if(!webSubEnabled(env))return null;
- const r=await env.STATE_DB.prepare('SELECT channel_id,video_id,received_at FROM websub_events WHERE received_at>? AND received_at<=? ORDER BY received_at DESC LIMIT 1').bind(now-600000,now).first();
+ const r=await env.STATE_DB.prepare('SELECT channel_id,video_id,received_at FROM websub_events WHERE slot>=? AND slot<=? AND received_at>? AND received_at<=? ORDER BY slot DESC LIMIT 1').bind(Math.floor(now/600000)-1,Math.floor(now/600000),now-600000,now).first();
  return r?{channelId:r.channel_id,videoId:r.video_id,receivedAt:new Date(r.received_at).toISOString()}:null;
 }

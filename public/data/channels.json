@@ -460,5 +460,27 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "dekarldent",
+    "name": "Dekarldent",
+    "creator": "dekarldent",
+    "url": "https://www.twitch.tv/dekarldent",
+    "evidence": "https://www.twitch.tv/dekarldent/about",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "twitch",
+    "id": "hakon",
+    "name": "HAKON",
+    "creator": "hakon",
+    "url": "https://www.twitch.tv/hakon",
+    "evidence": "https://reachout.agency/content-creator/hakon/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

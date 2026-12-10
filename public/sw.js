@@ -1,4 +1,4 @@
-const CACHE='psr-shell-v6';const SHELL=['/','/style.css','/app.mjs','/core.mjs','/features.mjs','/feed-state.mjs','/media.mjs','/scheduler.mjs','/channel-view.mjs','/icon.svg','/manifest.webmanifest','/criteria.html','/offline.html'];
+const CACHE='psr-shell-v7';const SHELL=['/','/style.css','/app.mjs','/core.mjs','/features.mjs','/feed-state.mjs','/media.mjs','/scheduler.mjs','/channel-view.mjs','/icon.svg','/manifest.webmanifest','/criteria.html','/offline.html'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('psr-shell-')&&k!==CACHE).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',e=>{
