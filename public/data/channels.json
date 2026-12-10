@@ -658,5 +658,170 @@
     "verifiedAt": "2026-12-10",
     "language": "de",
     "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCE7b8qctaEGmST38-sfdOsA",
+    "name": "NachDenkSeiten",
+    "creator": "nachdenkseiten",
+    "url": "https://www.youtube.com/channel/UCE7b8qctaEGmST38-sfdOsA",
+    "evidence": "https://www.youtube.com/channel/UCE7b8qctaEGmST38-sfdOsA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCpV9LpCg4uwYCQZ3qoEn_YQ",
+    "name": "Aktien mit Kopf",
+    "creator": "aktien-mit-kopf",
+    "url": "https://www.youtube.com/channel/UCpV9LpCg4uwYCQZ3qoEn_YQ",
+    "evidence": "https://www.youtube.com/channel/UCpV9LpCg4uwYCQZ3qoEn_YQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCi5RJM_p1NajcGdBQfjyU4A",
+    "name": "Politik Spezial",
+    "creator": "politik-spezial",
+    "url": "https://www.youtube.com/channel/UCi5RJM_p1NajcGdBQfjyU4A",
+    "evidence": "https://politik-spezial.de/redaktion/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCgJ0yIYRJT13BPtQdagWORA",
+    "name": "NuoViso",
+    "creator": "nuoviso",
+    "url": "https://www.youtube.com/channel/UCgJ0yIYRJT13BPtQdagWORA",
+    "evidence": "https://www.youtube.com/channel/UCgJ0yIYRJT13BPtQdagWORA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UC-q8URCNmX5Wg4R9kXtW4tg",
+    "name": "Punkt.PRERADOVIC",
+    "creator": "punkt-preradovic",
+    "url": "https://www.youtube.com/channel/UC-q8URCNmX5Wg4R9kXtW4tg",
+    "evidence": "https://www.youtube.com/channel/UC-q8URCNmX5Wg4R9kXtW4tg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCSiFC1DCXr3p1YDzyu9rogA",
+    "name": "Marc Friedrich",
+    "creator": "marc-friedrich",
+    "url": "https://www.youtube.com/channel/UCSiFC1DCXr3p1YDzyu9rogA",
+    "evidence": "https://www.marc-friedrich.de/",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCDG7fluFPCLOmFz_Rhc3cXw",
+    "name": "Stefan Homburg",
+    "creator": "stefan-homburg",
+    "url": "https://www.youtube.com/channel/UCDG7fluFPCLOmFz_Rhc3cXw",
+    "evidence": "https://www.youtube.com/channel/UCDG7fluFPCLOmFz_Rhc3cXw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCZ017XP2Yq3fNRCiCr7OsrA",
+    "name": "FAIR TALK",
+    "creator": "fair-talk",
+    "url": "https://www.youtube.com/channel/UCZ017XP2Yq3fNRCiCr7OsrA",
+    "evidence": "https://www.youtube.com/channel/UCZ017XP2Yq3fNRCiCr7OsrA",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCXJBRgiZRZvfilIGQ4wN5CQ",
+    "name": "JUNGE FREIHEIT",
+    "creator": "junge-freiheit",
+    "url": "https://www.youtube.com/channel/UCXJBRgiZRZvfilIGQ4wN5CQ",
+    "evidence": "https://www.youtube.com/channel/UCXJBRgiZRZvfilIGQ4wN5CQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCteg8z4joUZTWTCw4QEzihQ",
+    "name": "Eskalabe",
+    "creator": "eskalabe",
+    "url": "https://www.youtube.com/channel/UCteg8z4joUZTWTCw4QEzihQ",
+    "evidence": "https://www.youtube.com/channel/UCteg8z4joUZTWTCw4QEzihQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCIR7c2FBnj5nKaageiXzuQw",
+    "name": "Politik im Leben TV",
+    "creator": "politik-im-leben",
+    "url": "https://www.youtube.com/channel/UCIR7c2FBnj5nKaageiXzuQw",
+    "evidence": "https://www.youtube.com/channel/UCIR7c2FBnj5nKaageiXzuQw",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCfluzhYpawqHUYNcFdw68Gg",
+    "name": "Carsten Jahn – TEAM HEIMAT",
+    "creator": "team-heimat",
+    "url": "https://www.youtube.com/channel/UCfluzhYpawqHUYNcFdw68Gg",
+    "evidence": "https://www.youtube.com/channel/UCfluzhYpawqHUYNcFdw68Gg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCjccuFbTD4hGM5V7EFg0dFg",
+    "name": "MDR Aktuell",
+    "creator": "mdr-aktuell",
+    "url": "https://www.youtube.com/channel/UCjccuFbTD4hGM5V7EFg0dFg",
+    "evidence": "https://www.youtube.com/channel/UCjccuFbTD4hGM5V7EFg0dFg",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UC8QedS73bpbCUx751nLGueQ",
+    "name": "SWR Aktuell",
+    "creator": "swr-aktuell",
+    "url": "https://www.youtube.com/channel/UC8QedS73bpbCUx751nLGueQ",
+    "evidence": "https://www.youtube.com/channel/UC8QedS73bpbCUx751nLGueQ",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "id": "UCRprqV4FxwrWQJbZ0VLFS_g",
+    "name": "Wohlstand für Alle",
+    "creator": "wohlstand-fuer-alle",
+    "url": "https://www.youtube.com/channel/UCRprqV4FxwrWQJbZ0VLFS_g",
+    "evidence": "https://www.youtube.com/channel/UCRprqV4FxwrWQJbZ0VLFS_g",
+    "verifiedAt": "2026-12-10",
+    "language": "de",
+    "enabled": true
   }
 ]

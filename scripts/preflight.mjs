@@ -13,10 +13,10 @@ assert.match(await read('public/robots.txt'),/Disallow: \/\s*$/);
 const cfg=JSON.parse(await read('wrangler.example.jsonc'));
 assert.equal(cfg.workers_dev,false);assert.equal(cfg.preview_urls,false);assert.equal(cfg.vars.RELEASE_APPROVED,'false');
 assert.equal(cfg.vars.WEBSUB_ENABLED,'false');assert.equal(cfg.vars.DISCOVERY_ENABLED,'false');
-assert.ok(cfg.assets.run_worker_first.includes('/healthz'));assert.ok(cfg.assets.run_worker_first.includes('/websub/*'));
+assert.equal(cfg.assets.run_worker_first,true);
 assert.match(cfg.kv_namespaces[0].id,/^REPLACE_/);assert.match(cfg.d1_databases[0].database_id,/^REPLACE_/);
 assert.equal(cfg.triggers.crons[0],'*/5 * * * *');
 assert.match(await read('public/_headers'),/Content-Security-Policy:/);
-for(const p of ['migrations/0001_state.sql','migrations/0002_subscription_mode.sql','migrations/0003_replay_receipts.sql','migrations/0004_hint_consumption.sql','docs/release-checklist.md','docs/free-setup.md','docs/monitoring.md'])await access(new URL('../'+p,import.meta.url));
+for(const p of ['migrations/0001_state.sql','migrations/0002_subscription_mode.sql','migrations/0003_replay_receipts.sql','migrations/0004_hint_consumption.sql','migrations/0005_cron_lock.sql','docs/release-checklist.md','docs/free-setup.md','docs/monitoring.md'])await access(new URL('../'+p,import.meta.url));
 for(const p of ['impressum.html','datenschutz.html','melden.html']){const html=await read('public/'+p);assert.match(html,/noindex,nofollow/);assert.match(html,/Unvollständiger Entwurf/)}
 console.log('Preflight: '+registry.length+' profiles, '+creators.size+' channel pages, preview safeguards intact. NOT a production approval.');

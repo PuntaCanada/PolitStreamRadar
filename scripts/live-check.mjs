@@ -1,8 +1,8 @@
 export function selectLiveCandidates(config,data,now){
  const allowed=new Map(config.filter(c=>c.enabled&&c.platform==="youtube").map(c=>[c.id,c]));
  const rank={live:0,upcoming:1,unknown:2};
- const candidates=data.items.filter(x=>x.platform==="youtube"&&allowed.has(x.sourceId)&&/^youtube-[\w-]{11}$/.test(x.id)&&Object.hasOwn(rank,x.state)&&Date.parse(x.checkedAt)>=now-86400000);
- return candidates.sort((a,b)=>rank[a.state]-rank[b.state]||Date.parse(a.liveCheckedAt||a.checkedAt)-Date.parse(b.liveCheckedAt||b.checkedAt)||a.id.localeCompare(b.id)).slice(0,100);
+ const candidates=data.items.filter(x=>x.platform==="youtube"&&allowed.has(x.sourceId)&&/^youtube-[\w-]{11}$/.test(x.id)&&Object.hasOwn(rank,x.state)&&Number.isFinite(Date.parse(x.checkedAt))&&Date.parse(x.checkedAt)>=now-86400000&&Date.parse(x.checkedAt)<=now+60000);
+ return candidates.sort((a,b)=>rank[a.state]-rank[b.state]||Date.parse(a.liveAttemptAt||a.liveCheckedAt||a.checkedAt)-Date.parse(b.liveAttemptAt||b.liveCheckedAt||b.checkedAt)||a.id.localeCompare(b.id)).slice(0,100);
 }
 
 export async function recheckYoutube(config,data,request,normalize,now){
@@ -14,9 +14,9 @@ export async function recheckYoutube(config,data,request,normalize,now){
   for(const x of batch){
    const v=response.items.find(v=>v.id===x.id.slice(8)&&v.snippet?.channelId===x.sourceId),row=v?normalize(v):null;
    if(!row){byId.delete(x.id);continue}
-   byId.set(x.id,{...x,...row,checkedAt:now,liveCheckedAt:now});confirmed.add(x.id);
+   byId.set(x.id,{...x,...row,checkedAt:now,liveCheckedAt:now,liveAttemptAt:now});confirmed.add(x.id);
   }
  }
- for(const id of failed){const x=byId.get(id);if(x&&["live","upcoming"].includes(x.state))byId.delete(id)}
+ for(const id of failed){const x=byId.get(id);if(x&&["live","upcoming"].includes(x.state))byId.delete(id);else if(x)byId.set(id,{...x,liveAttemptAt:now})}
  return {...data,items:[...byId.values()],liveCheck:{attempted:attempted.size,confirmed:confirmed.size,failed:failed.size,checkedAt:now,requests:Math.ceil(candidates.length/50)}};
 }
