@@ -52,3 +52,6 @@ Betreiberangaben bestätigt und für beabsichtigte Veröffentlichung autorisiert
 - https://developers.cloudflare.com/workers/platform/pricing/
 - https://developers.cloudflare.com/web-analytics/faq/
 - https://www.datenschutz-berlin.de/buergerinnen-und-buerger/rechte/beschwerderecht/
+
+## Update: Schriftliche Klärungsanfragen (11.12.2026)
+Betreiberangaben werden nachgereicht. Drei nicht versendete Entwürfe und verifizierte Kontaktwege: [legal-clarification-requests.md](legal-clarification-requests.md). YouTube-Auditformular derzeit ohne passende ausdrückliche Auswahl für eine erstmalige Klärung ohne Quotenänderung. Keine falschen Angaben. Twitch allgemeiner privater Support mit Weiterleitungsbitte; mabb schriftliche Orientierung ohne Gebührenauftrag. Keine Genehmigungen vorliegend.
