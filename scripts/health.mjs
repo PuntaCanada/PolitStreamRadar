@@ -1,5 +1,6 @@
+import {checkedTime} from './snapshot-time.mjs';
 const counter=x=>Number.isSafeInteger(x)&&x>=0;
-const timestamp=x=>typeof x==='string'?Date.parse(x):NaN;
+const timestamp=checkedTime;
 export function healthSnapshot(data,now,config){
  const counts={ok:0,partial:0,error:0,pending:0,stale:0,disabled:0};
  if(!data||!Array.isArray(data.sources)||!Array.isArray(data.items)||!Number.isFinite(now))return {status:"unavailable",updatedAt:null,counts};

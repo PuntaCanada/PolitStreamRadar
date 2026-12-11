@@ -20,17 +20,20 @@ export function decodeStoredFeed(raw,now){
  let x;try{x=JSON.parse(raw)}catch{return {status:'invalid',data:null}}
  const invalid={status:'invalid',data:null};
  if(!record(x)||!Array.isArray(x.items)||!Array.isArray(x.sources)||!Array.isArray(x.archive)||!fresh(x.updatedAt,now))return invalid;
+ const stamp=checkedTime(x.updatedAt);
  const keys=new Set();
  for(const s of x.sources){
   if(!record(s)||!platform(s.platform)||!text(s.channelId)||!statuses.has(s.status)||s.checkedAt!==null&&!fresh(s.checkedAt,now)||s.status==='ok'&&s.checkedAt===null||s.lastSuccessAt!=null&&!fresh(s.lastSuccessAt,now))return invalid;
+  if(s.checkedAt!==null&&checkedTime(s.checkedAt)>stamp||s.lastSuccessAt!=null&&(s.checkedAt===null||checkedTime(s.lastSuccessAt)>checkedTime(s.checkedAt)))return invalid;
   const key=s.platform+':'+s.channelId;if(keys.has(key))return invalid;keys.add(key);
  }
  const ids=new Set();
  for(const v of x.items){
   if(!record(v)||!platform(v.platform)||!text(v.sourceId)||!id(v.id)||!v.id.startsWith(v.platform+'-')||ids.has(v.id)||!keys.has(v.platform+':'+v.sourceId)||!text(v.title)||!states.has(v.state)||!Number.isFinite(contentTime(v.date))||!fresh(v.checkedAt,now)||!safeLink(v))return invalid;
+  if(checkedTime(v.checkedAt)>stamp||v.platform==='youtube'&&v.id!=='youtube-'+v.url.slice(-11)||v.platform==='twitch'&&v.state==='live'&&v.url.toLowerCase()!=='https://www.twitch.tv/'+v.sourceId.toLowerCase())return invalid;
   ids.add(v.id);
  }
- for(const a of x.archive)if(!record(a)||!id(a.id)||!fresh(a.lastSeen,now))return invalid;
+ for(const a of x.archive)if(!record(a)||!id(a.id)||!fresh(a.lastSeen,now)||checkedTime(a.lastSeen)>stamp)return invalid;
  return {status:'valid',data:x};
 }
 /* Retain all current items and sources. Only oldest historical archive metadata

@@ -5,9 +5,9 @@ import {twitchConnectionTest} from './scripts/twitch-test.mjs';
 import {youtubeConnectionTest} from './scripts/youtube-test.mjs';
 import {releaseApproved,cronAllowed,claimCron,releaseCron} from './scripts/release.mjs';
 import {operationalStatus} from './scripts/readiness.mjs';
-import {healthSnapshot} from './scripts/health.mjs';
+import {publicFeedResponse,publicHealthResponse,encodeValidatedFeed} from './scripts/public-feed.mjs';
 import {checkedTime} from './scripts/snapshot-time.mjs';
-import {decodeStoredFeed,emptyStoredFeed,encodeStoredFeed} from './scripts/stored-feed.mjs';
+import {decodeStoredFeed,emptyStoredFeed} from './scripts/stored-feed.mjs';
 import {collect} from './scripts/collect.mjs';
 import {budgetedFetch} from './public/media.mjs';
 import {validChannels} from './public/feed-state.mjs';
@@ -49,11 +49,11 @@ export async function refreshStored(env,collectFn,fetcher,now){
  }
  if(webSubEnabled(env)){try{await renewOne(env,config,Date.parse(now),fetcher);if(Math.floor(Date.parse(now)/300000)%12===0)await pruneReceipts(env,Date.parse(now))}catch{}}
  data.items=sortFeed(data.items);if(!data.discovery&&prior.discovery)data.discovery=prior.discovery;
- const encoded=encodeStoredFeed(data);
+ const encoded=encodeValidatedFeed(data,stamp);
  await env.FEED_KV.put("feed",encoded.body);
  return encoded.data;
 }
 export default {
  async scheduled(controller,env,ctx){const now=Date.now();if(!cronAllowed(env,controller.scheduledTime,now)||!env.STATE_DB)return;const slot=Math.floor(controller.scheduledTime/300000);ctx.waitUntil((async()=>{if(!await claimCron(env.STATE_DB,slot,now))return;try{await refreshStored(env,collect,fetch,new Date(controller.scheduledTime).toISOString())}finally{await releaseCron(env.STATE_DB,slot)}})())},
- async fetch(request,env){if(new URL(request.url).pathname==='/_test/preview')return previewConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/audit')return auditConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/combined')return combinedConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/youtube')return youtubeConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/twitch')return twitchConnectionTest(request,env);if(!releaseApproved(env))return new Response('Nicht freigegeben',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Type':'text/plain; charset=utf-8'}});const u=new URL(request.url);if(u.pathname.startsWith('/websub/'))return handleWebSub(request,env);if(u.pathname==='/healthz'){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});let report;try{const registry=await env.ASSETS.fetch('https://assets.invalid/data/channels.json');if(!registry.ok)throw Error('Registry unavailable');const config=validChannels(await registry.json());report=healthSnapshot(await env.FEED_KV.get('feed','json'),Date.now(),config)}catch{report=healthSnapshot(null,Date.now())}return new Response(request.method==='HEAD'?null:JSON.stringify(report),{status:report.status==='ok'?200:503,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}if(u.pathname!=='/data/feed.json')return env.ASSETS.fetch(request);if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});try{const data=await env.FEED_KV.get('feed',{cacheTtl:60});if(!data)return env.ASSETS.fetch(request);return new Response(request.method==='HEAD'?null:data,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}})}catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}}
+ async fetch(request,env){if(new URL(request.url).pathname==='/_test/preview')return previewConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/audit')return auditConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/combined')return combinedConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/youtube')return youtubeConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/twitch')return twitchConnectionTest(request,env);if(!releaseApproved(env))return new Response('Nicht freigegeben',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Type':'text/plain; charset=utf-8'}});const u=new URL(request.url);if(u.pathname.startsWith('/websub/'))return handleWebSub(request,env);if(u.pathname==='/healthz')return publicHealthResponse(request,env);if(u.pathname!=='/data/feed.json')return env.ASSETS.fetch(request);return publicFeedResponse(request,env)}
 };
