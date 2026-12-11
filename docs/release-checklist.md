@@ -164,3 +164,8 @@ Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
 - [x] Explizites font-src 'none' ohne Lockerung; in geprüften Vorschauvarianten keine externen Font-/Stylesheet-Abhängigkeiten.
 - [ ] Vor geschütztem Deployment Access All traffic und persönliche Allow-Regel prüfen; nur bei Bestätigung deployen. Nach Ready beide GET-Negativtests (302 zum erwarteten Access-Host) bestätigen, keine Feed-Abrufe. Bei Abweichung Adresse deaktivieren, Flag dauerhaft auf false zurücksetzen.
 - [ ] Reale dauerhafte Routing-Persistenz, genaue Ursache Dashboard-/Edge-Abweichung, CSP-Initiator im erweiterungsfreien Browser, vollständige native Suite und übrige Freigabeblocker bleiben offen.
+
+## Routing-Echttest 11.12.2026
+- [x] Geschütztes Deployment 55403532: Access-Konfiguration erhalten, Production-Adresse und KV-Flag erhalten, beide unangemeldeten GETs laut Betreiber ohne manuelle Reaktivierung HTTP 302 zum erwarteten Access-Host.
+- [x] Erneute statische Prüfung von sieben relevanten Quell-/Assetdateien ohne externe Font-Verweise; CSP unverändert streng.
+- [ ] Browser-Initiator der historischen CSP-Meldungen: auf Betreiberwunsch zurückgestellt, kein Blocker für weitere private Entwicklung; vor öffentlicher Freigabe erneut beurteilen. Historische Edge-Abweichung, vollständige Testsuite, weitere technische und rechtliche Freigabeprüfungen weiterhin offen.
