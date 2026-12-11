@@ -4,6 +4,7 @@ export function cronAllowed(env,scheduledTime,now){return releaseApproved(env)&&
 
 export async function claimCron(db,slot,now){
  const result=await db.prepare("UPDATE cron_state SET last_slot=?,lease_until=? WHERE id=1 AND last_slot<? AND lease_until<=?").bind(slot,now+960000,slot,now).run();
+ if(result?.success!==true||![0,1].includes(result?.meta?.changes))throw Error('cron_admission_unavailable');
  return result.meta.changes===1;
 }
 
