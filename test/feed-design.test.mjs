@@ -16,14 +16,14 @@ test('persistent Lean keeps one visible KV load and collapses technical controls
  assert.doesNotMatch(leanBody(false,false),/id="full-load"|id="full-admin"/);
  assert.doesNotMatch(fullBody,/id="full-admin"/);
 });
-function browser(){
+function browser(transform=(v)=>v){
  let now=Date.now(),doc;const el=()=>({value:'',children:[],handlers:{},attrs:{},dataset:{},selectedIndex:0,disabled:true,append(...x){this.children.push(...x);for(const c of x)c.parent=this},replaceChildren(...x){this.children=[];this.append(...x)},addEventListener(e,fn){this.handlers[e]=fn},setAttribute(k,v){this.attrs[k]=v},get lastElementChild(){return this.children.at(-1)},contains(e){return !!e&&(this===e||this.children.some(c=>c.contains?.(e)))},closest(){return this.parent},focus(){doc.activeElement=this}});
  const fields=Object.fromEntries(['full-groups','full-refresh','full-load','full-retry','full-diagnostics','full-storage','full-status','full-sources','full-search','full-platform','full-state','full-channel','full-count','full-feed','full-more','full-empty','full-metric-live','full-metric-upcoming','full-metric-items','full-metric-sources','full-reset',...['all','live','upcoming','video','vod'].map(x=>'full-quick-'+x),...Array.from({length:20},(_,i)=>'full-group-'+(i+1))].map(id=>[id,el()]));
  fields['full-groups'].dataset.mode='lean';const calls=[];let tick;
- doc={getElementById:id=>fields[id]??null,createElement:()=>el(),activeElement:null};
+ doc={getElementById:id=>fields[id]??null,createElement:()=>el(),activeElement:null,handlers:{},addEventListener(e,fn){this.handlers[e]=fn}};
  class Clock extends Date{static now(){return now}constructor(...args){super(...(args.length?args:[now]))}}
- vm.runInNewContext(fullScript,{document:doc,Date:Clock,Option:function(text,value){this.text=text;this.value=value},fetch:async(url,opt)=>{const g=Number(url.match(/group=(\d+)/)[1]);calls.push([g,opt.method]);const cs=selectLeanBatch(registry,g),date=new Date(now).toISOString(),items=Array.from({length:g<=16?65:g===20?8:2},(_,i)=>{const c=cs[i%cs.length],state=g<=16?(g===1&&i===0?'live':g===1&&i===1?'upcoming':'video'):'vod';return {id:g+'-'+i,platform:c.platform,sourceId:c.id,name:c.name,title:'Fixture '+g+' '+i,state,date,url:c.platform==='youtube'?'https://www.youtube.com/watch?v='+String(g*100+i).padStart(11,'0'):'https://www.twitch.tv/videos/'+(g*100+i)}});return {status:200,headers:{get:()=> 'application/json'},json:async()=>({group:g,checkedAt:date,sources:cs.map(c=>({id:c.id,name:c.name,platform:c.platform,status:'ok'})),items})}},setInterval:fn=>{tick=fn}});
- return {fields,calls,doc,advance:ms=>{now+=ms;tick()},tick:()=>tick(),click:id=>fields[id].handlers.click(),change:(id,v,event='change')=>{fields[id].value=v;fields[id].handlers[event]()}};
+ vm.runInNewContext(fullScript,{document:doc,Date:Clock,Option:function(text,value){this.text=text;this.value=value},fetch:async(url,opt)=>{const g=Number(url.match(/group=(\d+)/)[1]);calls.push([g,opt.method]);const cs=selectLeanBatch(registry,g),date=new Date(now).toISOString(),items=Array.from({length:g<=16?65:g===20?8:2},(_,i)=>{const c=cs[i%cs.length],state=g<=16?(g===1&&i===0?'live':g===1&&i===1?'upcoming':'video'):'vod';return {id:g+'-'+i,platform:c.platform,sourceId:c.id,name:c.name,title:'Fixture '+g+' '+i,state,date,url:c.platform==='youtube'?'https://www.youtube.com/watch?v='+String(g*100+i).padStart(11,'0'):'https://www.twitch.tv/videos/'+(g*100+i)}});return {status:200,headers:{get:()=> 'application/json'},json:async()=>transform({group:g,checkedAt:date,sources:cs.map(c=>({id:c.id,name:c.name,platform:c.platform,status:'ok'})),items})}},setInterval:fn=>{tick=fn}});
+ return {fields,calls,doc,advance:ms=>{now+=ms;tick()},foreground:ms=>{now+=ms;doc.handlers.visibilitychange()},tick:()=>tick(),click:id=>fields[id].handlers.click(),change:(id,v,event='change')=>{fields[id].value=v;fields[id].handlers[event]()}};
 }
 test('quick filters, select, reset and pagination use only loaded fixtures; German counts',async()=>{
  const b=browser(),f=b.fields;assert.equal(b.calls.length,0);await b.click('full-load');assert.equal(b.calls.length,20);assert.ok(b.calls.every(x=>x[1]==='GET'));
@@ -54,4 +54,24 @@ test('control boundaries meet 3:1 contrast against their light and dark adjacent
  const lum=hex=>{const c=hex.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  for(const [a,b] of [['64748b','ffffff'],['64748b','eef3f8'],['64748b','f4f6fa'],['71839b','1b2638'],['71839b','142033'],['71839b','111827']]){const x=lum(a),y=lum(b);assert.ok((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=3)}
  assert.match(previewAppearanceCSS,/--control-line:#64748b/);assert.match(previewAppearanceCSS,/--control-line:#71839b/);assert.match(previewAppearanceCSS,/aria-pressed=true\]\{border-color:var\(--control-line\);text-decoration:underline/);
+});
+
+test('unloaded and expired groups have truthful counts, historical diagnosis and manual recovery',async()=>{
+ const b=browser(),f=b.fields;assert.match(f['full-status'].textContent,/20 Gruppen nicht geladen/);
+ await b.click('full-group-5');assert.match(f['full-status'].textContent,/19 Gruppen nicht geladen/);
+ await b.click('full-load');assert.equal(b.calls.length,21);assert.match(f['full-status'].textContent,/0 Gruppen nicht geladen/);
+ b.advance(86400000);assert.match(f['full-status'].textContent,/20\/20 Gruppen/);
+ b.foreground(1);assert.match(f['full-status'].textContent,/0\/20 Gruppen.*20 Gruppen nicht geladen.*20 abgelaufen/);
+ assert.equal(f['full-group-5'].textContent,'YT 5 · abgelaufen');assert.match(f['full-storage'].textContent,/abgelaufen/);assert.match(f['full-diagnostics'].children[0].textContent,/HTTP 200.*lokal abgelaufen/);
+ assert.equal(f['full-retry'].disabled,false);assert.equal(b.calls.length,21);
+ await b.click('full-group-5');assert.match(f['full-status'].textContent,/1\/20 Gruppen.*19 Gruppen nicht geladen.*19 abgelaufen/);assert.equal(f['full-group-5'].textContent,'YT 5 · gespeichert');assert.equal(b.calls.length,22);assert.ok(b.calls.every(x=>x[1]==='GET'));
+});
+test('live and upcoming TTL exact boundary, video archives remain and foreground expiry never fetches',async()=>{
+ const b=browser(),f=b.fields;await b.click('full-group-1');assert.equal(f['full-metric-live'].textContent,'1');assert.equal(f['full-metric-upcoming'].textContent,'1');
+ b.advance(900000);assert.equal(f['full-metric-live'].textContent,'1');b.foreground(1);
+ assert.equal(f['full-metric-live'].textContent,'0');assert.equal(f['full-metric-upcoming'].textContent,'0');assert.equal(f['full-metric-items'].textContent,'63');assert.equal(f['full-group-1'].textContent,'YT 1 · gespeichert');assert.equal(b.calls.length,1);
+});
+test('malformed group content rejected before metrics or DOM; other groups recover independently',async()=>{
+ const b=browser(v=>v.group===1?{...v,items:[{...v.items[0],url:'javascript:alert(1)'}]}:v.group===2?{...v,sources:v.sources.map((s,i)=>i?s:{...s,status:'fake'})}:v.group===3?{...v,items:[{...v.items[0],name:'wrong'}]}:v),f=b.fields;
+ await b.click('full-load');assert.equal(b.calls.length,20);assert.match(f['full-status'].textContent,/17\/20 Gruppen.*3 Gruppen nicht geladen/);assert.match(f['full-diagnostics'].children[0].textContent,/Gruppeninhalt ungültig/);assert.equal(f['full-metric-items'].textContent,'859');assert.ok(f['full-feed'].children.every(c=>!c.lastElementChild.href.startsWith('javascript:')));assert.ok(b.calls.every(x=>x[1]==='GET'));
 });

@@ -176,3 +176,11 @@ Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
 - [x] Worker-/JWT-/CSP-/Wrangler-/Quota-/Storage-Module und Provider-Retry-Pfad unverändert; keine externen Abfragen, kein Deployment.
 - [ ] Vollständiger nativer Checkout/npm test/Preflight (DNS-Blockade in Sandbox), komplette lokale Vollseiten-Browser-Fixture, WCAG/Screenreader, weitere Status-/TTL-/Lastprüfungen, reale CPU-Spitzen und übrige technische/rechtliche Freigabeblocker.
 - [ ] Öffentliche Freigabe und automatische Sammlung bleiben gesperrt.
+
+## Vollseiten-Browser-Fixture 11.12.2026
+- [x] Fehlende/abgelaufene Gruppen korrekt zählen, abgelaufene Erfolgsbeschriftung korrigieren, lokale Freshness beim Sichtbarwerden, ungültige Payloads vor Anzeige verwerfen.
+- [x] 70 gezielte simulierte JS-Callbacks inkl. 5 neuer Fälle und unveränderter Routing-/Konfigurationsregressionen, 1 nativer SQLite-Test bestanden.
+- [x] 7 reale Chromium-Vollseiten-Szenarien mit vollständigem Original-HTML/CSS/JS, synthetischen Daten, virtueller Uhr, gemocktem Fetch und Meta-CSP; 15 Theme-/Viewport-Kombinationen ohne horizontalen Überlauf; Filter/Skip-Link/Tastatur/Pagination/Ablauf und Retry abgedeckt.
+- [x] Reproduzierbare lokale Testdateien und Anleitung hinzugefügt; tatsächlich ausgeführte Python-Testdatei per Git-Blob verifiziert.
+- [ ] Vollständige native Suite und Default-Fixture-Export (bisher Syntaxprüfung; Browsertest mit exakt übertragener --fixture-Datei), echtes HTTP-/Access-/KV-/D1-E2E, vollständige WCAG-/Screenreader-/Profilpersistenzprüfung, reale CPU-Spitzen und TTL-/Lastmessung, übrige rechtliche/redaktionelle Freigabeblocker. CSP-Historie weiterhin offen.
+- [ ] Öffentliche Freigabe und automatische Sammlung bleiben gesperrt. Kein weiterer manueller Betreibertest für diese lokale Runde erforderlich.
