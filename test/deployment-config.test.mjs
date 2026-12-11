@@ -15,7 +15,9 @@ test('approved private Lean KV flag survives normal deployments as an exact stri
 test('release and collection remain disabled in production config',()=>{
  for(const key of ['RELEASE_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'])assert.equal(prod.vars[key],'false');
  assert.deepEqual(prod.triggers.crons,[]);
- assert.equal(prod.workers_dev,false);
+ assert.equal(prod.workers_dev,true); // Existing private production hostname; Access remains mandatory.
+ assert.equal(example.workers_dev,false);
+ assert.equal(example.preview_urls,false);
  assert.equal(prod.preview_urls,false);
  assert.deepEqual(prod.routes,[]);
  assert.equal(prod.assets.run_worker_first,true);

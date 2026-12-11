@@ -157,3 +157,10 @@ Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
 - [ ] Dauerhafte Routingursache 1042 und CSP-Initiator (blockierte Fonts/Stylesheet), CSP unverändert; einzelne CPU-Spitzen und aktuelle accountweite Quoten.
 - [ ] Weitere Schnellfilter, Suche, Kanal, Reset, Pagination, Tastatur, Hell-/Dunkelwechsel der neuen Version, mobile Karten, echte Geräte, WCAG/Screenreader/Kontrast und vollständige native Node-/JWT-/Browser-Tests.
 - [ ] Rechtliche/redaktionelle Freigabe, zentrale Standards, weitere technische Nachweise gemäß Audit; automatische Sammlung und öffentliche Freigabe bleiben gesperrt.
+
+## Routing/CSP – sichere private Erreichbarkeit
+- [x] Dokumentierter Konflikt workers_dev=false vs. bestehende private Production-Adresse identifiziert; aktive Konfiguration auf true gesetzt, Beispielkonfiguration false, Preview-URLs und Freigabe-/Sammlungssperren unverändert.
+- [x] 9 isolierte Routing-/HTML-/CSP-/Konfigurationsprüfungen, 4 native RSA/JWT-Prüfungen bestanden.
+- [x] Explizites font-src 'none' ohne Lockerung; in geprüften Vorschauvarianten keine externen Font-/Stylesheet-Abhängigkeiten.
+- [ ] Vor geschütztem Deployment Access All traffic und persönliche Allow-Regel prüfen; nur bei Bestätigung deployen. Nach Ready beide GET-Negativtests (302 zum erwarteten Access-Host) bestätigen, keine Feed-Abrufe. Bei Abweichung Adresse deaktivieren, Flag dauerhaft auf false zurücksetzen.
+- [ ] Reale dauerhafte Routing-Persistenz, genaue Ursache Dashboard-/Edge-Abweichung, CSP-Initiator im erweiterungsfreien Browser, vollständige native Suite und übrige Freigabeblocker bleiben offen.

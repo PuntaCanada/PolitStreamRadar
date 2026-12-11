@@ -8,7 +8,7 @@ import {budgetedFetch} from '../public/media.mjs';
 import {safeLink,sortFeed} from '../public/core.mjs';
 import {labels,escape,key,parsePreviewBatch,selectPreviewBatch,batchForm,previewPage,renderPreview} from './preview-ui.mjs';
 const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Type':'text/html; charset=utf-8'};
-const reply=(body,status=200,full=false,persist=false)=>{const nonce=crypto.randomUUID();return new Response(previewPage(body,nonce,full?fullScript:undefined,persist),{status,headers:{...headers,'Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'"+(full?"; connect-src 'self'":"")}})};
+const reply=(body,status=200,full=false,persist=false)=>{const nonce=crypto.randomUUID();return new Response(previewPage(body,nonce,full?fullScript:undefined,persist),{status,headers:{...headers,'Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; style-src 'unsafe-inline'; font-src 'none'; script-src 'nonce-"+nonce+"'"+(full?"; connect-src 'self'":"")}})};
 const jsonReply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...headers,'Content-Type':'application/json; charset=utf-8','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"}});
 const error=(status,code)=>reply('<p role="alert">'+escape(code)+'</p>',status);
 export async function previewConnectionTest(request,env,fetcher=fetch,collector=collect){
