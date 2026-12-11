@@ -30,3 +30,28 @@ Expected planned resource budget: five KV writes for staging, six KV reads throu
 ## Actual local verification
 
 Node 22.16.0, network fetch denied. Six focused native tests passed using exact Git blobs for scripts/public-feed.mjs, scripts/stored-feed.mjs, scripts/snapshot-time.mjs, scripts/health.mjs, public/core.mjs, public/media.mjs, public/feed-state.mjs, no import stubs in that graph. Genuine SQLite in memory for migration and atomic claim, twelve concurrent duplicate requests in local Promise test admit exactly one. Access result and KV transport simulated (not actual Cloudflare Access/KV/D1), Worker route wired statically to actual accessDiagnosis and publicFeedResponse; full Worker integration and checkout not run. Initial local test expected a SQLite constraint exception, corrected to zero changed rows for INSERT OR IGNORE; no production relaxation. Fixture generator actually run locally, exact UTF-8 sizes verified. No performance number or real Edge proof asserted. Existing flags, budgets, public/ and collection unchanged. No general test suite rerun.
+
+## Execution evidence — 11.12.2026 (supersedes prepared-only status above)
+
+Operator explicitly approved only the protected deployment, migration 0007, five TTL fixtures and eight one-shot cases. Evidence below is from operator screenshots, not independent Cloudflare API access. Git main was verified at a71de5b59df64a46e818d5f9a348c40306eaf893 before deployment. Manual build 7be77c40 from main completed successfully; Worker version 5b69ac2e (before temporary configuration changes), existing FEED_KV and STATE_DB bindings confirmed, all three release/discovery/WebSub flags false, no cron shown. Exact deployed Git SHA was not shown in the build output; successful execution of the new route corroborates the intended code but is not a cryptographic deployment-to-commit mapping. Access dashboard showed All traffic and a personal Allow policy; no policy edits. No public release or collection authorized.
+
+Wrangler 4.173.1 applied only 0007_edge_proof.sql remotely with success, two commands in 0.79 ms, using an isolated temporary migration directory. The register previously listed 0001–0005; private_lean_quota existed but 0006 was not registered. 0006 deliberately left untouched; no other migrations applied. Bulk KV upload reported Success after an initial local ENOENT (no upload on that failed attempt). Five synthetic keys, prepared with 3600-second TTL, targeted the existing FEED_KV namespace; expiration not independently queried. No production feed key intentionally changed.
+
+PSR_EDGE_PROOF_UNTIL was set to 2026-12-11T17:41:16.008Z. Unauthenticated GET to /_test/edge-proof returned 302. A second unauthenticated feed request was entered but its result was not supplied; feed negative check therefore remains unverified. Initial authenticated form GET with a link-added utm_source query was rejected as invalid_case; corrected bare URL allowed the form. This did not consume a POST admission. Eight distinct test result screenshots, approximately 17:21–17:25 UTC, each show ok:true, reads:1, bodyOk:true and matching expected/actual internal HTTP status:
+
+| Case | Expected / actual internal status | Fixture length | Result |
+|---|---|---:|---|
+| small | 200 / 200 | 490 | pass |
+| max-repeat | 200 / 200 | 2000000 | pass |
+| max-unique | 200 / 200 | 2000000 | pass |
+| oversize | 503 / 503 | 2000001 | pass |
+| corrupt | 503 / 503 | 9 | pass |
+| head | 200 / 200 | 2000000 | pass |
+| missing | 200 / 200 | null | pass |
+| kv-failure | 503 / 503 | null | pass |
+
+Six actual KV reads are expected from the code path, two adapter reads simulated; no independent account usage counters for these cases. Eight successful one-shot D1 admissions inferred from the successful responses, not a separately queried ledger. No repeat POSTs evidenced. Missing/transport failure are controlled simulations, not a real storage outage. No provider requests in the diagnostic route by design. No paid upgrade requested or evidenced. Actual billing/account-wide operation totals not measured.
+
+Cleanup confirmed by operator screenshot: production variable PSR_EDGE_PROOF_UNTIL absent; RELEASE_APPROVED, DISCOVERY_ENABLED and WEBSUB_ENABLED remain false, PSR_LEAN_KV_ENABLED true, existing secret entries present. No new request to prove disabled route, no ledger reset, no extra KV deletion or staging. TTL handles expiry; do not extend/reupload. Screenshots, personal email, tokens and secret values not committed.
+
+Historical Observability Invocations (Last 1 hour) displayed No events found; earlier live view displayed Waiting for events. No per-case CPU, memory or invocation outcome measurements available from logs; do not infer CPU from startup time (2 ms), D1 migration latency, or older aggregate percentiles. All eight functional cases passed on the actual protected Worker, with no CPU termination visible in those responses; this does NOT establish the required CPU buffer (conservatively strictly below 8 ms), maximum memory, actual public delivery/cache behavior, real D1/KV outage resilience or long-term capacity. Resource gate remains incomplete; no release approval. No test repeats or new general dashboard round authorized. Document missing resource evidence and unverified second negative check as open blockers. If existing historical measurements later become available, evaluate without repeating any test. Legal/administrative blockers remain unchanged; no messages sent. This documentation-only update does not request deployment, CI runs, providers or collection.
