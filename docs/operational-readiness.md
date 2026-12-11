@@ -66,3 +66,31 @@ node --input-type=module -e "import {resourcePlan} from './scripts/resource-plan
 Die Zahl ist je Pfad ein Code-Deckel bzw. direkte feste Request-Anzahl, kein API-Einheiten- oder Kostenwert. Access-JWKS, interne Registry-/Worker-/Storage-Operationen kommen ggf. hinzu. Audit kann beim aktuellen Register weniger als sechs Aufrufe verwenden. Persistentes Lean hat eigene unveränderte D1-Zulassung. Andere Pfade, auch Legacy-Persistenz mit eigenem deaktiviertem Flag, haben keinen gemeinsamen Tagesdeckel. Wiederholungen können accountweite Reserven erschöpfen; keine automatische Nutzung/Umgehung. Vorschlag für eine künftige getrennte Budgetentscheidung: sämtliche ausdrücklich manuell erlaubten Provider-Pfade in einem gemeinsamen kontobewussten D1-Tagesbudget berücksichtigen, aber keine Limits/Funktionen ohne separate Freigabe ändern. In dieser Runde weder deaktiviert noch aktiviert.
 
 Künftiger öffentlicher Feed: bestehende numerische Grenze 2000000 nun als UTF-8-Bytes; falls erforderlich nur älteste Archiv-Metadaten kürzen, aktuelle Items/Quellen bleiben ungekürzt. Ist der aktive Feed zu groß, keine Speicherung. Beschädigter bisheriger Bestand wird nicht als gültige Historie fortgeführt; Ersatz erst nach mindestens teilweiser frischer Quellenantwort und erfolgreichem Write. Bei Speichertransportfehler keine Wiederherstellung auf Verdacht. Reale CPU-/Speichergrenzen und sichere Auslieferung von korrupten Beständen bleiben Freigabepunkte. Private Snapshot-Grenzen 262144 Bytes, 24h/15min und 5/50 Zulassungen unverändert.
+
+## F. Cloudflare-Dashboard-Nachweis (11.12.2026)
+Betreiber hat fünf Screenshots aus Workers & Pages/Metrics, accountweiter Usage, KV und D1 geliefert. Keine erneuten Requests, API-Abfragen oder Änderungen im Dashboard durch den Agenten. Keine Account-IDs, privaten Hostnamen anderer Projekte oder Screenshots im Repository gespeichert.
+
+| Kennzahl | Beobachteter Wert | Bezugsgrenze/Zeitraum |
+|---|---:|---|
+| Worker-Invocations accountweit | 523 | 100000/Tag, Today |
+| Observability-Ereignisse accountweit | 472 | 200000/Tag, Today |
+| PolitStreamRadar Invocations | 67 | letzte 24h, alle Versionen |
+| PolitStreamRadar Subrequests | 127 | letzte 24h, alle Versionen |
+| Asset-Requests / Cache-Hit-Rate | 58 / 100 % | letzte 24h |
+| Worker-Fehler / Asset-4xx / Asset-5xx | 0 / 0 / 0 | letzte 24h |
+| CPU P50 / P90 / P99 / P99.9 | 2.61 / 3.16 / 4.16 / 4.16 ms | Diagramm alle Versionen; Free CPU 10 ms |
+| Aktiver Deployment-Median CPU | 4.4 ms | Version 38a1bddf, nur ein Aufruf laut Versionsdiagramm |
+| Speicher P50 / P90 / P99 / P99.9 | 2.70 / 2.85 / 2.87 / 2.87 MB | Diagramm; Free Isolate 128 MB |
+| Wall Time P99 / Request Duration P99 | 122 / 122 ms | Diagramm |
+| KV Reads / Writes accountweit | 20 / 194 | 100000 / 1000 pro Tag, 11.12. bisher |
+| KV Deletes / Lists / Speicher | 0 / 0 / 327 KB | 11.12. bisher / aktuell |
+| D1 Datenbanken | 7 | 10 |
+| D1 gelesene / geschriebene Zeilen accountweit | ca. 1150 / 20 | 5 Mio. / 100000 pro Tag, 11.12. bisher |
+| D1 Gesamtspeicher | 548.86 KB | 5 GB |
+| PolitStreamRadar D1 | 20 Queries, 20 Reads, 20 Writes, 73.73 KB | 11.12. bisher |
+
+Rechnerisch derzeit 99477 Worker-Invocations und 806 KV-Writes frei im angezeigten Kontingenttag. Der vorgesehene (deaktivierte) 5-Minuten-Cron kann maximal 288 reguläre Feed-Writes pro 24h hinzufügen; Momentaufnahme 194 + 288 = 482 bzw. 48.2 % des Tageslimits ist nur ein hypothetischer Vergleich, kein vollständiger Tagesverbrauch oder zugesicherter Puffer. KV-Writes vorrangig beobachten, keine bestehenden Grenzen verändern, keine weitere Datenbank erforderlich. Private Testpfade und künftige öffentliche Sammlung nicht gleichzeitig als zulässig voraussetzen. Provider-Kontingente, Besucherabrufe und sonstige Account-Nutzung sind separat zu berücksichtigen.
+
+Dashboard-Teil abgeschlossen: aktuelle Free-Reserven ausreichend, kein Upgrade angezeigt oder erforderlich anhand dieser Stichprobe. Kein Nachweis von CPU-Maxima, belastbaren Spitzenperzentilen oder Lastfähigkeit: wenige Aufrufe, ältere Deployment-Versionen, keine Zuordnung des aktiven Cloudflare-Deployment-IDs zum aktuellen Git-HEAD, keine maximale Feed-Größe unter Edge-Laufzeit getestet. Prozentwerte gegen das CPU-Limit sind nur ein Vergleich der angezeigten Perzentile, keine Garantie; der Speicherwert ist nicht ein Nachweis des maximalen Isolate-Verbrauchs. Accountweites Access-Opt-in in Übersicht aus; projektspezifische Access-Wirksamkeit daraus weder bestätigt noch widerlegt. Kein öffentlicher Betrieb, keine Sammlung, keine zusätzlichen Runner, kein Deployment.
+
+Nächster technischer Abschluss: genau ein begrenzter geschützter synthetischer Edge-Nachweis für Feed-Auslieferung/CPU-Spitzen, Access- und KV/D1-Fehlerpfade, mit vorheriger ausdrücklicher Deployment-/Testfreigabe und festem Requestbudget, ohne Provider-Aufrufe oder produktive Datenänderung. Falls nicht durchführbar, als Blocker dokumentieren statt allgemeine Qualitätsrunden zu wiederholen. Vollständige native Suite im regulären Checkout bleibt ausstehend; keine neue Testbehauptung in dieser Dokumentationsrunde. Rechtliche Anfragen ausdrücklich unversendet, Betreiberangaben später. Freigabe und Sammlung bleiben gesperrt.
