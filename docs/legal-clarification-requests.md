@@ -80,3 +80,10 @@ Ich bitte zunächst um eine schriftliche, möglichst kostenfreie Orientierung. F
 Vielen Dank für Ihre Unterstützung.
 
 Mit freundlichen Grüßen
+
+## Aktueller Versandstatus — 11.12.2026 (ersetzt früheren Entwurfsstatus für mabb)
+
+- mabb: Betreiber hat den Versand ausdrücklich genehmigt. Vorbereitete Anfrage per Gmail an mail@mabb.de erfolgreich versendet (Versandbestätigung SENT; keine Empfangsbestätigung oder Antwort). Nur Namensunterschrift ergänzt. Kostenfreie schriftliche Orientierung erbeten, kein gebührenpflichtiges Verfahren beauftragt. Keine privaten Mail-IDs, Anschriften oder Korrespondenz im Repo.
+- YouTube: offizieller Richtlinienleitfaden empfiehlt bei Unklarheit Compliance-Audit; Formular weiterhin nur mit Optionen zusätzliche Quote oder angefordertes Re-Audit. Keine dieser Optionen auf Verdacht auswählen. Kostenloser nächster Weg: neutrale Frage nach korrektem Kontaktweg über den offiziellen technischen Issue Tracker (https://issuetracker.google.com/issues?q=componentid:186600), ohne vertrauliche Projektdaten oder Antrag. Nicht gepostet. Kein geeigneter privater Auditweg bestätigt.
+- Twitch: allgemeiner privater Supportweg unverändert (https://help.twitch.tv/s/contactsupport?language=en_US); öffentliches Developer Forum als Rückfall nur für neutrale Kontaktwegfrage. Offizielle Developer-Supportseite bestätigt das Forum, das private Formular war bei der Web-Prüfung nicht vollständig renderbar. Vorbereitete Anfrage unverändert, nicht versendet.
+- Keine Provider-API-Abfragen, keine zusätzliche Quote, keine öffentliche Freigabe/Sammlung, keine Kosten beauftragt. Rechtliche Antworten und übrige Freigabepunkte bleiben offen. Frühere Abschnitte dokumentieren den ursprünglichen Entwurfsstand.
