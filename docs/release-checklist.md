@@ -169,3 +169,10 @@ Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
 - [x] Geschütztes Deployment 55403532: Access-Konfiguration erhalten, Production-Adresse und KV-Flag erhalten, beide unangemeldeten GETs laut Betreiber ohne manuelle Reaktivierung HTTP 302 zum erwarteten Access-Host.
 - [x] Erneute statische Prüfung von sieben relevanten Quell-/Assetdateien ohne externe Font-Verweise; CSP unverändert streng.
 - [ ] Browser-Initiator der historischen CSP-Meldungen: auf Betreiberwunsch zurückgestellt, kein Blocker für weitere private Entwicklung; vor öffentlicher Freigabe erneut beurteilen. Historische Edge-Abweichung, vollständige Testsuite, weitere technische und rechtliche Freigabeprüfungen weiterhin offen.
+
+## Lokale Qualitätsrunde 11.12.2026
+- [x] Unnötiges Minuten-Neurendern/Fokusverlust, Reset bei Leerzeichen, Tastatur-Pagination und unterscheidbare Linknamen verbessert; kontrollierte Bedienrahmen und aktiver Schnellfilter optisch deutlicher.
+- [x] 61 unterschiedliche gezielte simulierte JS-Callbacks inkl. 4 neuer Tests; 4 Offline-Chromium-DOM-/Tastaturszenarien mit exakten Funktionsauszügen und minimaler Fixture; 1 nativer SQLite-Test mit Git-Hash-Abgleich bestanden.
+- [x] Worker-/JWT-/CSP-/Wrangler-/Quota-/Storage-Module und Provider-Retry-Pfad unverändert; keine externen Abfragen, kein Deployment.
+- [ ] Vollständiger nativer Checkout/npm test/Preflight (DNS-Blockade in Sandbox), komplette lokale Vollseiten-Browser-Fixture, WCAG/Screenreader, weitere Status-/TTL-/Lastprüfungen, reale CPU-Spitzen und übrige technische/rechtliche Freigabeblocker.
+- [ ] Öffentliche Freigabe und automatische Sammlung bleiben gesperrt.
