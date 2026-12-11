@@ -22,6 +22,7 @@
   "vars": {
     "WEBSUB_ENABLED": "false",
     "DISCOVERY_ENABLED": "false",
+    "WEBSITE_RELEASE_APPROVED": "false",
     "RELEASE_APPROVED": "false",
     "PSR_LEAN_KV_ENABLED": "true"
   },

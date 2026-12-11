@@ -9,3 +9,6 @@ export async function claimCron(db,slot,now){
 }
 
 export async function releaseCron(db,slot){await db.prepare("UPDATE cron_state SET lease_until=0 WHERE id=1 AND last_slot=?").bind(slot).run()}
+
+// Website-only approval never authorizes scheduled collection or stored-feed delivery.
+export function websiteReleaseApproved(env){return env?.WEBSITE_RELEASE_APPROVED==='true'}
