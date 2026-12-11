@@ -1,0 +1,50 @@
+# Betriebsplanung und Freigabeblocker (11.12.2026)
+Ausschließlich Planungswerte aus dem aktuellen Code; keine aktuelle Provider- oder Accountmessung, keine Genehmigung zur Aktivierung. Betriebliche Kostenfreigabe bleibt 0 EUR.
+
+## A. Aktueller privater Lean-Persistenzpfad
+20 Gruppen (16 YouTube, 4 Twitch), 75 aktive Profile. Atomare Zulassung vor KV bzw. Provider: 50 Lese- und 5 Schreibversuche je Gruppe/UTC-Tag; 300000 ms Mindestabstand der Schreibzulassung; 24h Snapshot-TTL, 15min LIVE/Geplant, max. 200 Inhalte und 262144 UTF-8-Bytes pro Snapshot. Die Grenzen sind unverändert.
+
+| Codebasierte Größe | Obergrenze |
+|---|---:|
+| Zugelassene Leseversuche/UTC-Tag | 1000 |
+| Zugelassene Schreibversuche/UTC-Tag | 100 |
+| Erfolgreiche atomare Zulassungsupdates/UTC-Tag | 1100 |
+| KV-Lese-/Schreiboperationen innerhalb zugelassener Versuche | bis 1000 / 100 |
+| Collector-HTTP-Requests aus zugelassenen POSTs (max. 12 pro Gruppe) | 1200 |
+| Davon YouTube-Gruppen / Twitch-Gruppen | 960 / 240 |
+| Normale vollständige KV-Laderunde / mit allen temporären Retries | 20 / 40 GET-Versuche |
+| Vollständige Schreib-/Laderunden bei voller Zulassung | 5 / 50 (25 wenn jede Gruppe zweimal zugelassen) |
+| Logischer Snapshot-Bestand | 5242880 Bytes = 5 MiB |
+
+Fehlgeschlagene Versuche verbrauchen ihre Zulassung. Ein GET-Retry ist nur für definierte temporäre Fehler erlaubt und benötigt eine eigene Zulassung. Keine Erneuerung der Snapshot-TTL durch Lesen. Abgelehnte/fehlerhafte Aufrufe können vor oder an der D1-Prüfung weitere Worker-, Asset-, JWKS- und D1-Leseresourcen verbrauchen; 1100 ist keine Gesamt-D1-Row- oder Query-Garantie. Provider-HTTP-Requests sind nicht gleich API-Quota-Units; das Modell zählt auch mögliche Fallbacks. Nichtpersistente und andere manuelle geschützte Testpfade haben eigene Pro-Aufruf-Budgets, jedoch nicht die persistenten Tageszähler. Sie sind kein erlaubter Umgehungsweg: keine weiteren Provider-POSTs ohne ausdrückliche Freigabe und aktuelle Kontingentprüfung. Diese Restlücke ist vor einer späteren erweiterten Nutzung zu beurteilen; bestehende Limits wurden auftragsgemäß nicht geändert.
+
+## B. Nur hypothetischer späterer öffentlicher Cron
+Aktive Konfiguration: RELEASE_APPROVED=false, DISCOVERY_ENABLED=false, WEBSUB_ENABLED=false, crons=[]; private Testpfade werden bei Release-Freigabe ihrerseits gesperrt. Die folgenden Werte sind ein getrenntes Szenario, kein laufender Verbrauch.
+
+| Szenario | 24h-Plan |
+|---|---:|
+| Fünf-Minuten-Rotation, theoretische Läufe | 288 |
+| Harter externer HTTP-Deckel je Lauf | 45 |
+| Externe HTTP-Anfragen theoretisch | 12960 |
+| Feed-KV-Writes theoretisch | 288 |
+| Normale YouTube-list-Anfragen (konservative 16 je Lauf inkl. optionaler Details) | 4608 |
+| Optionale Discovery-Slots, nur bei eigener Freigabe | 72 |
+| 64 YouTube-Profile bei 8 je Lauf | 8 Läufe / 40 min |
+| 11 Twitch-Archive bei 5 je Lauf | 3 Läufe / 15 min |
+
+Der theoretische Ablauf unterstellt lückenlose Termine und keine WebSub-Priorisierung; Lease, Fehler, Kontingent und Plattform-Ausfälle können die Rotation verlängern. Bekannte Live-ID-Abgleiche ersetzen keine vollständige Live-Entdeckung. Optionale Search-Quota und tatsächliche Einheitspreise/Reset-Zeiten separat anhand aktueller Anbieterunterlagen prüfen, nicht aus diesem Modell ableiten. Kein fester Kostenrahmen allein aus HTTP-Aufrufzahlen. Discovery-Historie bei hypothetischer Aktivierung: stündlicher atomarer Batch, bis 100 alte Slots je Bereinigung, keine Suche bei fehlgeschlagener/unklarer Zulassung; zusätzliche D1-Operation in der Stundenrunde, bei gleichzeitiger WebSub-Aktivierung deren vorhandene ebenfalls begrenzte Bereinigung. Gesund-Monitoring benötigt nach genehmigter Aktivierung je GET/HEAD Registry-Asset und Feed-KV, keine Provider.
+
+## C. Free-Reserve und Stoppregeln
+Zuletzt vom Betreiber bestätigte historische Accountwerte: Free-Grenzen 100000 Worker-Invocations/Tag, KV 100000 Reads/Tag und 1000 Writes/Tag, D1 5 Mio. gelesene bzw. 100000 geschriebene Zeilen/Tag. Keine erneute Bestätigung in dieser Runde. Die maximalen 100 zugelassenen privaten KV-Schreibversuche entsprächen isoliert 10 % der damaligen KV-Schreibgrenze; 1000 zugelassene private Reads entsprächen 1 % der damaligen Lesegrenze. Nicht die aktuelle freie Reserve. Andere Projekte, unerwartete Wiederholungen, zusätzliche D1-/Index- und interne Operationen, Observability und Besuchertraffic müssen berücksichtigt werden. Provider-/Cloudflare-Kontingenttage können unterschiedliche Reset-Zeitpunkte haben. Kein Paid-Upgrade.
+
+Vor irgendeiner weiteren echten Aktivierung: tatsächliche Restkontingente, Laufzeitmaxima und Fehleranteile anhand des Kontos bestätigen; projektbezogenen Anteil und Puffer vereinbaren, keine automatische Umgehung von Quotenfehlern. Bei 429, CPU-/Quota-/Access-Problemen keine automatischen Provider-Retries, Diagnose und Stop. Letzter dokumentierter privater Design-Median 1,82 ms (historische KV-Wiederherstellung), keine Aussage zu Maxima bei Provider-Abrufen oder Dauerlast. Lokale Berechnungen ersetzen diese Nachweise nicht. WebSub/Discovery erst separat nach rechtlicher/technischer Freigabe und Budgetprüfung; keine neuen Cron-Trigger.
+
+## D. Freigabestatus
+- Lokal bestätigt: Registry und 73 Seiten, private Konfigurationssperren, Health- und Coverage-Logik, begrenzte Discovery-Bereinigung, persistente Quota-SQLite, lokale Browser-Prüfungen aus voriger Runde.
+- Offen: vollständige native Suite und Default-Browser-Fixture-Export; echte Integration, CPU-Maxima/Last, D1-/KV-Ablauf, Accountweite Ressourcen; zentraler WEBSITE-STANDARDS.md-Abgleich (fehlt im Repository); vollständige WCAG/Screenreader; Rechts-/Redaktions-/SEO-Freigabe, Plattformbedingungen und Monitoring-Freigabe.
+- Weitere lokale Arbeit zulässig, öffentlicher Release und automatische Sammlung gesperrt.
+
+Reproduzierbare lokale Rechnung (keine Netzwerkoperation):
+```sh
+node --input-type=module -e "import {resourcePlan} from './scripts/resource-plan.mjs'; console.log(JSON.stringify(resourcePlan(),null,2))"
+```

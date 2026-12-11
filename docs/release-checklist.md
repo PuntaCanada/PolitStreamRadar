@@ -184,3 +184,11 @@ Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
 - [x] Reproduzierbare lokale Testdateien und Anleitung hinzugefügt; tatsächlich ausgeführte Python-Testdatei per Git-Blob verifiziert.
 - [ ] Vollständige native Suite und Default-Fixture-Export (bisher Syntaxprüfung; Browsertest mit exakt übertragener --fixture-Datei), echtes HTTP-/Access-/KV-/D1-E2E, vollständige WCAG-/Screenreader-/Profilpersistenzprüfung, reale CPU-Spitzen und TTL-/Lastmessung, übrige rechtliche/redaktionelle Freigabeblocker. CSP-Historie weiterhin offen.
 - [ ] Öffentliche Freigabe und automatische Sammlung bleiben gesperrt. Kein weiterer manueller Betreibertest für diese lokale Runde erforderlich.
+
+## Betriebsstabilität und Ressourcenplanung 11.12.2026
+- [x] Health-Abgleich gegen aktuelle Registry, fehlende/doppelte/fremde Quellen und unklare Live-/API-Metriken fail closed; Monitor verlangt konsistente Coverage.
+- [x] Begrenzte unabhängige Discovery-Slot-Bereinigung für künftigen Betrieb, kein neuer Provider-Aufruf; reale lokale SQLite-Prüfung.
+- [x] Aktive private Wrangler-Konfiguration im Preflight, Migration 0006 und Offline-Browserwerkzeuge, 78 Registry-/73 Creator-Seiten lokal überprüft.
+- [x] 17 native Tests und 11 isolierte Worker-/Gate-/Routing-Prüfungen bestanden; 19 neue permanente Testfälle; reproduzierbare Ressourcenplanung getrennt nach privatem und künftigem Szenario.
+- [ ] Zentrale WEBSITE-STANDARDS.md nicht im Repository; vollständiger Abgleich offen. Vollständige native Suite/Default-Exporter, echte Edge-/KV-/D1-/CPU-Spitzen-/Lastprüfung, aktuelle accountweite Reserven und sichere Strategie für nichtpersistente Testpfade, WCAG/Screenreader sowie rechtliche/redaktionelle/SEO-/Plattformfreigaben bleiben offen.
+- [ ] Keine öffentliche Freigabe, keine automatische Sammlung, keine neuen Runner oder Kosten; keine Betreiberaufgabe zur lokalen Runde nötig. Details in docs/operational-readiness.md.

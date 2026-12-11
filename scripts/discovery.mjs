@@ -32,3 +32,19 @@ export async function resolveHint(config,data,hint,lookup,normalize,now){
   return {...data,items:[...data.items.filter(x=>x.id!==row.id),{...row,sourceId:c.id,creator:c.creator,checkedAt:now,liveCheckedAt:now}]};
  }catch{return data}
 }
+
+/* At most 100 old discovery slots pruned per hourly claim, even without WebSub.
+   Batch is atomic in D1; a failed/ambiguous result denies the new claim. */
+export async function claimDiscoverySlot(db,slot){
+ if(!Number.isSafeInteger(slot)||slot<0)throw Error('invalid_discovery_slot');
+ const insert=db.prepare('INSERT OR IGNORE INTO discovery_slots(slot) VALUES(?)').bind(slot);
+ let result;
+ if(slot%3===0){
+  const prune=db.prepare('DELETE FROM discovery_slots WHERE slot IN (SELECT slot FROM discovery_slots WHERE slot<? ORDER BY slot LIMIT 100)').bind(slot-144);
+  const responses=await db.batch([insert,prune]);
+  if(!Array.isArray(responses)||responses.length!==2||responses[1]?.success!==true||!Number.isSafeInteger(responses[1]?.meta?.changes)||responses[1].meta.changes<0||responses[1].meta.changes>100)throw Error('discovery_quota_unavailable');
+  result=responses[0];
+ }else result=await insert.run();
+ if(result?.success!==true||![0,1].includes(result?.meta?.changes))throw Error('discovery_quota_unavailable');
+ return result.meta.changes===1;
+}
