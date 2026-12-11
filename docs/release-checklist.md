@@ -145,3 +145,15 @@ Aktualisiert die historischen offenen Punkte zur reinen KV-Ladeprüfung und den 
 - [ ] Dauerhafte Wrangler-Flag-Persistenz nach Code-Deployment, Access-Negativtest der neuen Version, Phase-2-Browserprüfung und isolierte CPU-Spitzen.
 - [ ] Manuelle Tastatur-/Such-/Plattform-/Kanal-/Leerzustands-/Reset-Tests, vollständige WCAG-/Screenreader-/Kontrastprüfung, echter Smartphone-Test, vollständige native Node-/JWT-Suite und rechtliche Freigabe.
 - [ ] Automatische Sammlung und öffentliche Freigabe bleiben gesperrt; keine zusätzlichen Runner oder Kosten.
+
+## Design 2.0 – Echttest 11.12.2026
+Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
+- [x] Reguläres Code-Deployment mit dauerhaftem PSR_LEAN_KV_ENABLED=true; übrige drei Flags false, fünf Secrets vorhanden.
+- [x] Access-Konfiguration laut Betreiber bestätigt; nach Routingfehler 1042 und erneuter Production-Aktivierung beide unangemeldeten GET-Routen HTTP 302 zur Access-Anmeldung laut Betreiber.
+- [x] 20/20 Gruppen, 75/75 Quellen, 1.054 Inhalte, keine angezeigten Ladefehler; einzelne HTTP-/Retry-Werte nicht separat sichtbar.
+- [x] Kompakte Desktop-Ansicht und mobile Grundansicht 390 x 844 in Chrome, rote/violette Plattformkennzeichen, deutsche Zahlen, Linkausrichtung und standardmäßig geschlossene Verwaltung sichtbar.
+- [x] Aufzeichnungen 245 Treffer und Kombination Twitch 102 Treffer; Gesamtbestand erhalten.
+- [x] Aktive Version 07fd8780: Median 1,82 ms, 83 ms Wall, 21 Invocations, 41 Subrequests, 21 Access, 0 Worker-Fehler, 100 % Asset-Cache-Hit, keine Provider-Hosts im sichtbaren Zeitfenster.
+- [ ] Dauerhafte Routingursache 1042 und CSP-Initiator (blockierte Fonts/Stylesheet), CSP unverändert; einzelne CPU-Spitzen und aktuelle accountweite Quoten.
+- [ ] Weitere Schnellfilter, Suche, Kanal, Reset, Pagination, Tastatur, Hell-/Dunkelwechsel der neuen Version, mobile Karten, echte Geräte, WCAG/Screenreader/Kontrast und vollständige native Node-/JWT-/Browser-Tests.
+- [ ] Rechtliche/redaktionelle Freigabe, zentrale Standards, weitere technische Nachweise gemäß Audit; automatische Sammlung und öffentliche Freigabe bleiben gesperrt.
