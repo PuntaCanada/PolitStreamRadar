@@ -22,8 +22,9 @@
   "vars": {
     "WEBSUB_ENABLED": "false",
     "DISCOVERY_ENABLED": "false",
-    "WEBSITE_RELEASE_APPROVED": "false",
+    "WEBSITE_RELEASE_APPROVED": "true",
     "RELEASE_APPROVED": "false",
+    "COLLECTION_APPROVED": "false",
     "PSR_LEAN_KV_ENABLED": "true"
   },
   "d1_databases": [

@@ -13,9 +13,10 @@ test('approved private Lean KV flag survives normal deployments as an exact stri
 });
 
 test('release and collection remain disabled in production config',()=>{
- for(const key of ['RELEASE_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'])assert.equal(prod.vars[key],'false');
+ for(const key of ['RELEASE_APPROVED','COLLECTION_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'])assert.equal(prod.vars[key],'false');
  assert.deepEqual(prod.triggers.crons,[]);
- assert.equal(prod.workers_dev,true); // Existing private production hostname; Access remains mandatory.
+ assert.equal(prod.workers_dev,true); // Authorized static directory only.
+ assert.equal(prod.vars.WEBSITE_RELEASE_APPROVED,'true');assert.equal(example.vars.WEBSITE_RELEASE_APPROVED,'false');assert.equal(example.vars.COLLECTION_APPROVED,'false');
  assert.equal(example.workers_dev,false);
  assert.equal(example.preview_urls,false);
  assert.equal(prod.preview_urls,false);
@@ -39,5 +40,5 @@ test('private storage bindings and bounded observability remain configured',()=>
 });
 
 test('runtime credentials are not declared as plain-text variables',()=>{
- assert.deepEqual(Object.keys(prod.vars).sort(),['DISCOVERY_ENABLED','PSR_LEAN_KV_ENABLED','RELEASE_APPROVED','WEBSUB_ENABLED'].sort());
+ assert.deepEqual(Object.keys(prod.vars).sort(),['COLLECTION_APPROVED','DISCOVERY_ENABLED','PSR_LEAN_KV_ENABLED','RELEASE_APPROVED','WEBSITE_RELEASE_APPROVED','WEBSUB_ENABLED'].sort());
 });

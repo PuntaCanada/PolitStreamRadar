@@ -23,7 +23,8 @@
     "WEBSUB_ENABLED": "false",
     "DISCOVERY_ENABLED": "false",
     "WEBSITE_RELEASE_APPROVED": "false",
-    "RELEASE_APPROVED": "false"
+    "RELEASE_APPROVED": "false",
+    "COLLECTION_APPROVED": "false"
   },
   "d1_databases": [
     {
