@@ -192,3 +192,11 @@ Aktualisiert die bisherigen offenen Punkte nur in dem hier bestätigten Umfang.
 - [x] 17 native Tests und 11 isolierte Worker-/Gate-/Routing-Prüfungen bestanden; 19 neue permanente Testfälle; reproduzierbare Ressourcenplanung getrennt nach privatem und künftigem Szenario.
 - [ ] Zentrale WEBSITE-STANDARDS.md nicht im Repository; vollständiger Abgleich offen. Vollständige native Suite/Default-Exporter, echte Edge-/KV-/D1-/CPU-Spitzen-/Lastprüfung, aktuelle accountweite Reserven und sichere Strategie für nichtpersistente Testpfade, WCAG/Screenreader sowie rechtliche/redaktionelle/SEO-/Plattformfreigaben bleiben offen.
 - [ ] Keine öffentliche Freigabe, keine automatische Sammlung, keine neuen Runner oder Kosten; keine Betreiberaufgabe zur lokalen Runde nötig. Details in docs/operational-readiness.md.
+
+## Speicherresilienz 11.12.2026
+- [x] Strikte Snapshot-/Inhaltszeitstempel und Identitätsfelder, UTF-8-Leselimit beider privaten Formate, korrekte Invalid-Diagnose statt Transportfehler.
+- [x] Künftige Feed-Aktualisierung kann beschädigte/weit zukunftsdatierte Daten sicher neu aufbauen; UTF-8-Bytegrenze, Archiv-Metadaten bei Größe priorisiert, aktive Daten nicht abgeschnitten; Fehler ersetzen keine alten Bytes im lokalen Modell.
+- [x] 16 native Node-Tests inkl. 2 SQLite-Prüfungen, 4 isolierte Worker-Callbacks, 11 neue permanente Tests; 30 simulierte UTC-Tage/37200 Hauptlauf-Zulassungsversuche/40 feste Zeilen.
+- [x] Nichtpersistente Pro-Aufruf-Budgets geprüft; keine Funktion abgeschaltet und keine Limits erhöht.
+- [ ] Gemeinsame Tageskontingente nichtpersistenter Testpfade, tatsächliche kontoübergreifende Reserven/CPU-/D1-/KV-Last, vollständige native Suite/Browser-/HTTP-E2E, Validierung der künftigen öffentlichen Feed-Auslieferung, zentrale Standards/WCAG/Rechts-/Plattformfreigabe offen.
+- [ ] Keine öffentliche Freigabe, automatische Sammlung oder weitere Deployments; keine zusätzlichen Runner.

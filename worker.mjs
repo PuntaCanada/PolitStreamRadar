@@ -6,6 +6,8 @@ import {youtubeConnectionTest} from './scripts/youtube-test.mjs';
 import {releaseApproved,cronAllowed,claimCron,releaseCron} from './scripts/release.mjs';
 import {operationalStatus} from './scripts/readiness.mjs';
 import {healthSnapshot} from './scripts/health.mjs';
+import {checkedTime} from './scripts/snapshot-time.mjs';
+import {decodeStoredFeed,emptyStoredFeed,encodeStoredFeed} from './scripts/stored-feed.mjs';
 import {collect} from './scripts/collect.mjs';
 import {budgetedFetch} from './public/media.mjs';
 import {validChannels} from './public/feed-state.mjs';
@@ -16,16 +18,18 @@ import {recheckYoutube} from './scripts/live-check.mjs';
 import {discover,resolveHint,claimDiscoverySlot} from './scripts/discovery.mjs';
 import {handleWebSub,webSubEnabled,chooseHint,renewOne,readHint,pruneReceipts} from './scripts/websub.mjs';
 export async function refreshStored(env,collectFn,fetcher,now){
- const stored=await env.FEED_KV.get("feed","json");
- if(stored&&(!Array.isArray(stored.items)||!Array.isArray(stored.sources)))throw Error("Invalid stored feed");
- if(stored&&Date.parse(stored.updatedAt)>=Date.parse(now))return stored;
+ const stamp=checkedTime(now);if(!Number.isFinite(stamp))throw Error("Invalid refresh timestamp");
+ const decoded=decodeStoredFeed(await env.FEED_KV.get("feed"),stamp);
+ const stored=decoded.data;
+ if(stored&&checkedTime(stored.updatedAt)>=stamp)return stored;
  const configResponse=await env.ASSETS.fetch("https://assets.invalid/data/channels.json");
  if(!configResponse.ok)throw Error("Registry unavailable");
  const config=validChannels(await configResponse.json());
- const prior=stored||{items:[],sources:[],archive:[]};
+ const prior=stored||emptyStoredFeed();
  let hint=null;if(webSubEnabled(env)){try{hint=chooseHint(await readHint(env,Date.parse(now)),config.filter(c=>c.enabled&&c.platform==='youtube').map(c=>c.id),Date.parse(now))}catch{}}
  const bounded=fetcher?budgetedFetch(fetcher,45):fetcher;
  const fresh=await collectFn(chooseBatch(config,prior,hint),prior,{...env,PSR_SEPARATE_TWITCH_LIVE:true},bounded?budgetedFetch(bounded,35):bounded,now);
+ if(decoded.status==='invalid'&&!fresh.sources?.some(s=>s.status==='ok'||s.status==='partial'))throw Error('Stored feed recovery incomplete');
  if(bounded)fetcher=bounded;
  let data=mergeBatch(config,prior,fresh,now);data.apiConfiguration=operationalStatus(env,config);
  if(env.YOUTUBE_API_KEY){
@@ -45,10 +49,9 @@ export async function refreshStored(env,collectFn,fetcher,now){
  }
  if(webSubEnabled(env)){try{await renewOne(env,config,Date.parse(now),fetcher);if(Math.floor(Date.parse(now)/300000)%12===0)await pruneReceipts(env,Date.parse(now))}catch{}}
  data.items=sortFeed(data.items);if(!data.discovery&&prior.discovery)data.discovery=prior.discovery;
- const body=JSON.stringify(data);
- if(body.length>2000000)throw Error("Feed exceeds size limit");
- await env.FEED_KV.put("feed",body);
- return data;
+ const encoded=encodeStoredFeed(data);
+ await env.FEED_KV.put("feed",encoded.body);
+ return encoded.data;
 }
 export default {
  async scheduled(controller,env,ctx){const now=Date.now();if(!cronAllowed(env,controller.scheduledTime,now)||!env.STATE_DB)return;const slot=Math.floor(controller.scheduledTime/300000);ctx.waitUntil((async()=>{if(!await claimCron(env.STATE_DB,slot,now))return;try{await refreshStored(env,collect,fetch,new Date(controller.scheduledTime).toISOString())}finally{await releaseCron(env.STATE_DB,slot)}})())},

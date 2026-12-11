@@ -48,3 +48,21 @@ Reproduzierbare lokale Rechnung (keine Netzwerkoperation):
 ```sh
 node --input-type=module -e "import {resourcePlan} from './scripts/resource-plan.mjs'; console.log(JSON.stringify(resourcePlan(),null,2))"
 ```
+
+## E. Speicherresilienz und nichtpersistente Testpfade (11.12.2026)
+30 simulierte UTC-Tage mit echter lokaler SQLite: 33000 Zulassungen, 4200 erwartete Ablehnungen, 40 Tabellenzeilen. Zusätzlich DB-Ausfall, nachfolgende 20 konkurrierend angeforderte (lokal sequentiell ausgeführte) Schreibzulassungen und Cooldown-Grenzen geprüft. Kein realer D1-/KV-Lastnachweis.
+
+| Manueller geschützter Pfad | Bestehender externer HTTP-Deckel je POST | Vollständige Runde |
+|---|---:|---:|
+| YouTube | 1 | 1 |
+| Twitch | 2 | 2 |
+| Audit | 6 | 6 |
+| Kombiniert | 16 | 16 |
+| Vorschau sample | 16 | 16 |
+| Vorschau extended | 32 | bis 256 (8 Gruppen) |
+| Vorschau full | 32 | bis 256 (8 Gruppen) |
+| Vorschau lean ohne Persistenz | 12 | bis 240 (20 Gruppen) |
+
+Die Zahl ist je Pfad ein Code-Deckel bzw. direkte feste Request-Anzahl, kein API-Einheiten- oder Kostenwert. Access-JWKS, interne Registry-/Worker-/Storage-Operationen kommen ggf. hinzu. Audit kann beim aktuellen Register weniger als sechs Aufrufe verwenden. Persistentes Lean hat eigene unveränderte D1-Zulassung. Andere Pfade, auch Legacy-Persistenz mit eigenem deaktiviertem Flag, haben keinen gemeinsamen Tagesdeckel. Wiederholungen können accountweite Reserven erschöpfen; keine automatische Nutzung/Umgehung. Vorschlag für eine künftige getrennte Budgetentscheidung: sämtliche ausdrücklich manuell erlaubten Provider-Pfade in einem gemeinsamen kontobewussten D1-Tagesbudget berücksichtigen, aber keine Limits/Funktionen ohne separate Freigabe ändern. In dieser Runde weder deaktiviert noch aktiviert.
+
+Künftiger öffentlicher Feed: bestehende numerische Grenze 2000000 nun als UTF-8-Bytes; falls erforderlich nur älteste Archiv-Metadaten kürzen, aktuelle Items/Quellen bleiben ungekürzt. Ist der aktive Feed zu groß, keine Speicherung. Beschädigter bisheriger Bestand wird nicht als gültige Historie fortgeführt; Ersatz erst nach mindestens teilweiser frischer Quellenantwort und erfolgreichem Write. Bei Speichertransportfehler keine Wiederherstellung auf Verdacht. Reale CPU-/Speichergrenzen und sichere Auslieferung von korrupten Beständen bleiben Freigabepunkte. Private Snapshot-Grenzen 262144 Bytes, 24h/15min und 5/50 Zulassungen unverändert.
