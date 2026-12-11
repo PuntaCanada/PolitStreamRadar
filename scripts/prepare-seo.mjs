@@ -1,7 +1,16 @@
-import {writeFile,readdir} from 'node:fs/promises';
-const origin=process.env.PUBLIC_ORIGIN;if(!origin)throw Error('PUBLIC_ORIGIN fehlt');const u=new URL(origin);if(u.protocol!=='https:'||u.origin!==origin||u.username||u.password||u.hostname.endsWith('.invalid'))throw Error('Echte HTTPS-Origin erforderlich');
-// Generate only a private review artifact; never change public robots or release flags.
-const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const paths=['/','/criteria.html',...(await readdir(new URL('../public/channels/',import.meta.url))).filter(x=>/^[a-z0-9-]+\.html$/.test(x)).map(x=>'/channels/'+x)];
-const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+escape(origin+p)+'</loc></url>').join('')+'</urlset>\n';
-await writeFile(new URL('../sitemap.review.xml',import.meta.url),xml);console.log('Review sitemap written; noindex unchanged');
+import {writeFile,readdir,readFile} from 'node:fs/promises';
+import {buildSeoReview} from './seo-review.mjs';
+import {validChannels} from '../public/feed-state.mjs';
+// All outputs stay outside public/ and are ignored by Git. No release switch.
+const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const config=JSON.parse(await read('wrangler.jsonc'));
+if(config.vars?.RELEASE_APPROVED!=='false'||config.triggers?.crons?.length!==0||config.vars?.DISCOVERY_ENABLED!=='false'||config.vars?.WEBSUB_ENABLED!=='false'||!/^User-agent: \*\s+Disallow: \/\s*$/.test(await read('public/robots.txt')))throw Error('Private release safeguards required');
+if(config.assets?.html_handling!==undefined&&config.assets.html_handling!=='auto-trailing-slash')throw Error('Review canonical routing assumption changed');
+const registry=validChannels(JSON.parse(await read('config/channels.json')));
+const files=await readdir(new URL('../public/channels/',import.meta.url));
+const {sitemap,robots,plan}=buildSeoReview(process.env.PUBLIC_ORIGIN,registry,files);
+for(const p of [...plan.pages,...plan.excluded])if(!(await read(p.file)).includes('content="noindex,nofollow"'))throw Error('Missing private noindex: '+p.file);
+await writeFile(new URL('../sitemap.review.xml',import.meta.url),sitemap);
+await writeFile(new URL('../robots.review.txt',import.meta.url),robots);
+await writeFile(new URL('../seo.review.json',import.meta.url),JSON.stringify(plan,null,2)+'\n');
+console.log('Private review only: '+plan.pages.length+' sitemap URLs, '+plan.excluded.length+' inactive creator pages excluded. Public assets unchanged.');

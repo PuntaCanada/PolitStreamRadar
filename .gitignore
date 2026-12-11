@@ -3,3 +3,5 @@ node_modules/
 .env.*
 *.log
 sitemap.review.xml
+robots.review.txt
+seo.review.json
