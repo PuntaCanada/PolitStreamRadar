@@ -2,8 +2,10 @@
 export function checkedTime(value){
  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value))return NaN;
  const t=Date.parse(value);if(!Number.isFinite(t))return NaN;
- const canonical=value.replace(/(?:\.(\d{1,3}))?Z$/,(_,fraction)=>'.'+(fraction||'').padEnd(3,'0')+'Z');
- return new Date(t).toISOString()===canonical?t:NaN;
+ const canonical=new Date(t).toISOString();
+ if(value.length===24)return canonical===value?t:NaN;
+ const fraction=value.length===20?'':value.slice(20,-1);
+ return canonical===value.slice(0,19)+'.'+fraction.padEnd(3,'0')+'Z'?t:NaN;
 }
 export function contentTime(value){
  if(typeof value!=='string')return NaN;
