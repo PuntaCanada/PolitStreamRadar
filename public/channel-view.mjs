@@ -1,4 +1,6 @@
 export function channelPath(id){return typeof id==="string"&&/^[a-z0-9-]{1,100}$/.test(id)?"/channels/"+id+".html":null}
+// File paths remain available for preflight; browser links use canonical asset URLs.
+export function channelHref(id){const file=channelPath(id);return file?file.slice(0,-5):null}
 
 export function filterRows(rows,{creator="",days="",now=Date.now()}={}){
  const window=Number(days);
