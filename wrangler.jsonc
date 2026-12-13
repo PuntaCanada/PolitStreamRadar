@@ -17,14 +17,14 @@
     }
   ],
   "triggers": {
-    "crons": []
+    "crons": ["*/5 * * * *"]
   },
   "vars": {
     "WEBSUB_ENABLED": "false",
     "DISCOVERY_ENABLED": "false",
     "WEBSITE_RELEASE_APPROVED": "true",
     "RELEASE_APPROVED": "false",
-    "COLLECTION_APPROVED": "false",
+    "COLLECTION_APPROVED": "true",
     "PSR_LEAN_KV_ENABLED": "true"
   },
   "d1_databases": [

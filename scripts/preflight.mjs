@@ -14,7 +14,7 @@ for(const id of creators){const html=await read('public'+channelPath(id));assert
 assert.match(await read('public/index.html'),/noindex,nofollow/);assert.ok(!(await read('public/index.html')).includes('<option value="kick">'));
 assert.match(await read('public/robots.txt'),/Disallow: \/\s*$/);
 const cfg=JSON.parse(await read('wrangler.example.jsonc'));
-assert.deepEqual(privateDeploymentIssues(JSON.parse(await read('wrangler.jsonc')),{websiteApproved:true}),[],'Active static directory deployment safeguards');
+assert.deepEqual(privateDeploymentIssues(JSON.parse(await read('wrangler.jsonc')),{websiteApproved:true,collectionApproved:true}),[],'Explicit collection release safeguards');
 assert.ok(cfg.compatibility_flags?.includes('fetch_redirect_error'),'Cloudflare must support redirect:error before 2026-12-22');
 assert.equal(cfg.workers_dev,false);assert.equal(cfg.preview_urls,false);assert.equal(cfg.vars.RELEASE_APPROVED,'false');assert.equal(cfg.vars.COLLECTION_APPROVED,'false');assert.equal(cfg.vars.WEBSITE_RELEASE_APPROVED,'false');
 assert.equal(cfg.vars.WEBSUB_ENABLED,'false');assert.equal(cfg.vars.DISCOVERY_ENABLED,'false');

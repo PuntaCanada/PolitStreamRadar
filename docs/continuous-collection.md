@@ -23,3 +23,6 @@ Migration 0009 laut Betreiber-Screenshot erfolgreich (eine Migration, drei SQL-B
 
 ## Live-Status-Update 14.12.2026
 Die geplante Dauersammlung speichert nur den letzten kanalbezogenen Live-Status mit Prüfzeit (Schema v2), keine Medienmetadaten oder Titel. Absolute KV-Expiration höchstens eine Stunde nach ältester Prüfung, bestehende Ausschlüsse und Limits erhalten. Siehe stage-privacy.md. Der frühere Aktivierungscommit 845c01b17a00b7e9c7836f50699b838b0deef0fd ist überholt. Kein Deployment, keine Aktivierung und keine zusätzlichen Migrationen.
+
+## Freigabekandidat für Live-Status 14.12.2026
+Die vorherigen fünf Konfigurations-/Testdateien werden identisch übernommen; neuer Stand basiert auf der kanalbezogenen Status-Sammlung ohne Titel. Main bleibt OFF; keine automatische Aktivierung durch Erstellung des Commit-Objekts. Kontingentprüfung vom 13.12.2026 und entfernter ClipRadar-Cron sind dokumentierter Betreiberstand. Keine Wiederholungsprüfung. Vor Übernahme gesonderte Zustimmung sowie Klärung Rechtsgrundlage, Betroffenenkontakt, Plattformbedingungen und tatsächlicher Ressourcenrisiken. CPU-Verbrauch nicht gemessen. Keine öffentliche Feed-Freigabe. Die frühere 845c01b17a00b7e9c7836f50699b838b0deef0fd ist ersetzt. Kein weiterer Migrationsbedarf.

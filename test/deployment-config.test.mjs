@@ -12,9 +12,10 @@ test('approved private Lean KV flag survives normal deployments as an exact stri
  assert.notEqual(example.vars.PSR_LEAN_KV_ENABLED,'true');
 });
 
-test('release and collection remain disabled in production config',()=>{
- for(const key of ['RELEASE_APPROVED','COLLECTION_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'])assert.equal(prod.vars[key],'false');
- assert.deepEqual(prod.triggers.crons,[]);
+test('feed remains disabled and collection is paired with the versioned cron',()=>{
+ for(const key of ['RELEASE_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'])assert.equal(prod.vars[key],'false');
+ assert.equal(prod.vars.COLLECTION_APPROVED,'true');
+ assert.deepEqual(prod.triggers.crons,['*/5 * * * *']);
  assert.equal(prod.workers_dev,true); // Authorized static directory only.
  assert.equal(prod.vars.WEBSITE_RELEASE_APPROVED,'true');assert.equal(example.vars.WEBSITE_RELEASE_APPROVED,'false');assert.equal(example.vars.COLLECTION_APPROVED,'false');
  assert.equal(example.workers_dev,false);

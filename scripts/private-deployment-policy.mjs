@@ -1,13 +1,14 @@
 // Versioned release baseline. Private by default; pass websiteApproved=true only for the already authorized static directory. No runtime/edge assurance.
-export function privateDeploymentIssues(config,{websiteApproved=false}={}){
+export function privateDeploymentIssues(config,{websiteApproved=false,collectionApproved=false}={}){
  const errors=[],check=(ok,code)=>{if(!ok)errors.push(code)};
  check(config?.name==='politstreamradar'&&config?.main==='worker.mjs','identity');
  check(config?.workers_dev===true&&config?.preview_urls===false&&Array.isArray(config?.routes)&&config.routes.length===0,'routing');
  check(config?.assets?.binding==='ASSETS'&&config.assets.directory==='./public'&&config.assets.run_worker_first===true,'worker_first');
- check(Array.isArray(config?.triggers?.crons)&&config.triggers.crons.length===0&&Object.keys(config.triggers).every(k=>k==='crons'),'cron_disabled');
+ const cron=config?.triggers?.crons;
+ check(Array.isArray(cron)&& (collectionApproved===true?websiteApproved===true&&cron.length===1&&cron[0]==='*/5 * * * *':cron.length===0)&&Object.keys(config.triggers).every(k=>k==='crons'),'cron_disabled');
  check(!config?.env||Object.keys(config.env).length===0,'environment_overrides');
  const vars=config?.vars||{};
- check(['COLLECTION_APPROVED','RELEASE_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'].every(k=>vars[k]==='false')&&vars.WEBSITE_RELEASE_APPROVED===String(websiteApproved===true)&&vars.PSR_LEAN_KV_ENABLED==='true','release_flags');
+ check(['RELEASE_APPROVED','WEBSUB_ENABLED','DISCOVERY_ENABLED'].every(k=>vars[k]==='false')&&vars.COLLECTION_APPROVED===String(collectionApproved===true)&&(!collectionApproved||websiteApproved===true)&&vars.WEBSITE_RELEASE_APPROVED===String(websiteApproved===true)&&vars.PSR_LEAN_KV_ENABLED==='true','release_flags');
  check(Object.keys(vars).sort().join(',')==='COLLECTION_APPROVED,DISCOVERY_ENABLED,PSR_LEAN_KV_ENABLED,RELEASE_APPROVED,WEBSITE_RELEASE_APPROVED,WEBSUB_ENABLED'&&config?.keep_vars!==true,'runtime_vars');
  const kv=config?.kv_namespaces,d1=config?.d1_databases;
  check(Array.isArray(kv)&&kv.length===1&&kv[0]?.binding==='FEED_KV'&&/^[a-f0-9]{32}$/.test(kv[0]?.id||''),'kv_binding');
