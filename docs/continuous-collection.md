@@ -20,3 +20,6 @@ Fünf neue lokale Node-22.16.0-Tests mit echter In-Memory-SQLite, simuliertem Fe
 
 ## Datenschutz-Update 13.12.2026
 Migration 0009 laut Betreiber-Screenshot erfolgreich (eine Migration, drei SQL-Befehle, 0,98 ms). Staging nutzt jetzt plattformspezifische Projektion, keine historischen Medien-ID-Archive, Creator-Ausschlüsse und absolute KV-Expiration; frühere Beschreibung der rollierenden TTL/30-Tage-Archiv-IDs ist für diese neue Dauersammlung überholt. Siehe [Speicher-/Löschregeln](stage-privacy.md). Altes Aktivierungsartefakt nicht übernehmen. Main bleibt OFF; keine Aktivierung oder Löschoperation. Rechtliche und Kontingentfragen bleiben offen.
+
+## Live-Status-Update 14.12.2026
+Die geplante Dauersammlung speichert nur den letzten kanalbezogenen Live-Status mit Prüfzeit (Schema v2), keine Medienmetadaten oder Titel. Absolute KV-Expiration höchstens eine Stunde nach ältester Prüfung, bestehende Ausschlüsse und Limits erhalten. Siehe stage-privacy.md. Der frühere Aktivierungscommit 845c01b17a00b7e9c7836f50699b838b0deef0fd ist überholt. Kein Deployment, keine Aktivierung und keine zusätzlichen Migrationen.
