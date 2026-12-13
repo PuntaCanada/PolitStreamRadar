@@ -10,6 +10,8 @@ import {directoryResponse} from './scripts/directory-release.mjs';
 import {operationalStatus} from './scripts/readiness.mjs';
 import {publicFeedResponse,publicHealthResponse,encodeValidatedFeed} from './scripts/public-feed.mjs';
 import {checkedTime} from './scripts/snapshot-time.mjs';
+import {collectionRegistry,projectStage,stageExpiration} from './scripts/stage-privacy.mjs';
+import {EXCLUDED_CREATORS} from './scripts/collection-exclusions.mjs';
 import {decodeStoredFeed,emptyStoredFeed,FEED_MAX_BYTES} from './scripts/stored-feed.mjs';
 import {collect} from './scripts/collect.mjs';
 import {budgetedFetch} from './public/media.mjs';
@@ -20,15 +22,16 @@ import {sortFeed,youtube,twitch} from './public/core.mjs';
 import {recheckYoutube} from './scripts/live-check.mjs';
 import {discover,resolveHint,claimDiscoverySlot} from './scripts/discovery.mjs';
 import {webSubEnabled,chooseHint,renewOne,readHint,pruneReceipts} from './scripts/websub.mjs';
-export async function refreshStored(env,collectFn,fetcher,now){
+export async function refreshStored(env,collectFn,fetcher,now,{stage=false,clock=Date.now}={}){
  const stamp=checkedTime(now);if(!Number.isFinite(stamp))throw Error("Invalid refresh timestamp");
  const decoded=decodeStoredFeed(await env.FEED_KV.get("feed"),stamp);
  const stored=decoded.data;
  if(stored&&checkedTime(stored.updatedAt)>=stamp)return stored;
  const configResponse=await env.ASSETS.fetch("https://assets.invalid/data/channels.json");
  if(!configResponse.ok)throw Error("Registry unavailable");
- const config=validChannels(await configResponse.json());
- const prior=stored||emptyStoredFeed();
+ const registry=validChannels(await configResponse.json());
+ const config=stage?collectionRegistry(registry,EXCLUDED_CREATORS):registry;
+ const prior=stage?projectStage(stored||emptyStoredFeed(),config,clock()):stored||emptyStoredFeed();
  let hint=null;if(webSubEnabled(env)){try{hint=chooseHint(await readHint(env,Date.parse(now)),config.filter(c=>c.enabled&&c.platform==='youtube').map(c=>c.id),Date.parse(now))}catch{}}
  const bounded=fetcher?budgetedFetch(fetcher,45):fetcher;
  const fresh=await collectFn(chooseBatch(config,prior,hint),prior,{...env,PSR_SEPARATE_TWITCH_LIVE:true},bounded?budgetedFetch(bounded,35):bounded,now);
@@ -52,14 +55,17 @@ export async function refreshStored(env,collectFn,fetcher,now){
  }
  if(webSubEnabled(env)){try{await renewOne(env,config,Date.parse(now),fetcher);if(Math.floor(Date.parse(now)/300000)%12===0)await pruneReceipts(env,Date.parse(now))}catch{}}
  data.items=sortFeed(data.items);if(!data.discovery&&prior.discovery)data.discovery=prior.discovery;
+ const writeTime=stage?clock():stamp;
+ if(stage)data=projectStage(data,config,writeTime);
  const encoded=encodeValidatedFeed(data,stamp);
- await env.FEED_KV.put("feed",encoded.body);
+ if(stage)await env.FEED_KV.put("feed",encoded.body,{expiration:stageExpiration(encoded.data,writeTime)});
+ else await env.FEED_KV.put("feed",encoded.body);
  return encoded.data;
 }
 export default {
  async scheduled(controller,env,ctx){
   if(!collectionWindow(env,controller.scheduledTime,Date.now())||!env.STATE_DB)return;
-  ctx.waitUntil(runContinuous(env,controller.scheduledTime,{refresh:(isolated,fetcher,stamp)=>refreshStored(isolated,collect,fetcher,stamp),fetcher:fetch}).then(status=>{if(status!=='disabled')console.log('collection_daily_v1',status)}));
+  ctx.waitUntil(runContinuous(env,controller.scheduledTime,{refresh:(isolated,fetcher,stamp)=>refreshStored(isolated,collect,fetcher,stamp,{stage:true}),fetcher:fetch}).then(status=>{if(status!=='disabled')console.log('collection_daily_v1',status)}));
  },
  async fetch(request,env){const path=new URL(request.url).pathname;const full=releaseApproved(env),website=websiteReleaseApproved(env);if((full||website)&&(path==='/_test'||path.startsWith('/_test/')))return new Response(null,{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});if(website&&!full)return directoryResponse(request,env);if(path===EDGE_PATH)return edgeProof(request,env,{access:(r,e)=>accessDiagnosis(r,e,fetch),deliver:publicFeedResponse,maxBytes:FEED_MAX_BYTES});if(new URL(request.url).pathname==='/_test/preview')return previewConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/audit')return auditConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/combined')return combinedConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/youtube')return youtubeConnectionTest(request,env);if(new URL(request.url).pathname==='/_test/twitch')return twitchConnectionTest(request,env);if(!releaseApproved(env))return new Response('Nicht freigegeben',{status:503,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Content-Type':'text/plain; charset=utf-8'}});const u=new URL(request.url);if(u.pathname.startsWith('/websub/'))return new Response(null,{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}}); // Pilot version never admits WebSub; permanent collection requires separate approval.
  if(u.pathname==='/healthz')return publicHealthResponse(request,env);if(u.pathname!=='/data/feed.json')return env.ASSETS.fetch(request);return publicFeedResponse(request,env)}

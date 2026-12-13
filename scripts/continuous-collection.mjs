@@ -1,3 +1,4 @@
+import {STAGE_TTL} from './stage-privacy.mjs';
 export const STEP=300000, RUNS=288, HTTP=45, YOUTUBE=16, KEY='psr-continuous-stage-v1';
 export const CLAIM='UPDATE collection_daily_v1 SET attempts=CASE WHEN day=? THEN attempts+1 ELSE 1 END, completed=CASE WHEN day=? THEN completed ELSE 0 END, day=?, last_slot=?, in_flight=1 WHERE id=1 AND in_flight=0 AND day<=? AND last_slot<? AND (day<? OR attempts<288)';
 export const FINISH='UPDATE collection_daily_v1 SET completed=completed+1,in_flight=0 WHERE id=1 AND day=? AND last_slot=? AND in_flight=1';
@@ -31,7 +32,7 @@ export async function runContinuous(env,scheduled,{refresh,fetcher,clock=Date.no
    const response=await fetcher(input,{...init,redirect:'error',signal});if(!response.ok)throw Error('provider_status');guard();return response;
   }catch{failed=true;throw Error('provider_stop')}
  };
- const isolated={...env,FEED_KV:{async get(key){guard();if(key!=='feed'||++reads!==1){failed=true;throw Error('read_budget')}try{return await env.FEED_KV.get(KEY)}catch{failed=true;throw Error('storage_stop')}},async put(key,body){guard();if(key!=='feed'||++writes!==1){failed=true;throw Error('write_budget')}try{await env.FEED_KV.put(KEY,body,{expirationTtl:3600})}catch{failed=true;throw Error('storage_stop')}}}};
+ const isolated={...env,FEED_KV:{async get(key){guard();if(key!=='feed'||++reads!==1){failed=true;throw Error('read_budget')}try{return await env.FEED_KV.get(KEY)}catch{failed=true;throw Error('storage_stop')}},async put(key,body,options){guard();if(key!=='feed'||++writes!==1){failed=true;throw Error('write_budget')}const expiration=options?.expiration,now=clock();if(!Number.isSafeInteger(expiration)||expiration<=Math.ceil(now/1000)+60||expiration>Math.floor(now/1000)+STAGE_TTL){failed=true;throw Error('invalid_stage_expiration')}try{await env.FEED_KV.put(KEY,body,{expiration})}catch{failed=true;throw Error('storage_stop')}}}};
  try{guard();const stamp=new Date(scheduled).toISOString();const data=await refresh(isolated,bounded,stamp);guard();
   if(reads!==1||writes!==1||requests===0||!data?.sources?.some(s=>s.checkedAt===stamp&&['ok','partial'].includes(s.status)))throw Error('incomplete');
   if(changes(await db.prepare(FINISH).bind(day,slot).run())!==1)throw Error('finish_uncertain');return 'completed';
