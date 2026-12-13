@@ -19,3 +19,7 @@ Nach Fensterende COLLECTION_APPROVED=false, Cron entfernen, Startvariable entfer
 ## Lokale Evidenz
 
 Node 22.16.0, native SQLite in memory, fünf gezielte Tests bestanden: exakte Flags/Zeiten, neun eindeutige Zulassungen und isolierte Expiration, 45-Fetch-Deckel, Quota/KV/Zeit/D1-Fehler, parallele Zulassung. HTTP und KV simuliert. Keine vollständige Testsuite, keine echte D1-/KV-/Provider-Ausführung, keine gemessenen CPU-/Speichermesswerte und keine Freigabe des Piloten. Vor tatsächlichem Pilotbetrieb muss die neue Worker-Verdrahtung noch im genehmigten Deployment verifiziert werden.
+
+## Tatsächlicher Abschluss — 13.12.2026
+
+Geplanter Zeitraum 12.12.2026 13:20–14:05 MEZ (12:20–13:05 UTC). Betreiber-Screenshots: Aktivierung mit COLLECTION_APPROVED=true, gesetztem Start und zuvor vorhandenem 5-Minuten-Cron; nach Ende COLLECTION_APPROVED=false, Startvariable entfernt, keine Cron-Trigger. Betreiber hat Cron nicht manuell gelöscht. D1: start_ms=NULL, attempts=0, completed=0, last_slot=-1, in_flight=0. Observability für das Fenster: No events found. Kein zugelassener Lauf; keine CPU-/Speichermesswerte des Sammlungsbetriebs. Verschwundener Trigger ist plausible Ursache, aber Zeitpunkt und Mechanismus nicht bewiesen. Leere Wrangler-Cron-Konfiguration ist eine mögliche Überschreibungsursache, nicht nachgewiesene Root Cause. Keine Wiederholung, kein Reset des Ledgers. Siehe [Dauersammlung](continuous-collection.md).
