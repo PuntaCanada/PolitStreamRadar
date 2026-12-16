@@ -43,7 +43,33 @@ try{const r=await fetch('/data/channels.json');if(!r.ok)throw Error();const chan
 function syncFavorites(){for(const b of document.querySelectorAll('button[data-creator]')){const on=favorites.includes(b.dataset.creator);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on))}}
 addEventListener('storage',e=>{if(e.key==='psr-favorites'||e.key===null){try{favorites=favoriteList(localStorage.getItem('psr-favorites'))}catch{favorites=[]}render()}});
 setInterval(()=>{if(data&&!document.hidden)render()},60000);setInterval(()=>{if(!document.hidden)refresh()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(registration=>{
+  let lastCheck=-Infinity,checking=false,activationRequested=false,offer=null;
+  function showUpdate(){
+   if(!registration.waiting||offer)return;
+   offer=el('button','Neue App-Version laden');offer.type='button';
+   offer.setAttribute('aria-label','Neue App-Version laden; aktuelle Filter können zurückgesetzt werden');
+   offer.addEventListener('click',()=>{
+    if(!registration.waiting)return;
+    activationRequested=true;
+    registration.waiting.postMessage({type:'PSR_ACTIVATE_UPDATE'});
+   });
+   const header=document.querySelector('header');(header||document.body).append(offer);
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(activationRequested){activationRequested=false;location.reload()}});
+  function observe(worker){if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed')showUpdate()})}
+  registration.addEventListener('updatefound',()=>observe(registration.installing));
+  observe(registration.installing);showUpdate();
+  async function checkUpdate(){
+   if(document.hidden||navigator.onLine===false||checking||Date.now()-lastCheck<60000)return;
+   checking=true;lastCheck=Date.now();try{await registration.update();showUpdate()}catch{}finally{checking=false}
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void checkUpdate()});
+  for(const name of ['pageshow','focus','online'])window.addEventListener(name,()=>void checkUpdate());
+  void checkUpdate();
+ }).catch(()=>{});
+}
 
 
 // Shared navigation for existing static creator pages, without replacing their content.

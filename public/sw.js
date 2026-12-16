@@ -1,8 +1,16 @@
-const CACHE='psr-shell-v11';const SHELL=['/','/style.css','/app.mjs','/core.mjs','/features.mjs','/feed-state.mjs','/media.mjs','/scheduler.mjs','/channel-view.mjs','/icon.svg','/manifest.webmanifest','/criteria','/offline.html'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('psr-shell-')&&k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',e=>{
- const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/data/'))return;
- if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.match('/offline.html')));return}
- if(SHELL.includes(u.pathname))e.respondWith(fetch(r).catch(()=>caches.match(u.pathname)));
+// Full application only. The public directory has a separate restrictive route allowlist.
+const CACHE='psr-shell-v12';
+const OFFLINE=['/offline.html','/style.css'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(OFFLINE.map(path=>new Request(path,{cache:'reload'}))))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('psr-shell-')&&key!==CACHE).map(key=>caches.delete(key))))));
+self.addEventListener('message',event=>{if(event.data?.type==='PSR_ACTIVATE_UPDATE')event.waitUntil(self.skipWaiting())});
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==self.location.origin||url.pathname.startsWith('/data/'))return;
+ // Never replay cached HTML, private routes, or stale executable modules.
+ if(request.mode==='navigate'){
+  event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>caches.match('/offline.html',{cacheName:CACHE}).then(response=>response||Response.error())));
+  return;
+ }
+ if(url.pathname==='/style.css')event.respondWith(fetch(request,{cache:'no-cache'}).catch(()=>caches.match('/style.css',{cacheName:CACHE}).then(response=>response||Response.error())));
 });

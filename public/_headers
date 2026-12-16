@@ -6,3 +6,12 @@
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://i.ytimg.com; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
 /data/*
   Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-store
+/manifest.webmanifest
+  Cache-Control: no-store
+/*.mjs
+  Cache-Control: no-cache, must-revalidate
+/style.css
+  Cache-Control: no-cache, must-revalidate
