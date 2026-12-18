@@ -30,3 +30,54 @@ test('current real non-boundary scheduler timestamp maps to exactly one UTC slot
   assert.equal(f.row().attempts,1);assert.equal(f.row().completed,1);
  }finally{f.sql.close()}
 });
+
+test('safe diagnostics preserve the first HTTP failure, count attempts and keep the lock without secrets',async()=>{
+ const f=fixture(),reports=[];
+ try{
+  const deps={...f.deps,report:d=>reports.push(d),fetcher:async()=>new Response('private response body SECRET_TOKEN',{status:403})};
+  assert.equal(await runContinuous(f.env,start,deps),'stopped');
+  assert.deepEqual(reports,[{code:'provider_http',provider:'youtube:videos',requests:1,youtube:1,reads:1,writes:0,status:403}]);
+  assert.equal(f.row().in_flight,1);assert.equal(f.row().attempts,1);assert.equal(f.row().completed,0);
+  f.setNow(start+STEP);
+  assert.equal(await runContinuous(f.env,start+STEP,deps),'not_admitted');
+  assert.equal(reports.length,1);assert.equal(f.kv.length,1);
+ }finally{f.sql.close()}
+});
+test('known validation, unknown external exceptions and failing logger never leak or retry',async()=>{
+ for(const [err,expected] of [['unverified_uploads','unverified_uploads'],['https://secret.invalid/?key=EXAMPLE_PRIVATE_KEY','unclassified_refresh_failure']]){
+  const f=fixture(),reports=[];
+  try{
+   assert.equal(await runContinuous(f.env,start,{...f.deps,refresh:async()=>{throw Error(err)},report:d=>{reports.push(d);throw Error('logger failure')}}),'stopped');
+   assert.equal(reports[0].code,expected);assert.equal(reports[0].requests,0);
+   assert.ok(!JSON.stringify(reports).includes('EXAMPLE_PRIVATE_KEY'));
+   assert.equal(f.row().completed,0);assert.equal(f.row().in_flight,1);
+  }finally{f.sql.close()}
+ }
+});
+test('network errors, KV failures, empty observations and uncertain finish are separately diagnosable',async()=>{
+ for(const [scenario,code] of [['network','provider_transport_or_timeout'],['kv','kv_read_failed'],['empty','incomplete'],['finish','finish_uncertain']]){
+  const f=fixture(),reports=[];
+  try{
+   let deps={...f.deps,report:d=>reports.push(d)};
+   if(scenario==='network')deps.fetcher=async()=>{throw Error('sensitive raw network error')};
+   if(scenario==='kv')f.env.FEED_KV.get=async()=>{throw Error('sensitive KV details')};
+   if(scenario==='empty')deps.refresh=async(...args)=>{await f.deps.refresh(...args);return {sources:[]}};
+   if(scenario==='finish'){const original=f.env.STATE_DB.prepare;f.env.STATE_DB.prepare=q=>q.startsWith('UPDATE collection_daily_v1 SET completed=')?{bind:()=>({run:async()=>{throw Error('sensitive DB error')}})}:original(q)}
+   assert.equal(await runContinuous(f.env,start,deps),'stopped');
+   assert.equal(reports[0].code,code);assert.ok(!JSON.stringify(reports).includes('sensitive'));
+   assert.equal(f.row().in_flight,1);
+  }finally{f.sql.close()}
+ }
+});
+test('production stopped ledger row remains locked after upgrade, including on the next UTC day',async()=>{
+ const f=fixture(),reports=[];
+ try{
+  f.sql.prepare('UPDATE collection_daily_v1 SET day=?,attempts=?,completed=?,last_slot=?,in_flight=? WHERE id=1').run(20805,1,0,5992066,1);
+  for(const slot of [5992067,5992068,Math.ceil(5992066/288)*288]){
+   const instant=slot*STEP;f.setNow(instant);
+   assert.equal(await runContinuous(f.env,instant,{...f.deps,report:d=>reports.push(d)}),'not_admitted');
+  }
+  assert.equal(f.calls(),0);assert.equal(f.kv.length,0);assert.equal(reports.length,0);
+  assert.equal(f.row().attempts,1);assert.equal(f.row().completed,0);assert.equal(f.row().in_flight,1);
+ }finally{f.sql.close()}
+});

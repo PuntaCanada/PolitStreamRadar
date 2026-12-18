@@ -1,10 +1,18 @@
 import {checkedTime,requireClock} from './snapshot-time.mjs';
 import {validChannels,chunks} from '../public/feed-state.mjs';
-import {chooseBatch} from '../public/scheduler.mjs';
 import {matchingTwitchUser} from '../public/twitch-identity.mjs';
 import {collectionRegistry,STAGE_TTL} from './stage-privacy.mjs';
 import {EXCLUDED_CREATORS} from './collection-exclusions.mjs';
 const VERSION=2, KEEP=3600000, FRESH=900000, MARGIN=120000;
+// Smaller groups reduce work under the Free CPU limit. Slot-derived rotation
+// avoids starving later channels when the 1-hour observations expire first.
+export const LIVE_YOUTUBE_BATCH=4;
+export function selectLiveYoutube(config,slot){
+ const ys=config.filter(c=>c.platform==='youtube'&&c.enabled).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+ if(!ys.length)return [];
+ const group=Math.floor(slot/300000)%Math.ceil(ys.length/LIVE_YOUTUBE_BATCH);
+ return ys.slice(group*LIVE_YOUTUBE_BATCH,(group+1)*LIVE_YOUTUBE_BATCH);
+}
 const key=(p,id)=>p+':'+id;
 const query=(base,params)=>base+'?'+new URLSearchParams(params);
 function list(x,max){if(!Array.isArray(x?.items)||x.items.length>max)throw Error('invalid_youtube_list');return x.items}
@@ -35,13 +43,14 @@ export function liveStageExpiration(rows,now){
 export async function refreshLiveStatus(env,fetcher,stamp,{clock=Date.now,excluded=EXCLUDED_CREATORS}={}){
  const slot=checkedTime(stamp);requireClock(slot);
  const r=await env.ASSETS.fetch('https://assets.invalid/data/channels.json');if(!r.ok)throw Error('registry_unavailable');
- const config=collectionRegistry(validChannels(await r.json()),excluded);
+ let registry;try{registry=await r.json()}catch{throw Error('registry_json')}
+ const config=collectionRegistry(validChannels(registry),excluded);
  const previous=priorObservations(await env.FEED_KV.get('feed'),config,slot);
- const y=chooseBatch(config,{sources:previous}).filter(c=>c.platform==='youtube');
+ const y=selectLiveYoutube(config,slot);
  const t=config.filter(c=>c.platform==='twitch');
  if(t.length>100)throw Error('twitch_registry_limit');
  const fresh=[];
- async function json(url,init={}){const res=await fetcher(url,init);if(!res.ok)throw Error('provider_status');return res.json()}
+ async function json(url,init={}){const res=await fetcher(url,init);if(!res.ok)throw Error('provider_status');try{return await res.json()}catch{throw Error('provider_json')}}
  if(y.length){
   if(typeof env.YOUTUBE_API_KEY!=='string'||!env.YOUTUBE_API_KEY)throw Error('youtube_credentials');
   const yt=(path,params)=>json(query('https://www.googleapis.com/youtube/v3/'+path,{...params,key:env.YOUTUBE_API_KEY}));
