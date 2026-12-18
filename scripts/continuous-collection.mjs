@@ -2,6 +2,15 @@ import {STAGE_TTL} from './stage-privacy.mjs';
 export const STEP=300000, RUNS=288, HTTP=45, YOUTUBE=16, KEY='psr-continuous-stage-v1';
 export const CLAIM='UPDATE collection_daily_v1 SET attempts=CASE WHEN day=? THEN attempts+1 ELSE 1 END, completed=CASE WHEN day=? THEN completed ELSE 0 END, day=?, last_slot=?, in_flight=1 WHERE id=1 AND in_flight=0 AND day<=? AND last_slot<? AND (day<? OR attempts<288)';
 export const FINISH='UPDATE collection_daily_v1 SET completed=completed+1,in_flight=0 WHERE id=1 AND day=? AND last_slot=? AND in_flight=1';
+// Cloudflare can dispatch the existing five-minute trigger at a non-boundary
+// timestamp. Only normalize a trusted, current scheduled event to its UTC slot.
+// The strict admission function still rejects stale/future/duplicate slots.
+export function collectionScheduledSlot(controller,now){
+ const scheduled=controller?.scheduledTime;
+ if(controller?.cron!=='*/5 * * * *'||!Number.isSafeInteger(scheduled)||scheduled<0||!Number.isSafeInteger(now)||scheduled>now)return null;
+ const slot=Math.floor(scheduled/STEP)*STEP;
+ return now<slot+STEP?slot:null;
+}
 export function collectionWindow(env,scheduled,now){
  if(env?.WEBSITE_RELEASE_APPROVED!=='true'||env.COLLECTION_APPROVED!=='true'||env.RELEASE_APPROVED!=='false'||env.DISCOVERY_ENABLED!=='false'||env.WEBSUB_ENABLED!=='false'||env.PSR_COLLECTION_PILOT_START!==undefined)return null;
  if(!Number.isSafeInteger(scheduled)||scheduled<0||scheduled%STEP!==0||!Number.isSafeInteger(now)||now<scheduled||now>=scheduled+STEP)return null;

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import {collectionWindow,runContinuous,providerKind,STEP,RUNS,KEY} from '../scripts/continuous-collection.mjs';
+import {collectionScheduledSlot,collectionWindow,runContinuous,providerKind,STEP,RUNS,KEY} from '../scripts/continuous-collection.mjs';
 const start=Date.parse('2026-12-13T00:00:00.000Z'),yt='https://www.googleapis.com/youtube/v3/videos',tw='https://api.twitch.tv/helix/videos';
 function fixture(){const sql=new DatabaseSync(':memory:');sql.exec(readFileSync(new URL('../migrations/0009_collection_daily.sql',import.meta.url),'utf8'));let now=start,calls=0;const kv=[];
  const env={WEBSITE_RELEASE_APPROVED:'true',COLLECTION_APPROVED:'true',RELEASE_APPROVED:'false',DISCOVERY_ENABLED:'false',WEBSUB_ENABLED:'false',STATE_DB:{prepare(q){return {bind(...args){return {run:async()=>({success:true,meta:sql.prepare(q).run(...args)})}}}}},FEED_KV:{get:async k=>{kv.push(['read',k]);return null},put:async(k,b,o)=>{kv.push(['write',k,o])}}};
@@ -12,3 +12,21 @@ test('288 admitted slots, duplicate rejected, UTC rollover and isolated TTL',asy
 test('45 total and 16 YouTube attempts cap; caught errors cannot write or resume next day',async()=>{for(const [url,max] of [[tw,45],[yt,16]]){const f=fixture();try{const deps={...f.deps,refresh:async(e,g)=>{await e.FEED_KV.get('feed');for(let i=0;i<=max;i++)try{await g(url)}catch{};await e.FEED_KV.put('feed','x')}};assert.equal(await runContinuous(f.env,start,deps),'stopped');assert.equal(f.calls(),max);assert.equal(f.kv.length,1);f.setNow(start+86400000);assert.equal(await runContinuous(f.env,start+86400000,f.deps),'not_admitted');assert.equal(f.row().in_flight,1)}finally{f.sql.close()}}});
 test('provider, KV, deadline, missing evidence and D1 failures fail closed',async()=>{for(const scenario of ['quota','transport','kv','expired','empty','db']){const f=fixture();try{let deps=f.deps;if(scenario==='quota')deps={...deps,fetcher:async()=>new Response(null,{status:429})};if(scenario==='transport')deps={...deps,fetcher:async()=>{throw Error('down')}};if(scenario==='kv')f.env.FEED_KV.get=async()=>{throw Error('down')};if(scenario==='expired')deps={...deps,fetcher:async()=>{f.setNow(start+STEP);return new Response('ok')}};if(scenario==='empty')deps={...deps,refresh:async(...a)=>{await f.deps.refresh(...a);return {sources:[]}}};if(scenario==='db')f.env.STATE_DB={prepare(){throw Error('down')}};assert.equal(await runContinuous(f.env,start,deps),scenario==='db'?'admission_unavailable':'stopped');if(scenario!=='empty')assert.equal(f.kv.filter(x=>x[0]==='write').length,0);if(scenario!=='db'){f.setNow(start+STEP);assert.equal(await runContinuous(f.env,start+STEP,f.deps),'not_admitted')}}finally{f.sql.close()}}});
 test('parallel admission and durable stop on incomplete run',async()=>{const f=fixture();try{let finish;const hold=new Promise(r=>finish=r);const first=runContinuous(f.env,start,{...f.deps,refresh:async()=>{await hold;throw Error('aborted')}});assert.equal(await runContinuous(f.env,start,f.deps),'not_admitted');finish();assert.equal(await first,'stopped');assert.equal(f.row().attempts,1);assert.equal(f.row().completed,0)}finally{f.sql.close()}});
+
+test('current real non-boundary scheduler timestamp maps to exactly one UTC slot, without loosening admission',async()=>{
+ const actual=Date.parse('2026-12-18T18:40:47.000Z'),slot=Date.parse('2026-12-18T18:40:00.000Z'),now=actual+1303;
+ const f=fixture();
+ try{
+  const c={cron:'*/5 * * * *',scheduledTime:actual};
+  assert.equal(collectionScheduledSlot(c,now),slot);
+  assert.equal(collectionScheduledSlot(c,slot+STEP),null);
+  assert.equal(collectionScheduledSlot(c,actual-1),null);
+  assert.equal(collectionScheduledSlot({...c,cron:'* * * * *'},now),null);
+  assert.equal(collectionScheduledSlot({...c,scheduledTime:actual/1000},now),null);
+  assert.equal(collectionWindow(f.env,actual,now),null); // strict core unchanged
+  f.setNow(now);
+  assert.equal(await runContinuous(f.env,collectionScheduledSlot(c,now),f.deps),'completed');
+  assert.equal(await runContinuous(f.env,collectionScheduledSlot(c,now),f.deps),'not_admitted');
+  assert.equal(f.row().attempts,1);assert.equal(f.row().completed,1);
+ }finally{f.sql.close()}
+});
