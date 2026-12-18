@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /_test
+Disallow: /data/
+Disallow: /websub/
+Disallow: /healthz
+Disallow: /directory-launch/
+Sitemap: https://politstreamradar.marc-rosemann1.workers.dev/sitemap.xml

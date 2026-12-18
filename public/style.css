@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important}}.item a{display:inline-block;min-height:44px;padding-block:9px}#channels button{min-width:44px}#sources li{overflow-wrap:anywhere}.item:target{outline:3px solid var(--accent);outline-offset:3px}input[type=checkbox]{min-width:20px;min-height:20px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}@media(max-width:650px){.filters{grid-template-columns:1fr}}
+
+.network-partner{margin:18px 0;padding:16px;border-left:3px solid var(--accent)}.network-partner h2{margin:4px 0;font-size:1.2rem}.network-partner p{margin:4px 0}.network-partner .eyebrow{letter-spacing:.04em}

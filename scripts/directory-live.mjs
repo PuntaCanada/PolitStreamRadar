@@ -32,7 +32,7 @@ export async function renderDirectoryLive(response,env,{now=Date.now(),rewriter=
  }catch{} // No stale fallback and no provider calls.
  try{
   return rewriter().on('main .notice',{element(el){
-   el.setInnerContent('Live-Status: bestätigte Beobachtungen sind höchstens 15 Minuten alt. Unbekannt bedeutet nicht offline. Seite neu laden, um den gespeicherten Stand abzurufen. Kanalbezeichnungen sind redaktionell und können von aktuellen Plattformnamen abweichen.');
+   el.setInnerContent((observations.size?'Live-Status: bestätigte Beobachtungen sind höchstens 15 Minuten alt.':'Aktuell liegen keine frischen bestätigten Live-Beobachtungen vor.')+' Unbekannt bedeutet nicht offline. Seite neu laden, um den gespeicherten Stand abzurufen. Kanalbezeichnungen sind redaktionell und können von aktuellen Plattformnamen abweichen.');
   }}).on('main a[href]',{element(el){
    const href=el.getAttribute('href');
    if(typeof href!=='string'||!/^https:\/\/www\.(?:youtube\.com\/channel\/UC[\w-]{22}|twitch\.tv\/[a-z0-9_]{1,25})$/.test(href))return;
